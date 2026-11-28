@@ -25,13 +25,13 @@ public class RelatoriosMenuPanel extends JPanel {
 		setLayout(null);
 		setBounds(10, 80, 625, 469);
 		
-		JRadioButton rdbtnConsultarFaturametoMensal = new JRadioButton("Consultar faturamento mensal");
-		buttonGroupTipoRelatorio.add(rdbtnConsultarFaturametoMensal);
-		rdbtnConsultarFaturametoMensal.setForeground(Color.WHITE);
-		rdbtnConsultarFaturametoMensal.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		rdbtnConsultarFaturametoMensal.setBackground(Color.BLACK);
-		rdbtnConsultarFaturametoMensal.setBounds(10, 6, 253, 21);
-		add(rdbtnConsultarFaturametoMensal);
+		JRadioButton rdbtnConsultarFaturamentoMensal = new JRadioButton("Consultar faturamento mensal");
+		buttonGroupTipoRelatorio.add(rdbtnConsultarFaturamentoMensal);
+		rdbtnConsultarFaturamentoMensal.setForeground(Color.WHITE);
+		rdbtnConsultarFaturamentoMensal.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		rdbtnConsultarFaturamentoMensal.setBackground(Color.BLACK);
+		rdbtnConsultarFaturamentoMensal.setBounds(10, 6, 253, 21);
+		add(rdbtnConsultarFaturamentoMensal);
 		
 		JRadioButton rdbtnConsultarMesesAnteriores = new JRadioButton("Consultar meses anteriores");
 		buttonGroupTipoRelatorio.add(rdbtnConsultarMesesAnteriores);
@@ -65,36 +65,50 @@ public class RelatoriosMenuPanel extends JPanel {
 		rdbtnConsultarFaturamentoTotal.setBounds(10, 146, 253, 21);
 		add(rdbtnConsultarFaturamentoTotal);
 		
+		JRadioButton rdbtLimparSelecao = new JRadioButton("Limpar seleção");
+		buttonGroupTipoRelatorio.add(rdbtLimparSelecao);
+		rdbtLimparSelecao.setForeground(Color.WHITE);
+		rdbtLimparSelecao.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		rdbtLimparSelecao.setBackground(Color.BLACK);
+		rdbtLimparSelecao.setBounds(10, 181, 253, 21);
+		add(rdbtLimparSelecao);
+		
 		textFieldNome = new JTextField();
+		textFieldNome.setVisible(false);
+		textFieldNome.setEnabled(false);
 		textFieldNome.setDisabledTextColor(Color.WHITE);
 		textFieldNome.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		textFieldNome.setColumns(10);
 		textFieldNome.setCaretColor(Color.BLACK);
 		textFieldNome.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
 		textFieldNome.setBackground(Color.BLACK);
-		textFieldNome.setBounds(10, 197, 96, 18);
+		textFieldNome.setBounds(10, 221, 96, 18);
 		add(textFieldNome);
 		
 		JLabel lblNome = new JLabel("Nome");
+		lblNome.setVisible(false);
 		lblNome.setForeground(Color.WHITE);
 		lblNome.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblNome.setBounds(116, 199, 44, 16);
+		lblNome.setBounds(116, 223, 44, 16);
 		add(lblNome);
 		
 		JLabel lblCpf = new JLabel("CPF");
+		lblCpf.setVisible(false);
 		lblCpf.setForeground(Color.WHITE);
 		lblCpf.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblCpf.setBounds(116, 227, 44, 16);
+		lblCpf.setBounds(116, 251, 44, 16);
 		add(lblCpf);
 		
 		textFieldCpf = new JTextField();
+		textFieldCpf.setEnabled(false);
+		textFieldCpf.setVisible(false);
 		textFieldCpf.setDisabledTextColor(Color.WHITE);
 		textFieldCpf.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		textFieldCpf.setColumns(10);
 		textFieldCpf.setCaretColor(Color.BLACK);
 		textFieldCpf.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
 		textFieldCpf.setBackground(Color.BLACK);
-		textFieldCpf.setBounds(10, 225, 96, 18);
+		textFieldCpf.setBounds(10, 249, 96, 18);
 		add(textFieldCpf);
 		
 		JButton btnImprimir = new JButton("Imprimir");
@@ -102,6 +116,68 @@ public class RelatoriosMenuPanel extends JPanel {
 		btnImprimir.setForeground(new Color(124, 77, 255));
 		btnImprimir.setBounds(10, 280, 150, 31);
 		add(btnImprimir);
+		
+		rdbtnConsultarFaturamentoMensal.addActionListener(e -> {
+			textFieldNome.setVisible(false);
+			textFieldNome.setEnabled(false);
+			textFieldCpf.setVisible(false);
+			textFieldCpf.setEnabled(false);
+		    lblNome.setVisible(false);
+		    lblCpf.setVisible(false);
 
+		});
+		
+		rdbtnConsultarMesesAnteriores.addActionListener(e -> {
+			textFieldNome.setVisible(false);
+			textFieldNome.setEnabled(false);
+			textFieldCpf.setVisible(false);
+			textFieldCpf.setEnabled(false);
+		    lblNome.setVisible(false);
+		    lblCpf.setVisible(false);
+
+		});
+		
+		rdbtnConsultarInadimplencia.addActionListener(e -> {
+			textFieldNome.setVisible(false);
+			textFieldNome.setEnabled(false);
+			textFieldCpf.setVisible(false);
+			textFieldCpf.setEnabled(false);
+		    lblNome.setVisible(false);
+		    lblCpf.setVisible(false);
+
+		});
+		
+		rdbtnConsultarHistoricoFinanceiroAluno.addActionListener(e -> {
+			textFieldNome.setVisible(true);
+			textFieldNome.setEnabled(true);
+			textFieldCpf.setVisible(true);
+			textFieldCpf.setEnabled(true);
+		    lblNome.setVisible(true);
+		    lblCpf.setVisible(true);
+
+		});
+		
+		rdbtnConsultarFaturamentoTotal.addActionListener(e -> {
+			textFieldNome.setVisible(false);
+			textFieldNome.setEnabled(false);
+			textFieldCpf.setVisible(false);
+			textFieldCpf.setEnabled(false);
+		    lblNome.setVisible(false);
+		    lblCpf.setVisible(false);
+
+		});
+		
+		rdbtLimparSelecao.addActionListener(e -> {
+			buttonGroupTipoRelatorio.clearSelection();
+
+			textFieldNome.setVisible(false);
+			textFieldNome.setEnabled(false);
+			textFieldCpf.setVisible(false);
+			textFieldCpf.setEnabled(false);
+			lblNome.setVisible(false);
+			lblCpf.setVisible(false);
+			
+		});
+		
 	}
 }

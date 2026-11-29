@@ -9,6 +9,8 @@ import javax.swing.border.LineBorder;
 import javax.swing.JLabel;
 import javax.swing.JButton;
 import javax.swing.ButtonGroup;
+import javax.swing.border.SoftBevelBorder;
+import javax.swing.border.BevelBorder;
 
 public class RelatoriosMenuPanel extends JPanel {
 
@@ -76,10 +78,10 @@ public class RelatoriosMenuPanel extends JPanel {
 		textFieldNome = new JTextField();
 		textFieldNome.setVisible(false);
 		textFieldNome.setEnabled(false);
-		textFieldNome.setDisabledTextColor(Color.WHITE);
+		textFieldNome.setDisabledTextColor(new Color(255, 255, 255));
 		textFieldNome.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		textFieldNome.setColumns(10);
-		textFieldNome.setCaretColor(Color.BLACK);
+		textFieldNome.setCaretColor(new Color(255, 255, 255));
 		textFieldNome.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
 		textFieldNome.setBackground(Color.BLACK);
 		textFieldNome.setBounds(10, 221, 96, 18);
@@ -100,38 +102,54 @@ public class RelatoriosMenuPanel extends JPanel {
 		add(lblCpf);
 		
 		textFieldCpf = new JTextField();
+		textFieldCpf.setForeground(new Color(255, 255, 255));
 		textFieldCpf.setEnabled(false);
 		textFieldCpf.setVisible(false);
-		textFieldCpf.setDisabledTextColor(Color.WHITE);
+		textFieldCpf.setDisabledTextColor(new Color(255, 255, 255));
 		textFieldCpf.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		textFieldCpf.setColumns(10);
-		textFieldCpf.setCaretColor(Color.BLACK);
+		textFieldCpf.setCaretColor(new Color(255, 255, 255));
 		textFieldCpf.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
-		textFieldCpf.setBackground(Color.BLACK);
+		textFieldCpf.setBackground(new Color(0, 0, 0));
 		textFieldCpf.setBounds(10, 249, 96, 18);
 		add(textFieldCpf);
 		
 		JButton btnImprimir = new JButton("Imprimir");
 		btnImprimir.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnImprimir.setForeground(new Color(124, 77, 255));
-		btnImprimir.setBounds(10, 280, 150, 31);
+		btnImprimir.setBounds(10, 335, 150, 31);
 		add(btnImprimir);
+		
+		JButton btnBuscar = new JButton("Buscar aluno");
+		btnBuscar.setEnabled(false);
+		btnBuscar.setVisible(false);
+		btnBuscar.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		btnBuscar.setBorder(null);
+		btnBuscar.setBackground(new Color(198, 176, 255));
+		btnBuscar.setBounds(10, 277, 150, 21);
+		add(btnBuscar);
 		
 		rdbtnConsultarFaturamentoMensal.addActionListener(e -> {
 			textFieldNome.setVisible(false);
 			textFieldNome.setEnabled(false);
+			textFieldNome.setText("");
 			textFieldCpf.setVisible(false);
 			textFieldCpf.setEnabled(false);
+			textFieldCpf.setText("");
 		    lblNome.setVisible(false);
 		    lblCpf.setVisible(false);
+		    btnBuscar.setVisible(false);
+		    btnBuscar.setEnabled(false);
 
 		});
 		
 		rdbtnConsultarMesesAnteriores.addActionListener(e -> {
 			textFieldNome.setVisible(false);
 			textFieldNome.setEnabled(false);
+			textFieldNome.setText("");
 			textFieldCpf.setVisible(false);
 			textFieldCpf.setEnabled(false);
+			textFieldCpf.setText("");
 		    lblNome.setVisible(false);
 		    lblCpf.setVisible(false);
 
@@ -140,8 +158,10 @@ public class RelatoriosMenuPanel extends JPanel {
 		rdbtnConsultarInadimplencia.addActionListener(e -> {
 			textFieldNome.setVisible(false);
 			textFieldNome.setEnabled(false);
+			textFieldNome.setText("");
 			textFieldCpf.setVisible(false);
 			textFieldCpf.setEnabled(false);
+			textFieldCpf.setText("");
 		    lblNome.setVisible(false);
 		    lblCpf.setVisible(false);
 
@@ -150,8 +170,10 @@ public class RelatoriosMenuPanel extends JPanel {
 		rdbtnConsultarHistoricoFinanceiroAluno.addActionListener(e -> {
 			textFieldNome.setVisible(true);
 			textFieldNome.setEnabled(true);
+			textFieldNome.setText("");
 			textFieldCpf.setVisible(true);
 			textFieldCpf.setEnabled(true);
+			textFieldCpf.setText("");
 		    lblNome.setVisible(true);
 		    lblCpf.setVisible(true);
 
@@ -160,8 +182,10 @@ public class RelatoriosMenuPanel extends JPanel {
 		rdbtnConsultarFaturamentoTotal.addActionListener(e -> {
 			textFieldNome.setVisible(false);
 			textFieldNome.setEnabled(false);
+			textFieldNome.setText("");
 			textFieldCpf.setVisible(false);
 			textFieldCpf.setEnabled(false);
+			textFieldCpf.setText("");
 		    lblNome.setVisible(false);
 		    lblCpf.setVisible(false);
 
@@ -172,8 +196,10 @@ public class RelatoriosMenuPanel extends JPanel {
 
 			textFieldNome.setVisible(false);
 			textFieldNome.setEnabled(false);
+			textFieldNome.setText("");
 			textFieldCpf.setVisible(false);
 			textFieldCpf.setEnabled(false);
+			textFieldCpf.setText("");
 			lblNome.setVisible(false);
 			lblCpf.setVisible(false);
 			

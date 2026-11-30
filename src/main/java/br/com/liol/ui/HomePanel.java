@@ -27,11 +27,13 @@ public class HomePanel extends JPanel {
 		setBounds(10, 10, 680, 483);
 		
 		JLabel lblLogo = new JLabel();
+		lblLogo.setHorizontalAlignment(SwingConstants.CENTER);
 		lblLogo.setIcon(new ImageIcon(getClass().getResource("/assets/liol_logo.jpg")));
-		lblLogo.setBounds(249, 150, 200, 200);
+		lblLogo.setBounds(240, 162, 200, 200);
 		add(lblLogo);
 		
 		JLabel lblLiol = new JLabel("LIOL");
+		lblLiol.setHorizontalTextPosition(SwingConstants.CENTER);
 		lblLiol.setHorizontalAlignment(SwingConstants.CENTER);
 		lblLiol.setForeground(new Color(124, 77, 255));
 		lblLiol.setFont(new Font("Tahoma", Font.PLAIN, 50));

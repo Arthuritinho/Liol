@@ -12,20 +12,28 @@ import javax.swing.ButtonGroup;
 import javax.swing.border.SoftBevelBorder;
 import javax.swing.border.BevelBorder;
 
+
+
+
 public class RelatoriosMenuPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
+	private RelatoriosResultadoPanel resultado;
 	private JTextField textFieldNome;
 	private JTextField textFieldCpf;
 	private final ButtonGroup buttonGroupTipoRelatorio = new ButtonGroup();
-
+	
 	/**
 	 * Create the panel.
 	 */
-	public RelatoriosMenuPanel() {
+	
+    public RelatoriosMenuPanel(RelatoriosResultadoPanel resultado) {
+    	
+    	this.resultado = resultado;
+    	
 		setBackground(new Color(0, 0, 0));
 		setLayout(null);
-		setBounds(10, 80, 625, 469);
+		setBounds(0, 0, 330, 390);
 		
 		JRadioButton rdbtnConsultarFaturamentoMensal = new JRadioButton("Consultar faturamento mensal");
 		buttonGroupTipoRelatorio.add(rdbtnConsultarFaturamentoMensal);

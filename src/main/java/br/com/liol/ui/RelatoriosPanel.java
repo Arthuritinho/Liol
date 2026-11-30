@@ -36,18 +36,31 @@ public class RelatoriosPanel extends JPanel {
 		lblRelatorios.setBounds(259, 43, 161, 20);
 		add(lblRelatorios);
 		
+		JPanel panelResultados = new JPanel();
+		panelResultados.setBounds(340, 80, 330, 369);
+		add(panelResultados);
+		
+		RelatoriosResultadoPanel resultado = new RelatoriosResultadoPanel();
+		
+		panelResultados.removeAll();
+		resultado.setBounds(350, 80, 320, 369);
+		panelResultados.add(resultado);
+		resultado.setLayout(null);
+		
 		JPanel panelMenu = new JPanel();
 		panelMenu.setBackground(new Color(0, 0, 0));
 		panelMenu.setBounds(10, 80, 330, 369);
 		add(panelMenu);
 		panelMenu.setLayout(null);
 		
-		RelatoriosMenuPanel menuRelatorios = new RelatoriosMenuPanel();
-
+		RelatoriosMenuPanel menu = new RelatoriosMenuPanel(resultado);
+		
 		panelMenu.removeAll();
-		menuRelatorios.setBounds(0, 0, 330, 369);
-		panelMenu.add(menuRelatorios);
-		menuRelatorios.setLayout(null);
+		menu.setBounds(0, 0, 330, 369);
+		panelMenu.add(menu);
+		menu.setLayout(null);
+		
+		
 		
 		
 	}

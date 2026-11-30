@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.EventQueue;
 import java.awt.Font;
+import java.awt.Image;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
@@ -49,7 +50,6 @@ public class TelaLogin extends JFrame {
 
 		
 		ImageIcon logo = new ImageIcon(getClass().getResource("/assets/liol_logo.jpg"));
-		setIconImage(logo.getImage());
 		
 		contentPane = new JPanel();
 		contentPane.setForeground(new Color(255, 255, 255));
@@ -57,6 +57,16 @@ public class TelaLogin extends JFrame {
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
+		
+		setIconImage(logo.getImage());
+		
+		Image logoResized = logo.getImage().getScaledInstance(90, 90, Image.SCALE_SMOOTH);
+		
+		JLabel lblLogo = new JLabel();
+		lblLogo.setHorizontalAlignment(SwingConstants.CENTER);
+		lblLogo.setIcon(new ImageIcon (logoResized));
+		lblLogo.setBounds(429, 112, 88, 83);
+		getContentPane().add(lblLogo);
 		
 		JLabel lblLIOL = new JLabel("LIOL");
 		lblLIOL.setHorizontalAlignment(SwingConstants.CENTER);
@@ -67,9 +77,9 @@ public class TelaLogin extends JFrame {
 		
 		JLabel lblLegenda = new JLabel("Seu gestor de academia");
 		lblLegenda.setHorizontalAlignment(SwingConstants.CENTER);
-		lblLegenda.setFont(new Font("Tahoma", Font.PLAIN, 18));
+		lblLegenda.setFont(new Font("Tahoma", Font.PLAIN, 15));
 		lblLegenda.setForeground(new Color(255, 255, 255));
-		lblLegenda.setBounds(347, 91, 252, 35);
+		lblLegenda.setBounds(347, 84, 252, 35);
 		contentPane.add(lblLegenda);
 		
 		textFieldEmail = new JTextField();

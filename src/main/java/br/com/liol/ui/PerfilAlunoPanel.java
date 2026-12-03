@@ -3,6 +3,7 @@ package br.com.liol.ui;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Font;
 import javax.swing.SwingConstants;
 import javax.swing.JTextField;
@@ -14,6 +15,12 @@ import br.com.liol.entities.Aluno;
 import javax.swing.JRadioButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import javax.swing.border.EtchedBorder;
+import javax.swing.border.CompoundBorder;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.MatteBorder;
+import javax.swing.border.SoftBevelBorder;
+import javax.swing.border.TitledBorder;
 
 public class PerfilAlunoPanel extends JPanel {
 
@@ -152,19 +159,19 @@ public class PerfilAlunoPanel extends JPanel {
 		lblMetros.setBounds(289, 242, 44, 25);
 		add(lblMetros);
 		
-		JButton btnNewButton = new JButton("Consultar plano");
-		btnNewButton.addActionListener(new ActionListener() {
+		JButton btnConsultarPlano = new JButton("Consultar plano");
+		btnConsultarPlano.setBorder(null);
+		btnConsultarPlano.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				menuBase.mostrarPainelTelaCheia(
                         new PlanoAlunoPanel(menuBase, aluno));
 			}
 		});
-		btnNewButton.setBorderPainted(false);
-		btnNewButton.setBackground(new Color(198, 176, 255));
-		btnNewButton.setForeground(new Color(0, 0, 0));
-		btnNewButton.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		btnNewButton.setBounds(58, 335, 150, 20);
-		add(btnNewButton);
+		btnConsultarPlano.setBackground(new Color(198, 176, 255));
+		btnConsultarPlano.setForeground(new Color(0, 0, 0));
+		btnConsultarPlano.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		btnConsultarPlano.setBounds(58, 319, 150, 36);
+		add(btnConsultarPlano);
 		
 		JButton btnConsultarTreino = new JButton("Consultar treino");
 		btnConsultarTreino.addActionListener(new ActionListener() {
@@ -176,8 +183,8 @@ public class PerfilAlunoPanel extends JPanel {
 		btnConsultarTreino.setBorderPainted(false);
 		btnConsultarTreino.setBackground(new Color(198, 176, 255));
 		btnConsultarTreino.setForeground(new Color(0, 0, 0));
-		btnConsultarTreino.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		btnConsultarTreino.setBounds(218, 335, 150, 20);
+		btnConsultarTreino.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		btnConsultarTreino.setBounds(218, 319, 150, 36);
 		add(btnConsultarTreino);
 		
 		textFieldAltura = new JTextField();
@@ -278,6 +285,21 @@ public class PerfilAlunoPanel extends JPanel {
 		btnExcluir.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnExcluir.setBounds(446, 422, 91, 21);
 		add(btnExcluir);
+		
+		JButton btnVoltar = new JButton("←");
+		btnVoltar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				menuBase.mostrarPainel(new MenuAlunosPanel(menuBase));
+			}
+		});
+		btnVoltar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
+		btnVoltar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btnVoltar.setFont(new Font("Tahoma", Font.BOLD, 18));
+		btnVoltar.setForeground(new Color(124, 77, 255));
+		btnVoltar.setBackground(new Color(255, 255, 255));
+		btnVoltar.setFocusPainted(false);
+		btnVoltar.setBounds(30, 25, 55, 38);
+		add(btnVoltar);
 		
 		lblMatricula = new JLabel("MATRÍCULA");
 		lblMatricula.setForeground(new Color(255, 255, 255));

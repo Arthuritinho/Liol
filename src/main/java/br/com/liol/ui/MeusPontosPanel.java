@@ -55,10 +55,10 @@ public class MeusPontosPanel extends JPanel {
 		btnVoltar.setBounds(30, 25, 55, 38);
 		add(btnVoltar);
 
-		JLabel lblTitulo = new JLabel("MEUS PONTOS");
+		JLabel lblTitulo = new JLabel("Meus pontos");
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
 		lblTitulo.setForeground(new Color(255, 255, 255));
-		lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 24));
+		lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 16));
 		lblTitulo.setBounds(330, 30, 300, 35);
 		add(lblTitulo);
 

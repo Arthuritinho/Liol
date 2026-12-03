@@ -54,17 +54,17 @@ public class PlanoAlunoPanel extends JPanel {
 		add(btnVoltar);
 
 		// Título principal
-		JLabel lblTitulo = new JLabel("PLANO DO ALUNO");
+		JLabel lblTitulo = new JLabel("Plano do aluno");
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
 		lblTitulo.setForeground(new Color(255, 255, 255));
-		lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 24));
-		lblTitulo.setBounds(330, 30, 300, 35);
+		lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 16));
+		lblTitulo.setBounds(399, 43, 161, 20);
 		add(lblTitulo);
 
 		// COLUNA ESQUERDA: TIPO DO PLANO E INFORMAÇÕES ATUAIS ---
 		JLabel lblTipoPlano = new JLabel("Tipo do plano");
 		lblTipoPlano.setForeground(Color.WHITE);
-		lblTipoPlano.setFont(new Font("Tahoma", Font.PLAIN, 18));
+		lblTipoPlano.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblTipoPlano.setBounds(115, 100, 150, 25);
 		add(lblTipoPlano);
 
@@ -73,7 +73,7 @@ public class PlanoAlunoPanel extends JPanel {
 		JRadioButton rdbtnMensal = new JRadioButton("Mensal");
 		rdbtnMensal.setBackground(Color.BLACK);
 		rdbtnMensal.setForeground(Color.WHITE);
-		rdbtnMensal.setFont(new Font("Tahoma", Font.PLAIN, 17));
+		rdbtnMensal.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		rdbtnMensal.setFocusPainted(false);
 		rdbtnMensal.setBounds(175, 138, 130, 28);
 		grupoPlanos.add(rdbtnMensal);
@@ -82,7 +82,7 @@ public class PlanoAlunoPanel extends JPanel {
 		JRadioButton rdbtnTrimestral = new JRadioButton("Trimestral");
 		rdbtnTrimestral.setBackground(Color.BLACK);
 		rdbtnTrimestral.setForeground(Color.WHITE);
-		rdbtnTrimestral.setFont(new Font("Tahoma", Font.PLAIN, 17));
+		rdbtnTrimestral.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		rdbtnTrimestral.setFocusPainted(false);
 		rdbtnTrimestral.setBounds(175, 173, 130, 28);
 		grupoPlanos.add(rdbtnTrimestral);
@@ -91,7 +91,7 @@ public class PlanoAlunoPanel extends JPanel {
 		JRadioButton rdbtnSemestral = new JRadioButton("Semestral");
 		rdbtnSemestral.setBackground(Color.BLACK);
 		rdbtnSemestral.setForeground(Color.WHITE);
-		rdbtnSemestral.setFont(new Font("Tahoma", Font.PLAIN, 17));
+		rdbtnSemestral.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		rdbtnSemestral.setFocusPainted(false);
 		rdbtnSemestral.setBounds(175, 208, 130, 28);
 		grupoPlanos.add(rdbtnSemestral);
@@ -101,7 +101,7 @@ public class PlanoAlunoPanel extends JPanel {
 		rdbtnAnual.setSelected(true);
 		rdbtnAnual.setBackground(Color.BLACK);
 		rdbtnAnual.setForeground(Color.WHITE);
-		rdbtnAnual.setFont(new Font("Tahoma", Font.PLAIN, 17));
+		rdbtnAnual.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		rdbtnAnual.setFocusPainted(false);
 		rdbtnAnual.setBounds(175, 243, 130, 28);
 		grupoPlanos.add(rdbtnAnual);
@@ -113,7 +113,7 @@ public class PlanoAlunoPanel extends JPanel {
 		lblValorAtual.setBackground(new Color(149, 117, 255));
 		lblValorAtual.setForeground(Color.WHITE);
 		lblValorAtual.setHorizontalAlignment(SwingConstants.CENTER);
-		lblValorAtual.setFont(new Font("Tahoma", Font.BOLD, 16));
+		lblValorAtual.setFont(new Font("Tahoma", Font.BOLD, 14));
 		lblValorAtual.setBounds(115, 295, 210, 32);
 		add(lblValorAtual);
 
@@ -122,14 +122,14 @@ public class PlanoAlunoPanel extends JPanel {
 		lblVencimento.setBackground(new Color(149, 117, 255));
 		lblVencimento.setForeground(Color.WHITE);
 		lblVencimento.setHorizontalAlignment(SwingConstants.CENTER);
-		lblVencimento.setFont(new Font("Tahoma", Font.BOLD, 16));
+		lblVencimento.setFont(new Font("Tahoma", Font.BOLD, 14));
 		lblVencimento.setBounds(115, 340, 210, 32);
 		add(lblVencimento);
 
 		// --- COLUNA DIREITA: ÚLTIMOS PAGAMENTOS ---
 		JLabel lblUltimosPagamentos = new JLabel("Últimos pagamentos:");
 		lblUltimosPagamentos.setForeground(Color.WHITE);
-		lblUltimosPagamentos.setFont(new Font("Tahoma", Font.PLAIN, 18));
+		lblUltimosPagamentos.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblUltimosPagamentos.setBounds(415, 100, 200, 25);
 		add(lblUltimosPagamentos);
 

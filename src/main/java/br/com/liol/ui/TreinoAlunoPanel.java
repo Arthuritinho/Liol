@@ -44,7 +44,7 @@ public class TreinoAlunoPanel extends JPanel {
 		setBackground(new Color(0, 0, 0));
 		setLayout(null);
 		
-		JButton btnVoltar = new JButton("<-");
+		JButton btnVoltar = new JButton("←");
 		btnVoltar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				menuBase.mostrarPainel(

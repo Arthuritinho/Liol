@@ -137,7 +137,7 @@ public class MenuBase extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				panelConteudo.removeAll();
 		        
-		        MenuFuncionariosPanel perfil = new MenuFuncionariosPanel();
+		        MenuFuncionariosPanel perfil = new MenuFuncionariosPanel(MenuBase.this);
 		        perfil.setBounds(0, 0, 680, 483);
 
 		        panelConteudo.add(perfil);

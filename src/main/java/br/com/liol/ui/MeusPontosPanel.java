@@ -18,11 +18,15 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
+import br.com.liol.entities.Funcionario;
+
 public class MeusPontosPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 	private TelaLogin telaLogin;
 	private JPanel painelListaPontos;
+	private MenuBase menuBase;
+	private Funcionario funcionario;
 
 	public MeusPontosPanel(TelaLogin telaLogin) {
 		this();
@@ -34,18 +38,15 @@ public class MeusPontosPanel extends JPanel {
 		setLayout(null);
 		setBounds(0, 0, 960, 540);
 
-		JButton btnVoltar = new JButton("<-");
-		btnVoltar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				Container parent = getParent();
-				if (parent != null) {
-					parent.removeAll();
-					parent.add(new MenuFuncionariosPanel());
-					parent.revalidate();
-					parent.repaint();
-				}
-			}
-		});
+		JLabel lblTitulo = new JLabel("Meus pontos");
+		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
+		lblTitulo.setForeground(new Color(255, 255, 255));
+		lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 16));
+		lblTitulo.setBounds(330, 30, 300, 35);
+		add(lblTitulo);
+		
+		JButton btnVoltar = new JButton("←");
+		
 		btnVoltar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
 		btnVoltar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnVoltar.setFont(new Font("Tahoma", Font.BOLD, 18));
@@ -54,13 +55,6 @@ public class MeusPontosPanel extends JPanel {
 		btnVoltar.setFocusPainted(false);
 		btnVoltar.setBounds(30, 25, 55, 38);
 		add(btnVoltar);
-
-		JLabel lblTitulo = new JLabel("Meus pontos");
-		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-		lblTitulo.setForeground(new Color(255, 255, 255));
-		lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 16));
-		lblTitulo.setBounds(330, 30, 300, 35);
-		add(lblTitulo);
 
 		JPanel painelMoldura = new JPanel();
 		painelMoldura.setBackground(Color.BLACK);

@@ -23,6 +23,7 @@ public class MenuAlunosPanel extends JPanel {
 	/**
 	 * Create the panel.
 	 */
+	
 	public MenuAlunosPanel(MenuBase menuBase) {
 		this.menuBase = menuBase;
 		setBackground(new Color(0, 0, 0));
@@ -36,6 +37,7 @@ public class MenuAlunosPanel extends JPanel {
 		lblMenuAlunos.setForeground(new Color(255, 255, 255));
 		
 		JButton btnCadastrar = new JButton("Cadastrar");
+		btnCadastrar.setForeground(new Color(124, 77, 255));
 		btnCadastrar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnCadastrar.setBounds(284, 415, 111, 21);
 		add(btnCadastrar);
@@ -51,6 +53,14 @@ public class MenuAlunosPanel extends JPanel {
 		AlunosPanel.setBackground(new Color(0, 0, 0));
 		scrollPane.setViewportView(AlunosPanel);
 		AlunosPanel.setLayout(new GridLayout(0, 3, 15, 15));
+		
+		btnCadastrar.addActionListener(e -> {
+
+		    menuBase.mostrarPainel(
+		        new PerfilAlunoPanel(menuBase, null)
+		    );
+
+		});
 		
         List<Aluno> alunos = MockupAlunos.listar();
 
@@ -77,10 +87,13 @@ public class MenuAlunosPanel extends JPanel {
             });
 
             AlunosPanel.add(btnAluno);
-        }
-
+            
         scrollPane.setViewportView(AlunosPanel);
 		
+        }
+	
 	}
+	
+
 	
 }

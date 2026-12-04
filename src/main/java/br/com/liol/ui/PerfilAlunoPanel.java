@@ -1,26 +1,26 @@
 package br.com.liol.ui;
 
-import javax.swing.JPanel;
-import javax.swing.JLabel;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Font;
-import javax.swing.SwingConstants;
-import javax.swing.JTextField;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+
+import javax.swing.ButtonGroup;
 import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
 import br.com.liol.entities.Aluno;
-
-import javax.swing.JRadioButton;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import javax.swing.border.EtchedBorder;
-import javax.swing.border.CompoundBorder;
-import javax.swing.border.BevelBorder;
-import javax.swing.border.MatteBorder;
-import javax.swing.border.SoftBevelBorder;
-import javax.swing.border.TitledBorder;
+import br.com.liol.entities.enums.Objetivo;
+import br.com.liol.entities.enums.StatusMatricula;
 
 public class PerfilAlunoPanel extends JPanel {
 
@@ -52,6 +52,10 @@ public class PerfilAlunoPanel extends JPanel {
 	private JRadioButton rdbtnCondicionamento;
 	
 	private MenuBase menuBase;
+	private JButton btnEditar;
+	private JButton btnSalvar;
+	private final ButtonGroup buttonGroup = new ButtonGroup();
+	private final ButtonGroup buttonGroup_1 = new ButtonGroup();
 
 	/**
 	 * Create the panel.
@@ -215,6 +219,7 @@ public class PerfilAlunoPanel extends JPanel {
 		add(textFieldEmail);
 		
 		rdbtnCondicionamento = new JRadioButton("Condicionamento");
+		buttonGroup_1.add(rdbtnCondicionamento);
 		rdbtnCondicionamento.setEnabled(false);
 		rdbtnCondicionamento.setFocusable(false);
 		rdbtnCondicionamento.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -224,6 +229,7 @@ public class PerfilAlunoPanel extends JPanel {
 		add(rdbtnCondicionamento);
 		
 		rdbtnEmagrecimento = new JRadioButton("Emagrecimento");
+		buttonGroup_1.add(rdbtnEmagrecimento);
 		rdbtnEmagrecimento.setEnabled(false);
 		rdbtnEmagrecimento.setFocusable(false);
 		rdbtnEmagrecimento.setForeground(new Color(255, 255, 255));
@@ -233,6 +239,7 @@ public class PerfilAlunoPanel extends JPanel {
 		add(rdbtnEmagrecimento);
 		
 		rdbtnHipertrofia = new JRadioButton("Hipertrofia");
+		buttonGroup_1.add(rdbtnHipertrofia);
 		rdbtnHipertrofia.setEnabled(false);
 		rdbtnHipertrofia.setFocusable(false);
 		rdbtnHipertrofia.setForeground(new Color(255, 255, 255));
@@ -242,6 +249,7 @@ public class PerfilAlunoPanel extends JPanel {
 		add(rdbtnHipertrofia);
 		
 		rdbtnExpirada = new JRadioButton("Expirada");
+		buttonGroup.add(rdbtnExpirada);
 		rdbtnExpirada.setEnabled(false);
 		rdbtnExpirada.setFocusable(false);
 		rdbtnExpirada.setForeground(new Color(255, 255, 255));
@@ -251,6 +259,7 @@ public class PerfilAlunoPanel extends JPanel {
 		add(rdbtnExpirada);
 		
 		rdbtnCancelada = new JRadioButton("Cancelada");
+		buttonGroup.add(rdbtnCancelada);
 		rdbtnCancelada.setEnabled(false);
 		rdbtnCancelada.setFocusable(false);
 		rdbtnCancelada.setForeground(new Color(255, 255, 255));
@@ -260,6 +269,7 @@ public class PerfilAlunoPanel extends JPanel {
 		add(rdbtnCancelada);
 		
 		rdbtnAtiva = new JRadioButton("Ativa");
+		buttonGroup.add(rdbtnAtiva);
 		rdbtnAtiva.setEnabled(false);
 		rdbtnAtiva.setFocusable(false);
 		rdbtnAtiva.setForeground(new Color(255, 255, 255));
@@ -268,13 +278,67 @@ public class PerfilAlunoPanel extends JPanel {
 		rdbtnAtiva.setBounds(430, 126, 156, 20);
 		add(rdbtnAtiva);
 		
-		JButton btnEditar = new JButton("Editar");
+		btnEditar = new JButton("Editar");
+		btnEditar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				alternarModoEdicao(true);
+			}
+		});
+		btnEditar.setEnabled(true);
 		btnEditar.setForeground(new Color(124, 77, 255));
 		btnEditar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnEditar.setBounds(132, 422, 91, 21);
 		add(btnEditar);
 		
-		JButton btnSalvar = new JButton("Salvar");
+		btnSalvar = new JButton("Salvar");
+		btnSalvar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				try {
+				    String nome = textFieldNome.getText().trim();
+				    if (nome.isEmpty()) {
+				        JOptionPane.showMessageDialog(PerfilAlunoPanel.this, "O nome não pode ficar vazio.");
+				        return;
+				    }
+
+				    LocalDate dataNasc = LocalDate.parse(textFieldDataNasc.getText().trim());
+				    double peso = Double.parseDouble(textFieldPeso.getText().trim().replace(",", "."));
+				    double altura = Double.parseDouble(textFieldAltura.getText().trim().replace(",", "."));
+
+				    aluno.setNomeCompleto(nome);
+				    aluno.setCpf(textFieldCPF.getText().trim());
+				    aluno.setDataNasc(dataNasc);
+				    aluno.setTelefone(textFieldTelefone.getText().trim());
+				    aluno.setPeso(peso);
+				    aluno.setAltura(altura);
+				    aluno.setEmail(textFieldEmail.getText().trim());
+
+				    if (rdbtnAtiva.isSelected()) {
+				        aluno.setMatricula(StatusMatricula.ATIVA);
+				    } else if (rdbtnExpirada.isSelected()) {
+				        aluno.setMatricula(StatusMatricula.EXPIRADA);
+				    } else if (rdbtnCancelada.isSelected()) {
+				        aluno.setMatricula(StatusMatricula.CANCELADA);
+				    }
+
+				    if (rdbtnHipertrofia.isSelected()) {
+				        aluno.setObjetivo(Objetivo.HIPERTROFIA);
+				    } else if (rdbtnEmagrecimento.isSelected()) {
+				        aluno.setObjetivo(Objetivo.EMAGRECIMENTO);
+				    } else if (rdbtnCondicionamento.isSelected()) {
+				        aluno.setObjetivo(Objetivo.CONDICIONAMENTO);
+				    }
+
+				    alternarModoEdicao(false);
+				    JOptionPane.showMessageDialog(PerfilAlunoPanel.this, "Perfil atualizado com sucesso!");
+
+				} catch (DateTimeParseException ex) {
+				    JOptionPane.showMessageDialog(PerfilAlunoPanel.this, "Data inválida! Use o padrão AAAA-MM-DD.");
+				} catch (NumberFormatException ex) {
+				    JOptionPane.showMessageDialog(PerfilAlunoPanel.this, "Peso e Altura devem ser números válidos.");
+				}
+			}
+		});
+		btnSalvar.setEnabled(false);
 		btnSalvar.setForeground(new Color(124, 77, 255));
 		btnSalvar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnSalvar.setBounds(289, 422, 91, 21);
@@ -285,6 +349,12 @@ public class PerfilAlunoPanel extends JPanel {
 		btnExcluir.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnExcluir.setBounds(446, 422, 91, 21);
 		add(btnExcluir);
+		
+		if (!eGerenteOuRecepcionista()) {
+			btnEditar.setVisible(false);
+			btnSalvar.setVisible(false);
+			btnExcluir.setVisible(false);
+		}
 		
 		JButton btnVoltar = new JButton("←");
 		btnVoltar.addActionListener(new ActionListener() {
@@ -362,5 +432,48 @@ public class PerfilAlunoPanel extends JPanel {
 		    break;
 		}
 		
+	}
+	private void alternarModoEdicao(boolean liberar) {
+		Color corFundo;
+		if (liberar) {
+			corFundo = new Color(35, 35, 35);
+		} else {
+			corFundo = Color.BLACK;
+		}
+
+		textFieldNome.setEditable(liberar);
+		textFieldNome.setBackground(corFundo);
+		
+		textFieldCPF.setEditable(liberar);
+		textFieldCPF.setBackground(corFundo);
+
+		textFieldDataNasc.setEditable(liberar);
+		textFieldDataNasc.setBackground(corFundo);
+
+		textFieldTelefone.setEditable(liberar);
+		textFieldTelefone.setBackground(corFundo);
+
+		textFieldPeso.setEditable(liberar);
+		textFieldPeso.setBackground(corFundo);
+
+		textFieldAltura.setEditable(liberar);
+		textFieldAltura.setBackground(corFundo);
+
+		textFieldEmail.setEditable(liberar);
+		textFieldEmail.setBackground(corFundo);
+
+		rdbtnAtiva.setEnabled(liberar);
+		rdbtnExpirada.setEnabled(liberar);
+		rdbtnCancelada.setEnabled(liberar);
+
+		rdbtnHipertrofia.setEnabled(liberar);
+		rdbtnEmagrecimento.setEnabled(liberar);
+		rdbtnCondicionamento.setEnabled(liberar);
+
+		btnSalvar.setEnabled(liberar);
+		btnEditar.setEnabled(!liberar);
+	}
+	private boolean eGerenteOuRecepcionista() {
+		return (menuBase instanceof MenuGerentePanel) || (menuBase instanceof MenuRecepcionistaPanel);
 	}
 }

@@ -432,10 +432,8 @@ public class PerfilFuncionarioPanel extends JPanel {
 		if (funcionario != null) {
 
 		    textFieldNome.setText(funcionario.getNomeCompleto());
-		    textFieldNome.setToolTipText(nome);
 
 		    textFieldCPF.setText(funcionario.getCpf());
-		    textFieldCPF.setToolTipText(cpf);
 
 		    if (funcionario.getDataNasc() != null) {
 		        textFieldDataNasc.setText(

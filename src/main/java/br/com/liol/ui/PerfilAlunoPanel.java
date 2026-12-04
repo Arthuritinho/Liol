@@ -75,6 +75,21 @@ public class PerfilAlunoPanel extends JPanel {
 		lblTitulo.setBounds(271, 43, 128, 20);
 		add(lblTitulo);
 		
+		JButton btnVoltar = new JButton("←");
+		btnVoltar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				menuBase.mostrarPainel(new MenuAlunosPanel(menuBase));
+			}
+		});
+		btnVoltar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
+		btnVoltar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btnVoltar.setFont(new Font("Tahoma", Font.BOLD, 18));
+		btnVoltar.setForeground(new Color(124, 77, 255));
+		btnVoltar.setBackground(new Color(255, 255, 255));
+		btnVoltar.setFocusPainted(false);
+		btnVoltar.setBounds(30, 25, 55, 38);
+		add(btnVoltar);
+		
 		textFieldNome = new JTextField();
 		textFieldNome.setForeground(new Color(255, 255, 255));
 		textFieldNome.setEditable(false);
@@ -301,7 +316,12 @@ public class PerfilAlunoPanel extends JPanel {
 				        JOptionPane.showMessageDialog(PerfilAlunoPanel.this, "O nome não pode ficar vazio.");
 				        return;
 				    }
-
+				    
+				    String cpf = textFieldCPF.getText().trim();
+				    if (cpf.isEmpty()) {
+				    	JOptionPane.showMessageDialog(PerfilAlunoPanel.this, "O CPF não pode ficar vazio.");
+				    	return;
+				    }
 				    LocalDate dataNasc = LocalDate.parse(textFieldDataNasc.getText().trim());
 				    double peso = Double.parseDouble(textFieldPeso.getText().trim().replace(",", "."));
 				    double altura = Double.parseDouble(textFieldAltura.getText().trim().replace(",", "."));
@@ -334,7 +354,7 @@ public class PerfilAlunoPanel extends JPanel {
 				    JOptionPane.showMessageDialog(PerfilAlunoPanel.this, "Perfil atualizado com sucesso!");
 
 				} catch (DateTimeParseException ex) {
-				    JOptionPane.showMessageDialog(PerfilAlunoPanel.this, "Data inválida! Use o padrão AAAA-MM-DD.");
+				    JOptionPane.showMessageDialog(PerfilAlunoPanel.this, "Data inválida. Use o padrão AAAA-MM-DD.");
 				} catch (NumberFormatException ex) {
 				    JOptionPane.showMessageDialog(PerfilAlunoPanel.this, "Peso e Altura devem ser números válidos.");
 				}
@@ -357,21 +377,6 @@ public class PerfilAlunoPanel extends JPanel {
 			btnSalvar.setVisible(false);
 			btnExcluir.setVisible(false);
 		}
-		
-		JButton btnVoltar = new JButton("←");
-		btnVoltar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				menuBase.mostrarPainel(new MenuAlunosPanel(menuBase));
-			}
-		});
-		btnVoltar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
-		btnVoltar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-		btnVoltar.setFont(new Font("Tahoma", Font.BOLD, 18));
-		btnVoltar.setForeground(new Color(124, 77, 255));
-		btnVoltar.setBackground(new Color(255, 255, 255));
-		btnVoltar.setFocusPainted(false);
-		btnVoltar.setBounds(30, 25, 55, 38);
-		add(btnVoltar);
 		
 		lblMatricula = new JLabel("MATRÍCULA");
 		lblMatricula.setForeground(new Color(255, 255, 255));
@@ -403,8 +408,9 @@ public class PerfilAlunoPanel extends JPanel {
 		    }
 
 		    if (aluno.getEmail() != null) {
-		        textFieldEmail.setText(
-		                aluno.getEmail());
+		    	String email = aluno.getEmail();
+		        textFieldEmail.setText(email);
+		        textFieldEmail.setToolTipText(email);
 		    }
 
 		    textFieldPeso.setText(

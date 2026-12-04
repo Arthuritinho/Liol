@@ -2,11 +2,15 @@ package br.com.liol.ui;
 
 import javax.swing.JPanel;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 import javax.swing.SwingConstants;
 import javax.swing.JTextField;
@@ -14,6 +18,11 @@ import javax.swing.JButton;
 import javax.swing.border.LineBorder;
 
 import br.com.liol.entities.Funcionario;
+import br.com.liol.entities.Gerente;
+import br.com.liol.entities.Instrutor;
+import br.com.liol.entities.enums.Objetivo;
+import br.com.liol.entities.enums.StatusFuncionario;
+import br.com.liol.entities.enums.StatusMatricula;
 
 import javax.swing.JRadioButton;
 import javax.swing.ButtonGroup;
@@ -87,38 +96,78 @@ public class PerfilFuncionarioPanel extends JPanel {
 		btnVoltar.setFocusPainted(false);
 		btnVoltar.setBounds(30, 25, 55, 38);
 		add(btnVoltar);
-		btnVoltar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
-		btnVoltar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-		btnVoltar.setFont(new Font("Tahoma", Font.BOLD, 18));
-		btnVoltar.setForeground(new Color(124, 77, 255));
-		btnVoltar.setBackground(new Color(255, 255, 255));
-		btnVoltar.setFocusPainted(false);
-		btnVoltar.setBounds(30, 25, 55, 38);
-		add(btnVoltar);
 		
 		textFieldNome = new JTextField();
+		textFieldNome.setEditable(false);
 		textFieldNome.setForeground(new Color(255, 255, 255));
 		textFieldNome.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
 		textFieldNome.setBackground(new Color(0, 0, 0));
-		textFieldNome.setBounds(178, 102, 96, 18);
+		textFieldNome.setBounds(178, 102, 131, 18);
 		add(textFieldNome);
 		textFieldNome.setColumns(10);
 		
 		textFieldCPF = new JTextField();
+		textFieldCPF.setEditable(false);
 		textFieldCPF.setForeground(new Color(255, 255, 255));
 		textFieldCPF.setBackground(Color.BLACK);
 		textFieldCPF.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
-		textFieldCPF.setBounds(178, 130, 96, 18);
+		textFieldCPF.setBounds(178, 130, 131, 18);
 		add(textFieldCPF);
 		textFieldCPF.setColumns(10);
 		
 		textFieldDataNasc = new JTextField();
+		textFieldDataNasc.setEditable(false);
 		textFieldDataNasc.setForeground(new Color(255, 255, 255));
 		textFieldDataNasc.setBackground(Color.BLACK);
 		textFieldDataNasc.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
-		textFieldDataNasc.setBounds(178, 158, 96, 18);
+		textFieldDataNasc.setBounds(178, 158, 131, 18);
 		add(textFieldDataNasc);
 		textFieldDataNasc.setColumns(10);
+		
+		textFieldTelefone = new JTextField();
+		textFieldTelefone.setEditable(false);
+		textFieldTelefone.setForeground(new Color(255, 255, 255));
+		textFieldTelefone.setColumns(10);
+		textFieldTelefone.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
+		textFieldTelefone.setBackground(Color.BLACK);
+		textFieldTelefone.setBounds(178, 184, 131, 18);
+		add(textFieldTelefone);
+		
+		textFieldEndereco = new JTextField();
+		textFieldEndereco.setEditable(false);
+		textFieldEndereco.setForeground(new Color(255, 255, 255));
+		textFieldEndereco.setColumns(10);
+		textFieldEndereco.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
+		textFieldEndereco.setBackground(Color.BLACK);
+		textFieldEndereco.setBounds(178, 213, 131, 18);
+		add(textFieldEndereco);
+		
+		textFieldAdmissao = new JTextField();
+		textFieldAdmissao.setEditable(false);
+		textFieldAdmissao.setForeground(new Color(255, 255, 255));
+		textFieldAdmissao.setColumns(10);
+		textFieldAdmissao.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
+		textFieldAdmissao.setBackground(Color.BLACK);
+		textFieldAdmissao.setBounds(178, 241, 131, 18);
+		add(textFieldAdmissao);
+		
+		textFieldSalario = new JTextField();
+		textFieldSalario.setEditable(false);
+		textFieldSalario.setForeground(new Color(255, 255, 255));
+		textFieldSalario.setColumns(10);
+		textFieldSalario.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
+		textFieldSalario.setBackground(Color.BLACK);
+		textFieldSalario.setBounds(178, 270, 131, 18);
+		add(textFieldSalario);
+		
+		textFieldEmail = new JTextField();
+		textFieldEmail.setEditable(false);
+		textFieldEmail.setForeground(new Color(255, 255, 255));
+		textFieldEmail.setColumns(10);
+		textFieldEmail.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
+		textFieldEmail.setBackground(Color.BLACK);
+		textFieldEmail.setBounds(178, 297, 131, 18);
+		add(textFieldEmail);
 		
 		lblNome = new JLabel("Nome");
 		lblNome.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -144,29 +193,32 @@ public class PerfilFuncionarioPanel extends JPanel {
 		lblTelefone.setBounds(58, 185, 80, 17);
 		add(lblTelefone);
 		
+		lblEndereco = new JLabel("Endereço");
+		lblEndereco.setForeground(Color.WHITE);
+		lblEndereco.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblEndereco.setBounds(58, 212, 128, 17);
+		add(lblEndereco);
+		
+		lblAdmissao = new JLabel("Admissão");
+		lblAdmissao.setForeground(Color.WHITE);
+		lblAdmissao.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblAdmissao.setBounds(58, 242, 80, 17);
+		add(lblAdmissao);
+		
 		lblSalario = new JLabel("Salário");
 		lblSalario.setForeground(Color.WHITE);
 		lblSalario.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblSalario.setBounds(58, 269, 44, 17);
 		add(lblSalario);
 		
-		textFieldTelefone = new JTextField();
-		textFieldTelefone.setForeground(new Color(255, 255, 255));
-		textFieldTelefone.setColumns(10);
-		textFieldTelefone.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
-		textFieldTelefone.setBackground(Color.BLACK);
-		textFieldTelefone.setBounds(178, 184, 96, 18);
-		add(textFieldTelefone);
+		lblEmail = new JLabel("Email");
+		lblEmail.setForeground(Color.WHITE);
+		lblEmail.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblEmail.setBounds(58, 296, 44, 17);
+		add(lblEmail);
 		
-		textFieldSalario = new JTextField();
-		textFieldSalario.setForeground(new Color(255, 255, 255));
-		textFieldSalario.setColumns(10);
-		textFieldSalario.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
-		textFieldSalario.setBackground(Color.BLACK);
-		textFieldSalario.setBounds(178, 270, 96, 18);
-		add(textFieldSalario);
-		
-		JRadioButton rdbtnGerente = new JRadioButton("Gerente");
+		rdbtnGerente = new JRadioButton("Gerente");
+		rdbtnGerente.setEnabled(false);
 		btnGroupCargo.add(rdbtnGerente);
 		rdbtnGerente.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		rdbtnGerente.setBackground(Color.BLACK);
@@ -174,7 +226,8 @@ public class PerfilFuncionarioPanel extends JPanel {
 		rdbtnGerente.setBounds(430, 290, 91, 20);
 		add(rdbtnGerente);
 		
-		JRadioButton rdbtnInstrutor = new JRadioButton("Instrutor");
+		rdbtnInstrutor = new JRadioButton("Instrutor");
+		rdbtnInstrutor.setEnabled(false);
 		btnGroupCargo.add(rdbtnInstrutor);
 		rdbtnInstrutor.setForeground(Color.WHITE);
 		rdbtnInstrutor.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -182,7 +235,8 @@ public class PerfilFuncionarioPanel extends JPanel {
 		rdbtnInstrutor.setBounds(430, 268, 91, 20);
 		add(rdbtnInstrutor);
 		
-		JRadioButton rdbtnRecepcionista = new JRadioButton("Recepcionista");
+		rdbtnRecepcionista = new JRadioButton("Recepcionista");
+		rdbtnRecepcionista.setEnabled(false);
 		btnGroupCargo.add(rdbtnRecepcionista);
 		rdbtnRecepcionista.setForeground(Color.WHITE);
 		rdbtnRecepcionista.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -190,7 +244,8 @@ public class PerfilFuncionarioPanel extends JPanel {
 		rdbtnRecepcionista.setBounds(430, 246, 156, 20);
 		add(rdbtnRecepcionista);
 		
-		JRadioButton rdbtnFerias = new JRadioButton("Férias");
+		rdbtnFerias = new JRadioButton("Férias");
+		rdbtnFerias.setEnabled(false);
 		btnGroupStatus.add(rdbtnFerias);
 		rdbtnFerias.setForeground(Color.WHITE);
 		rdbtnFerias.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -198,7 +253,8 @@ public class PerfilFuncionarioPanel extends JPanel {
 		rdbtnFerias.setBounds(430, 148, 156, 20);
 		add(rdbtnFerias);
 		
-		JRadioButton rdbtnLicenca = new JRadioButton("Licença");
+		rdbtnLicenca = new JRadioButton("Licença");
+		rdbtnLicenca.setEnabled(false);
 		btnGroupStatus.add(rdbtnLicenca);
 		rdbtnLicenca.setForeground(Color.WHITE);
 		rdbtnLicenca.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -206,7 +262,8 @@ public class PerfilFuncionarioPanel extends JPanel {
 		rdbtnLicenca.setBounds(430, 170, 156, 20);
 		add(rdbtnLicenca);
 		
-		JRadioButton rdbtnAtivo = new JRadioButton("Ativo");
+		rdbtnAtivo = new JRadioButton("Ativo");
+		rdbtnAtivo.setEnabled(false);
 		btnGroupStatus.add(rdbtnAtivo);
 		rdbtnAtivo.setForeground(Color.WHITE);
 		rdbtnAtivo.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -214,13 +271,65 @@ public class PerfilFuncionarioPanel extends JPanel {
 		rdbtnAtivo.setBounds(430, 126, 156, 20);
 		add(rdbtnAtivo);
 		
-		JButton btnEditar = new JButton("Editar");
+		btnEditar = new JButton("Editar");
+		btnEditar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				alternarModoEdicao(true);
+			}
+		});
+		btnEditar.setEnabled(true);
 		btnEditar.setForeground(new Color(124, 77, 255));
 		btnEditar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnEditar.setBounds(132, 422, 91, 21);
 		add(btnEditar);
 		
-		JButton btnSalvar = new JButton("Salvar");
+		btnSalvar = new JButton("Salvar");
+		btnSalvar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				try {
+				    String nome = textFieldNome.getText().trim();
+				    if (nome.isEmpty()) {
+				        JOptionPane.showMessageDialog(PerfilFuncionarioPanel.this, "O nome não pode ficar vazio.");
+				        return;
+				    }
+				    
+				    String cpf = textFieldCPF.getText().trim();
+				    if (cpf.isEmpty()) {
+				    	JOptionPane.showMessageDialog(PerfilFuncionarioPanel.this, "O CPF não pode ficar vazio.");
+				    	return;
+				    }
+				    LocalDate dataNasc = LocalDate.parse(textFieldDataNasc.getText().trim());
+				    LocalDate dataAdmissao = LocalDate.parse(textFieldAdmissao.getText().trim());
+				    Double salario = Double.parseDouble(textFieldSalario.getText().trim());
+
+				    funcionario.setNomeCompleto(nome);
+				    funcionario.setCpf(textFieldCPF.getText().trim());
+				    funcionario.setDataNasc(dataNasc);
+				    funcionario.setTelefone(textFieldTelefone.getText().trim());
+				    //funcionario.setEndereco(textFieldEndereco.getText().trim()); //O método não existe. precisa criar na classe Pessoa
+				    funcionario.setDataAdmissao(dataAdmissao);
+				    funcionario.setSalario(salario);
+				    funcionario.setEmail(textFieldEmail.getText().trim());
+
+				    if (rdbtnAtivo.isSelected()) {
+				        funcionario.setStatusFuncionario(StatusFuncionario.ATIVO);
+				    } else if (rdbtnLicenca.isSelected()) {
+				    	funcionario.setStatusFuncionario(StatusFuncionario.LICENCA);
+				    } else if (rdbtnFerias.isSelected()) {
+				    	funcionario.setStatusFuncionario(StatusFuncionario.FERIAS);
+				    }
+				    
+				    alternarModoEdicao(false);
+				    JOptionPane.showMessageDialog(PerfilFuncionarioPanel.this, "Perfil atualizado com sucesso!");
+
+				} catch (DateTimeParseException ex) {
+				    JOptionPane.showMessageDialog(PerfilFuncionarioPanel.this, "Data(s) inválida(s). Use o padrão AAAA-MM-DD.");
+				} catch (NumberFormatException ex) {
+				    JOptionPane.showMessageDialog(PerfilFuncionarioPanel.this, "Salário deve ser um número válido.");
+				}
+			}
+		});
+		btnSalvar.setEnabled(false);
 		btnSalvar.setForeground(new Color(124, 77, 255));
 		btnSalvar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnSalvar.setBounds(289, 422, 91, 21);
@@ -231,6 +340,12 @@ public class PerfilFuncionarioPanel extends JPanel {
 		btnExcluir.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnExcluir.setBounds(446, 422, 91, 21);
 		add(btnExcluir);
+		
+		if (!eGerente()) {
+			btnEditar.setVisible(false);
+			btnSalvar.setVisible(false);
+			btnExcluir.setVisible(false);
+		}
 		
 		lblStatus = new JLabel("STATUS");
 		lblStatus.setForeground(new Color(255, 255, 255));
@@ -244,70 +359,28 @@ public class PerfilFuncionarioPanel extends JPanel {
 		lblCargo.setBounds(430, 217, 96, 18);
 		add(lblCargo);
 		
-		textFieldAdmissao = new JTextField();
-		textFieldAdmissao.setForeground(new Color(255, 255, 255));
-		textFieldAdmissao.setColumns(10);
-		textFieldAdmissao.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
-		textFieldAdmissao.setBackground(Color.BLACK);
-		textFieldAdmissao.setBounds(178, 241, 96, 18);
-		add(textFieldAdmissao);
-		
-		lblAdmissao = new JLabel("Admissão");
-		lblAdmissao.setForeground(Color.WHITE);
-		lblAdmissao.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblAdmissao.setBounds(58, 242, 80, 17);
-		add(lblAdmissao);
-		
-		lblEndereco = new JLabel("Endereço");
-		lblEndereco.setForeground(Color.WHITE);
-		lblEndereco.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblEndereco.setBounds(58, 212, 128, 17);
-		add(lblEndereco);
-		
-		textFieldEndereco = new JTextField();
-		textFieldEndereco.setForeground(new Color(255, 255, 255));
-		textFieldEndereco.setColumns(10);
-		textFieldEndereco.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
-		textFieldEndereco.setBackground(Color.BLACK);
-		textFieldEndereco.setBounds(178, 213, 96, 18);
-		add(textFieldEndereco);
-		
-		textFieldEmail = new JTextField();
-		textFieldEmail.setForeground(new Color(255, 255, 255));
-		textFieldEmail.setColumns(10);
-		textFieldEmail.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
-		textFieldEmail.setBackground(Color.BLACK);
-		textFieldEmail.setBounds(178, 297, 96, 18);
-		add(textFieldEmail);
-		
-		lblEmail = new JLabel("Email");
-		lblEmail.setForeground(Color.WHITE);
-		lblEmail.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblEmail.setBounds(58, 296, 44, 17);
-		add(lblEmail);
-		
 		textFieldCra = new JTextField();
+		textFieldCra.setEditable(false);
 		textFieldCra.setDisabledTextColor(Color.WHITE);
 		textFieldCra.setBackground(Color.BLACK);
 		textFieldCra.setBorder(new LineBorder(new Color(124, 77, 255), 2));
 		textFieldCra.setVisible(false);
 		textFieldCra.setEnabled(false);
-		textFieldCra.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		textFieldCra.setForeground(new Color(128, 128, 128));
-		textFieldCra.setHorizontalAlignment(SwingConstants.CENTER);
+		textFieldCra.setFont(new Font("Tahoma", Font.PLAIN, 10));
+		textFieldCra.setForeground(new Color(255, 255, 255));
 		textFieldCra.setColumns(10);
 		textFieldCra.setBounds(543, 293, 64, 18);
 		add(textFieldCra);
 		
 		textFieldCref = new JTextField();
+		textFieldCref.setEditable(false);
 		textFieldCref.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
 		textFieldCref.setDisabledTextColor(Color.WHITE);
 		textFieldCref.setBackground(Color.BLACK);
 		textFieldCref.setVisible(false);
 		textFieldCref.setEnabled(false);
-		textFieldCref.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		textFieldCref.setForeground(new Color(124, 77, 255));
-		textFieldCref.setHorizontalAlignment(SwingConstants.CENTER);
+		textFieldCref.setFont(new Font("Tahoma", Font.PLAIN, 10));
+		textFieldCref.setForeground(new Color(255, 255, 255));
 		textFieldCref.setColumns(10);
 		textFieldCref.setBounds(543, 270, 64, 18);
 		add(textFieldCref);
@@ -359,8 +432,10 @@ public class PerfilFuncionarioPanel extends JPanel {
 		if (funcionario != null) {
 
 		    textFieldNome.setText(funcionario.getNomeCompleto());
+		    textFieldNome.setToolTipText(nome);
 
 		    textFieldCPF.setText(funcionario.getCpf());
+		    textFieldCPF.setToolTipText(cpf);
 
 		    if (funcionario.getDataNasc() != null) {
 		        textFieldDataNasc.setText(
@@ -373,13 +448,29 @@ public class PerfilFuncionarioPanel extends JPanel {
 		    }
 
 		    if (funcionario.getEmail() != null) {
-		        textFieldEmail.setText(
-		                funcionario.getEmail());
+		    	String email = funcionario.getEmail();
+		        textFieldEmail.setText(email);
+		        textFieldEmail.setToolTipText(email);
 		    }
 
-		    //TODO if (funcionario.getEndereco() != null)
+		    String endereco = "";
+		    if (funcionario.getLogradouro() != null) {
+		        endereco += funcionario.getLogradouro();
+		    }
+		    if (funcionario.getBairro() != null) {
+		        endereco += " - " + funcionario.getBairro();
+		    }
+		    if (funcionario.getCep() != null) {
+		        endereco += ", " + funcionario.getCep();
+		    }
+		    textFieldEndereco.setText(endereco);
+		    textFieldEndereco.setToolTipText(endereco);
+		    textFieldEndereco.setCaretPosition(0);
 
-		    //TODO if (funcionario.getDataAdmissao() != null)
+		    if (funcionario.getDataAdmissao() != null) {
+		        textFieldAdmissao.setText(
+		                funcionario.getDataAdmissao().toString());
+		    }
 		    
 		    textFieldSalario.setText(
 		            String.valueOf(funcionario.getSalario()));
@@ -403,12 +494,18 @@ public class PerfilFuncionarioPanel extends JPanel {
 	
 			case GERENTE:
 			    rdbtnGerente.setSelected(true);
-			    //TODO GET CRA
+			    Gerente gerente = (Gerente) funcionario;
+			    textFieldCra.setText(String.valueOf(gerente.getCra()));
+			    textFieldCra.setVisible(true);
+			    lblCRA.setVisible(true);
 			    break;
 	
 			case INSTRUTOR:
 			    rdbtnInstrutor.setSelected(true);
-			    //TODO GET CREF
+			    Instrutor instrutor = (Instrutor) funcionario;
+			    textFieldCref.setText(String.valueOf(instrutor.getCref()));
+			    textFieldCref.setVisible(true);
+			    lblCREF.setVisible(true);
 			    break;
 	
 			case RECEPCIONISTA:
@@ -417,10 +514,8 @@ public class PerfilFuncionarioPanel extends JPanel {
 			}
 
 		} else {
-			//TODO ARRUMAR PQ N TA FUNCIONANDO OS BOTOES EDITAR/SALVAR
 
 		    alternarModoEdicao(true);
-
 		    btnEditar.setEnabled(false);
 		}
 	}
@@ -461,14 +556,21 @@ public class PerfilFuncionarioPanel extends JPanel {
 				rdbtnLicenca.setEnabled(liberar);
 				rdbtnFerias.setEnabled(liberar);
 				
-
 				rdbtnGerente.setEnabled(liberar);
+				textFieldCra.setEditable(liberar);
+				textFieldCra.setBackground(corFundo);
+				
 				rdbtnInstrutor.setEnabled(liberar);
+				textFieldCref.setEditable(liberar);
+				textFieldCref.setBackground(corFundo);
+				
 				rdbtnRecepcionista.setEnabled(liberar);
 
 				btnSalvar.setEnabled(liberar);
 				btnEditar.setEnabled(!liberar);
 			}
+			private boolean eGerente() {
+				return (menuBase instanceof MenuGerentePanel);
+			}
 			
-				
-	}
+		}

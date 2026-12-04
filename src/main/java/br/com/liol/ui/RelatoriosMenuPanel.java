@@ -122,12 +122,6 @@ public class RelatoriosMenuPanel extends JPanel {
 		textFieldCpf.setBounds(10, 249, 96, 18);
 		add(textFieldCpf);
 		
-		JButton btnImprimir = new JButton("Imprimir");
-		btnImprimir.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		btnImprimir.setForeground(new Color(124, 77, 255));
-		btnImprimir.setBounds(10, 335, 150, 31);
-		add(btnImprimir);
-		
 		JButton btnBuscar = new JButton("Buscar aluno");
 		btnBuscar.setEnabled(false);
 		btnBuscar.setVisible(false);
@@ -136,6 +130,13 @@ public class RelatoriosMenuPanel extends JPanel {
 		btnBuscar.setBackground(new Color(198, 176, 255));
 		btnBuscar.setBounds(10, 277, 150, 21);
 		add(btnBuscar);
+		
+		JButton btnImprimir_1 = new JButton("Imprimir");
+		btnImprimir_1.setForeground(new Color(124, 77, 255));
+		btnImprimir_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnImprimir_1.setEnabled(true);
+		btnImprimir_1.setBounds(39, 335, 91, 21);
+		add(btnImprimir_1);
 		
 		rdbtnConsultarFaturamentoMensal.addActionListener(e -> {
 			textFieldNome.setVisible(false);

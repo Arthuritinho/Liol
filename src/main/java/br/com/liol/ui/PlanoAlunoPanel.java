@@ -39,9 +39,7 @@ public class PlanoAlunoPanel extends JPanel {
 		JButton btnVoltar = new JButton("←");
 		btnVoltar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				menuBase.mostrarPainel(
-				        new PerfilAlunoPanel(menuBase, aluno)
-				    );
+				menuBase.mostrarPainel(new PerfilAlunoPanel(menuBase, aluno));
 			}
 		});
 		btnVoltar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
@@ -153,33 +151,26 @@ public class PlanoAlunoPanel extends JPanel {
 		scrollPagamentos.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 		scrollPagamentos.getViewport().setBackground(Color.BLACK);
 		add(scrollPagamentos);
-
-		// BOTÕES INFERIORES 
+		
 		JButton btnEditar = new JButton("Editar");
-		btnEditar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnEditar.setForeground(new Color(124, 77, 255));
-		btnEditar.setBackground(Color.WHITE);
-		btnEditar.setFont(new Font("Tahoma", Font.PLAIN, 16));
-		btnEditar.setFocusPainted(false);
-		btnEditar.setBounds(265, 425, 125, 36);
+		btnEditar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnEditar.setEnabled(true);
+		btnEditar.setBounds(282, 435, 91, 21);
 		add(btnEditar);
-
+		
 		JButton btnRenovar = new JButton("Renovar");
-		btnRenovar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnRenovar.setForeground(new Color(124, 77, 255));
-		btnRenovar.setBackground(Color.WHITE);
-		btnRenovar.setFont(new Font("Tahoma", Font.PLAIN, 16));
-		btnRenovar.setFocusPainted(false);
-		btnRenovar.setBounds(418, 425, 125, 36);
+		btnRenovar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnRenovar.setEnabled(true);
+		btnRenovar.setBounds(434, 435, 91, 21);
 		add(btnRenovar);
-
-		JButton btnCancelar = new JButton("Cancelar");
-		btnCancelar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		
+		JButton btnCancelar = new JButton("Editar");
 		btnCancelar.setForeground(new Color(124, 77, 255));
-		btnCancelar.setBackground(Color.WHITE);
-		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 16));
-		btnCancelar.setFocusPainted(false);
-		btnCancelar.setBounds(570, 425, 125, 36);
+		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnCancelar.setEnabled(true);
+		btnCancelar.setBounds(586, 435, 91, 21);
 		add(btnCancelar);
 	}
 

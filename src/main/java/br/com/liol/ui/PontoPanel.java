@@ -5,7 +5,12 @@ import java.awt.Color;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
 import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.SwingConstants;
+
+import javax.swing.JButton;
 
 public class PontoPanel extends JPanel {
 
@@ -25,6 +30,16 @@ public class PontoPanel extends JPanel {
 		lblPonto.setFont(new Font("Tahoma", Font.BOLD, 16));
 		lblPonto.setBounds(259, 43, 161, 20);
 		add(lblPonto);
+		
+		JButton btnMeusPontos = new JButton("Meus pontos");
+		btnMeusPontos.setForeground(Color.BLACK);
+		btnMeusPontos.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		btnMeusPontos.setBorder(null);
+		btnMeusPontos.setBackground(new Color(198, 176, 255));
+		btnMeusPontos.setBounds(265, 360, 150, 36);
+		add(btnMeusPontos);
+		
 	}
+
 
 }

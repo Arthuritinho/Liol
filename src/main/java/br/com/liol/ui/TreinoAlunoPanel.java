@@ -3,6 +3,7 @@ package br.com.liol.ui;
 
 import javax.swing.JPanel;
 import java.awt.Color;
+import java.awt.Container;
 import java.awt.Cursor;
 
 import javax.swing.JLabel;
@@ -47,9 +48,7 @@ public class TreinoAlunoPanel extends JPanel {
 		JButton btnVoltar = new JButton("←");
 		btnVoltar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				menuBase.mostrarPainel(
-				        new PerfilAlunoPanel(menuBase, aluno)
-				    );
+				menuBase.mostrarPainel(new PerfilAlunoPanel(menuBase, aluno));
 			}
 		});
 		btnVoltar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
@@ -61,12 +60,12 @@ public class TreinoAlunoPanel extends JPanel {
 		btnVoltar.setBounds(30, 25, 55, 38);
 		add(btnVoltar);
 		
-		JLabel lblTreinos = new JLabel("Treinos");
-		lblTreinos.setHorizontalAlignment(SwingConstants.CENTER);
-		lblTreinos.setForeground(Color.WHITE);
-		lblTreinos.setFont(new Font("Tahoma", Font.BOLD, 16));
-		lblTreinos.setBounds(399, 43, 161, 20);
-		add(lblTreinos);
+		JLabel lblTreinoDoAluno = new JLabel("Treino do aluno");
+		lblTreinoDoAluno.setHorizontalAlignment(SwingConstants.CENTER);
+		lblTreinoDoAluno.setForeground(Color.WHITE);
+		lblTreinoDoAluno.setFont(new Font("Tahoma", Font.BOLD, 16));
+		lblTreinoDoAluno.setBounds(399, 43, 161, 20);
+		add(lblTreinoDoAluno);
 		
 		JPanel panel = new JPanel();
 		panel.setBorder(new LineBorder(new Color(124, 77, 255), 2));
@@ -122,20 +121,20 @@ public class TreinoAlunoPanel extends JPanel {
 		
 		JButton btnA = new JButton("A");
 		btnA.setFont(new Font("Tahoma", Font.BOLD, 14));
-		btnA.setForeground(new Color(0, 0, 0));
+		btnA.setForeground(new Color(124, 77, 255));
 		btnA.setBackground(new Color(124, 77, 255));
 		btnA.setBounds(20, 41, 42, 32);
 		panel.add(btnA);
 		
 		JButton btnB = new JButton("B");
-		btnB.setForeground(Color.BLACK);
+		btnB.setForeground(new Color(124, 77, 255));
 		btnB.setFont(new Font("Tahoma", Font.BOLD, 14));
 		btnB.setBackground(new Color(124, 77, 255));
 		btnB.setBounds(76, 41, 42, 32);
 		panel.add(btnB);
 		
 		JButton btnC = new JButton("C");
-		btnC.setForeground(Color.BLACK);
+		btnC.setForeground(new Color(124, 77, 255));
 		btnC.setFont(new Font("Tahoma", Font.BOLD, 14));
 		btnC.setBackground(new Color(124, 77, 255));
 		btnC.setBounds(133, 41, 42, 32);
@@ -177,15 +176,17 @@ public class TreinoAlunoPanel extends JPanel {
 		scrollPane.setViewportView(table);
 		
 		JButton btnEditar = new JButton("Editar");
-		btnEditar.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		btnEditar.setForeground(new Color(124, 77, 255));
-		btnEditar.setBounds(236, 425, 125, 36);
+		btnEditar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnEditar.setEnabled(true);
+		btnEditar.setBounds(236, 435, 91, 21);
 		add(btnEditar);
 		
 		JButton btnImprimir = new JButton("Imprimir");
 		btnImprimir.setForeground(new Color(124, 77, 255));
-		btnImprimir.setFont(new Font("Tahoma", Font.PLAIN, 16));
-		btnImprimir.setBounds(597, 425, 125, 36);
+		btnImprimir.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnImprimir.setEnabled(true);
+		btnImprimir.setBounds(597, 435, 91, 21);
 		add(btnImprimir);
 	}
 }

@@ -52,6 +52,7 @@ public class PerfilAlunoPanel extends JPanel {
 	private JRadioButton rdbtnCondicionamento;
 	
 	private MenuBase menuBase;
+	private Aluno aluno;
 	private JButton btnEditar;
 	private JButton btnSalvar;
 	private final ButtonGroup buttonGroup = new ButtonGroup();
@@ -62,6 +63,7 @@ public class PerfilAlunoPanel extends JPanel {
 	 */
 	public PerfilAlunoPanel(MenuBase menuBase, Aluno aluno) {
 		this.menuBase = menuBase;
+		this.aluno = aluno;
 		setForeground(new Color(128, 128, 192));
 		setBackground(new Color(0, 0, 0));
 		setLayout(null);
@@ -384,54 +386,69 @@ public class PerfilAlunoPanel extends JPanel {
 		add(lblObjetivo);
 		
 //Preenche os campos com os dados dos alunos
-		textFieldNome.setText(aluno.getNomeCompleto());
+		if (aluno != null) {
 
-		textFieldCPF.setText(aluno.getCpf());
+		    textFieldNome.setText(aluno.getNomeCompleto());
 
-		textFieldDataNasc.setText(
-		        aluno.getDataNasc().toString());
+		    textFieldCPF.setText(aluno.getCpf());
 
-		textFieldTelefone.setText(
-		        aluno.getTelefone());
+		    if (aluno.getDataNasc() != null) {
+		        textFieldDataNasc.setText(
+		                aluno.getDataNasc().toString());
+		    }
 
-		textFieldPeso.setText(
-		        String.valueOf(aluno.getPeso()));
+		    if (aluno.getTelefone() != null) {
+		        textFieldTelefone.setText(
+		                aluno.getTelefone());
+		    }
 
-		textFieldAltura.setText(
-		        String.valueOf(aluno.getAltura()));
+		    if (aluno.getEmail() != null) {
+		        textFieldEmail.setText(
+		                aluno.getEmail());
+		    }
 
-		textFieldEmail.setText(
-		        aluno.getEmail());
+		    textFieldPeso.setText(
+		            String.valueOf(aluno.getPeso()));
+
+		    textFieldAltura.setText(
+		            String.valueOf(aluno.getAltura()));
+
 //Aqui vão os enums
-		switch (aluno.getMatricula()) {
+			switch (aluno.getMatricula()) {
+	
+			case ATIVA:
+			    rdbtnAtiva.setSelected(true);
+			    break;
+	
+			case EXPIRADA:
+			    rdbtnExpirada.setSelected(true);
+			    break;
+	
+			case CANCELADA:
+			    rdbtnCancelada.setSelected(true);
+			    break;
+			}
+			switch (aluno.getObjetivo()) {
+	
+			case HIPERTROFIA:
+			    rdbtnHipertrofia.setSelected(true);
+			    break;
+	
+			case EMAGRECIMENTO:
+			    rdbtnEmagrecimento.setSelected(true);
+			    break;
+	
+			case CONDICIONAMENTO:
+			    rdbtnCondicionamento.setSelected(true);
+			    break;
+			}
+		} else {
 
-		case ATIVA:
-		    rdbtnAtiva.setSelected(true);
-		    break;
+		    alternarModoEdicao(true);
 
-		case EXPIRADA:
-		    rdbtnExpirada.setSelected(true);
-		    break;
+		    btnEditar.setEnabled(false);
 
-		case CANCELADA:
-		    rdbtnCancelada.setSelected(true);
-		    break;
 		}
-		switch (aluno.getObjetivo()) {
-
-		case HIPERTROFIA:
-		    rdbtnHipertrofia.setSelected(true);
-		    break;
-
-		case EMAGRECIMENTO:
-		    rdbtnEmagrecimento.setSelected(true);
-		    break;
-
-		case CONDICIONAMENTO:
-		    rdbtnCondicionamento.setSelected(true);
-		    break;
-		}
-		
 	}
 	private void alternarModoEdicao(boolean liberar) {
 		Color corFundo;
@@ -476,4 +493,5 @@ public class PerfilAlunoPanel extends JPanel {
 	private boolean eGerenteOuRecepcionista() {
 		return (menuBase instanceof MenuGerentePanel) || (menuBase instanceof MenuRecepcionistaPanel);
 	}
+	
 }

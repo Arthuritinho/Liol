@@ -5,13 +5,21 @@ import java.awt.Cursor;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Random;
+
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
+
+import br.com.liol.data.FuncionarioDAO;
+import br.com.liol.entities.Funcionario;
+import br.com.liol.exceptions.PersistenciaException;
+import br.com.liol.service.EmailService;
 
 public class RecuperarSenhaPanel extends JPanel {
 
@@ -20,6 +28,8 @@ public class RecuperarSenhaPanel extends JPanel {
 	private JTextField textFieldEmail;
 	private JTextField textFieldCodigo;
 	private JPasswordField passwordFieldNovaSenha;
+	private String emailValidado;
+	private String codigoGerado;
 
 	public RecuperarSenhaPanel(TelaLogin telaLogin) {
 		this();
@@ -113,10 +123,43 @@ public class RecuperarSenhaPanel extends JPanel {
 		btnConfirmar.setVisible(false);
 		btnConfirmar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+				String codigoDigitado = textFieldCodigo.getText().trim();
+				String novaSenha = new String(passwordFieldNovaSenha.getPassword()).trim();
 
-				// TODO (Regra de Negócio): Validar o código para o e-mail informado,
-				// atualizar a senha no banco e chamar telaLogin.voltarParaLogin() ao concluir.
+				if (codigoDigitado.isEmpty() || novaSenha.isEmpty()) {
+					JOptionPane.showMessageDialog(
+						RecuperarSenhaPanel.this,
+						"Preencha o código de verificação e a nova senha."
+					);
+					return;
+				}
+
+				if (!codigoDigitado.equals(codigoGerado)) {
+					JOptionPane.showMessageDialog(
+						RecuperarSenhaPanel.this,
+						"Código de verificação inválido! Confira o código enviado no seu e-mail."
+					);
+					return;
+				}
+
+				try {
+					FuncionarioDAO funcionarioDAO = new FuncionarioDAO();
+					funcionarioDAO.atualizarSenha(emailValidado, novaSenha);
+
+					JOptionPane.showMessageDialog(
+						RecuperarSenhaPanel.this,
+						"Senha atualizada com sucesso!"
+					);
+
+					if (telaLogin != null) {
+						telaLogin.voltarParaLogin();
+					}
+				} catch (PersistenciaException ex) {
+					JOptionPane.showMessageDialog(
+						RecuperarSenhaPanel.this,
+						"Erro ao atualizar a senha: " + ex.getMessage()
+					);
+				}
 			}
 		});
 		btnConfirmar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -130,20 +173,45 @@ public class RecuperarSenhaPanel extends JPanel {
 		JButton btnEnviarCodigo = new JButton("Enviar Código");
 		btnEnviarCodigo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				String email = textFieldEmail.getText();
+				String email = textFieldEmail.getText().trim();
+				
+				if (email.isEmpty()) {
+				    JOptionPane.showMessageDialog(RecuperarSenhaPanel.this, "Informe o e-mail cadastrado.");
+				    return;
+				}
+				try {
+					FuncionarioDAO funcionarioDAO = new FuncionarioDAO();
+					Funcionario funcionario = funcionarioDAO.buscarPorEmail(email);
 
-				// TODO (Regra de Negócio): Verificar se o e-mail está cadastrado e enviar o código.
-				// Executar a transição de tela abaixo apenas se o envio for bem-sucedido:
+					if (funcionario == null) {
+						JOptionPane.showMessageDialog(RecuperarSenhaPanel.this, "E-mail não encontrado entre os funcionários cadastrados.");
+						return;
+					}
 
-				lblEmail.setVisible(false);
-				textFieldEmail.setVisible(false);
-				btnEnviarCodigo.setVisible(false);
+					String codigo = gerarCodigoVerificacao();
+					EmailService emailService = new EmailService();
+					emailService.enviarCodigoRecuperacao(email, codigo);
 
-				lblCodigo.setVisible(true);
-				textFieldCodigo.setVisible(true);
-				lblNovaSenha.setVisible(true);
-				passwordFieldNovaSenha.setVisible(true);
-				btnConfirmar.setVisible(true);
+					emailValidado = email;
+					codigoGerado = codigo;
+
+					JOptionPane.showMessageDialog(RecuperarSenhaPanel.this, "Código enviado para " + email + "!");
+
+					lblEmail.setVisible(false);
+					textFieldEmail.setVisible(false);
+					btnEnviarCodigo.setVisible(false);
+
+					lblCodigo.setVisible(true);
+					textFieldCodigo.setVisible(true);
+					lblNovaSenha.setVisible(true);
+					passwordFieldNovaSenha.setVisible(true);
+					btnConfirmar.setVisible(true);
+
+				} catch (PersistenciaException ex) {
+					JOptionPane.showMessageDialog(RecuperarSenhaPanel.this, "Erro no banco de dados: " + ex.getMessage());
+				} catch (Exception ex) {
+					JOptionPane.showMessageDialog(RecuperarSenhaPanel.this, "Erro ao enviar o e-mail: " + ex.getMessage());
+				}
 			}
 		});
 		btnEnviarCodigo.setForeground(new Color(124, 77, 255));
@@ -153,5 +221,10 @@ public class RecuperarSenhaPanel extends JPanel {
 		btnEnviarCodigo.setBackground(Color.WHITE);
 		btnEnviarCodigo.setBounds(410, 206, 140, 40);
 		add(btnEnviarCodigo);
+	}
+	private String gerarCodigoVerificacao() {
+		Random random = new Random();
+		int numero = 100000 + random.nextInt(900000);
+		return String.valueOf(numero);
 	}
 }

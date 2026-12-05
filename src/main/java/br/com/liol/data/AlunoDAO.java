@@ -382,7 +382,7 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
                  ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     String ultima = rs.getString(1);
-                    String digitos = ultima.replaceAll("\D", "");
+                    String digitos = ultima.replaceAll("\\D", "");
                     if (!digitos.isEmpty()) {
                         int proximo = Integer.parseInt(digitos) + 1;
                         return String.format("ALU%04d", proximo);

@@ -50,7 +50,6 @@ class TreinoBaseBusinessTest {
 
     @Test
     void dataFimNaoEhAnteriorADataInicio() throws NegocioException {
-        // Espelha o trigger tg_validar_datas_treino do banco.
         for (Treino t : business.gerarTreinoBase(Objetivo.EMAGRECIMENTO)) {
             assertFalse(t.getDataFim().isBefore(t.getDataInicio()));
         }
@@ -63,8 +62,6 @@ class TreinoBaseBusinessTest {
 
         int seriesOriginais = daMaria.get(0).getItens().get(0).getSeries();
         String nomeOriginal = daMaria.get(0).getItens().get(0).getExercicio().getNomeExercicio();
-
-        // "Instrutor" edita o treino do João
         doJoao.get(0).getItens().get(0).setSeries(99);
         doJoao.get(0).getItens().get(0).getExercicio().setNomeExercicio("Outro exercício");
 

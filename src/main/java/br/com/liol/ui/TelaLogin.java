@@ -22,12 +22,18 @@ import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import javax.swing.JOptionPane;
 
+import br.com.liol.business.LoginBO;
+import br.com.liol.business.SessaoUsuario;
+import br.com.liol.entities.enums.Cargo;
+import br.com.liol.exceptions.NegocioException;
+
 public class TelaLogin extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private JTextField textFieldEmail;
 	private JPasswordField passwordField;
+	private final LoginBO loginBO = new LoginBO();
 
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
@@ -109,38 +115,33 @@ public class TelaLogin extends JFrame {
 		JButton btnEntrar = new JButton("Entrar");
 		btnEntrar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				String email = textFieldEmail.getText();
 				String senha = new String(passwordField.getPassword());
 
-		        if(senha.equals("gerente")) {
+				try {
+					loginBO.logar(email, senha);
+					Cargo cargo = SessaoUsuario.getCargoLogado();
 
-		            MenuGerentePanel tela = new MenuGerentePanel();
-		            tela.setVisible(true);
+					if (cargo == Cargo.GERENTE) {
+						MenuGerentePanel tela = new MenuGerentePanel();
+						tela.setVisible(true);
+					} else if (cargo == Cargo.RECEPCIONISTA) {
+						MenuRecepcionistaPanel tela = new MenuRecepcionistaPanel();
+						tela.setVisible(true);
+					} else if (cargo == Cargo.INSTRUTOR) {
+						MenuInstrutorPanel tela = new MenuInstrutorPanel();
+						tela.setVisible(true);
+					}
 
-		            dispose(); // fecha a tela de login
-
-		        } else if(senha.equals("recepcionista")) {
-
-		            MenuRecepcionistaPanel tela = new MenuRecepcionistaPanel();
-		            tela.setVisible(true);
-
-		            dispose();
-
-		        } else if(senha.equals("instrutor")) {
-
-		            MenuInstrutorPanel tela = new MenuInstrutorPanel();
-		            tela.setVisible(true);
-
-		            dispose();
-
-		        } else {
-
-		            JOptionPane.showMessageDialog(
-		                TelaLogin.this,
-		                "Usuário ou senha inválidos!"
-		            );
-
-		        }
-
+					dispose();
+				} catch (NegocioException ex) {
+					JOptionPane.showMessageDialog(
+						TelaLogin.this,
+						ex.getMessage(),
+						"Acesso negado",
+						JOptionPane.ERROR_MESSAGE
+					);
+				}
 			}
 		});
 		btnEntrar.setForeground(new Color(124, 77, 255));

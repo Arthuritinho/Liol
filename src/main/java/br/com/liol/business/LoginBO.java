@@ -1,39 +1,35 @@
 package br.com.liol.business;
 
-import java.util.List;
-
+import br.com.liol.data.FuncionarioDAO;
 import br.com.liol.entities.Funcionario;
 import br.com.liol.entities.enums.StatusFuncionario;
 import br.com.liol.exceptions.NegocioException;
-import br.com.liol.mock.MockupFuncionarios;
+import br.com.liol.exceptions.PersistenciaException;
 
 public class LoginBO {
-	
+	private final FuncionarioDAO funcionarioDAO = new FuncionarioDAO();
+
 	public void logar(String email, String senha) throws NegocioException {
-		// TODO: Substituir os métodos do Mockup pelos métodos da camada de dados
-		List<Funcionario> funcionarios = MockupFuncionarios.listar();
-		Funcionario funcionarioLogado = null;
-		
-		for (Funcionario funcionario : funcionarios) {
-				
-			if (email == funcionario.getEmail() & senha == funcionario.getSenhaHash()) {		// Checa se a senha e e-mail são do funcionário do loop atual
-				
-				if (funcionario.getStatusFuncionario() != StatusFuncionario.ATIVO) {			// Checa se o funcionário está ativo
-					throw new NegocioException("Usuário não disponível.");
-				}
-				
-				funcionarioLogado = funcionario;
-				break;
-				
+		if (email == null || email.trim().isEmpty() || senha == null || senha.isEmpty()) {
+			throw new NegocioException("Preencha o e-mail e a senha.");
+		}
+
+		try {
+			Funcionario funcionario = funcionarioDAO.buscarPorEmail(email.trim());
+
+			if (funcionario == null || funcionario.getSenhaHash() == null
+					|| !funcionario.getSenhaHash().equals(senha)) {
+				throw new NegocioException("Usuário ou senha inválidos!");
 			}
+
+			if (funcionario.getStatusFuncionario() != StatusFuncionario.ATIVO) {
+				throw new NegocioException("Usuário não disponível (" + funcionario.getStatusFuncionario() + ").");
+			}
+
+			SessaoUsuario.iniciarSessao(funcionario);
+		} catch (PersistenciaException e) {
+			throw new NegocioException("Erro ao consultar o banco de dados: " + e.getMessage());
 		}
-		
-		if (funcionarioLogado == null) {
-			throw new NegocioException("Usuário não encontrado.");
-		}
-		
-		SessaoUsuario.iniciarSessao(funcionarioLogado);		// Armazena o funcionário logado na sessão
-		
 	}
 	
 	public void deslogar() {

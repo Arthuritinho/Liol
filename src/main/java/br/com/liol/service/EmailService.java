@@ -53,7 +53,7 @@ public class EmailService {
                 Olá,
 
                 Recebemos uma solicitação para redefinir a sua senha de acesso ao sistema da Academia Liol.
-                Use o código abaixo para cadastrar uma nova senha:
+                Use o código abaixo para cadastrar uma nova senha, este código é válido por 5 minutos:
 
                 Código: %s
 

@@ -14,6 +14,7 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
+import javax.swing.Timer;
 
 import br.com.liol.business.RecuperarSenhaBO;
 import br.com.liol.exceptions.NegocioException;
@@ -24,8 +25,12 @@ public class RecuperarSenhaPanel extends JPanel {
 	private TelaLogin telaLogin;
 	private JTextField textFieldEmail;
 	private JTextField textFieldCodigo;
+	private JButton btnReenviar;
+	private Timer timerReenvio;
+	private int segundosRestantes;
 	private JPasswordField passwordFieldNovaSenha;
 	private final RecuperarSenhaBO recuperarSenhaBO = new RecuperarSenhaBO();
+	
 
 	public RecuperarSenhaPanel(TelaLogin telaLogin) {
 		this();
@@ -43,6 +48,7 @@ public class RecuperarSenhaPanel extends JPanel {
 		btnVoltar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
 		btnVoltar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				pararTimer();
 				if (telaLogin != null) {
 					telaLogin.voltarParaLogin();
 				}
@@ -129,7 +135,9 @@ public class RecuperarSenhaPanel extends JPanel {
 						RecuperarSenhaPanel.this,
 						"Senha atualizada com sucesso!"
 					);
-
+					
+					pararTimer();
+					
 					if (telaLogin != null) {
 						telaLogin.voltarParaLogin();
 					}
@@ -148,6 +156,33 @@ public class RecuperarSenhaPanel extends JPanel {
 		btnConfirmar.setFocusPainted(false);
 		btnConfirmar.setBounds(410, 280, 140, 40);
 		add(btnConfirmar);
+		
+		btnReenviar = new JButton("Reenviar código");
+		btnReenviar.setVisible(false);
+		btnReenviar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				try {
+					recuperarSenhaBO.reenviarCodigo();
+					JOptionPane.showMessageDialog(
+						RecuperarSenhaPanel.this,
+						"Um novo código foi enviado para o seu e-mail!"
+					);
+					iniciarContagemReenvio();
+				} catch (NegocioException ex) {
+					JOptionPane.showMessageDialog(
+						RecuperarSenhaPanel.this,
+						ex.getMessage()
+					);
+				}
+			}
+		});
+		btnReenviar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btnReenviar.setForeground(new Color(124, 77, 255));
+		btnReenviar.setBackground(Color.WHITE);
+		btnReenviar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnReenviar.setFocusPainted(false);
+		btnReenviar.setBounds(375, 335, 210, 35);
+		add(btnReenviar);
 
 		JButton btnEnviarCodigo = new JButton("Enviar Código");
 		btnEnviarCodigo.addActionListener(new ActionListener() {
@@ -170,6 +205,8 @@ public class RecuperarSenhaPanel extends JPanel {
 					lblNovaSenha.setVisible(true);
 					passwordFieldNovaSenha.setVisible(true);
 					btnConfirmar.setVisible(true);
+					btnReenviar.setVisible(true);
+					iniciarContagemReenvio();
 				} catch (NegocioException ex) {
 					JOptionPane.showMessageDialog(
 						RecuperarSenhaPanel.this,
@@ -185,5 +222,33 @@ public class RecuperarSenhaPanel extends JPanel {
 		btnEnviarCodigo.setBackground(Color.WHITE);
 		btnEnviarCodigo.setBounds(410, 206, 140, 40);
 		add(btnEnviarCodigo);
+	}
+	
+	private void iniciarContagemReenvio() {
+		pararTimer();
+
+		segundosRestantes = 60;
+		btnReenviar.setEnabled(false);
+		btnReenviar.setText("Reenviar código (" + segundosRestantes + "s)");
+
+		timerReenvio = new Timer(1000, new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				segundosRestantes--;
+				if (segundosRestantes > 0) {
+					btnReenviar.setText("Reenviar código (" + segundosRestantes + "s)");
+				} else {
+					pararTimer();
+					btnReenviar.setEnabled(true);
+					btnReenviar.setText("Reenviar código");
+				}
+			}
+		});
+		timerReenvio.start();
+	}
+
+	private void pararTimer() {
+		if (timerReenvio != null && timerReenvio.isRunning()) {
+			timerReenvio.stop();
+		}
 	}
 }

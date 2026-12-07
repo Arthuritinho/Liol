@@ -1,5 +1,7 @@
 package br.com.liol.utils;
 
+import br.com.liol.exceptions.NegocioException;
+
 public class ValidadorDocumento {
 
     private ValidadorDocumento() {
@@ -68,5 +70,47 @@ public class ValidadorDocumento {
         } else {
             return resto;
         }
+    }
+
+    public static boolean isEmailValido(String email) {
+    	
+    	// Valida se:
+    	// A parte local do e-mail tem até 64 caracteres;
+    	// A parte local do e-mail não tem ponto, ífen ou underline no começo e no final;
+    	// A parte local do e-mail tem caracteres A-Z maiúsculos ou minúsculos e números 0-9;
+    	// A parte de domínio do e-mail tem até 255 caracteres;
+    	// A parte de domínio do e-mail não tem ponto ou ífen no começo ou no final;
+    	// A parte de domínio do e-mail tem caracteres A-Z maiúsculos ou minúsculos e números 0-9;
+    	// A parte de domínio do e-mail tem pelo menos "@example.com".
+    	String validador = "^(?=.{1,64}@)[A-Za-z0-9]+([._-][A-Za-z0-9]+)*@(?=.{1,255}$)[A-Za-z0-9]+(-[A-Za-z0-9]+)*(\\.[A-Za-z0-9]+(-[A-Za-z0-9]+)*)+$";
+    	
+    	if (!email.matches(validador)) {
+    		return false;
+    	}
+    	
+    	return true;
+    }
+    
+    public static boolean isCepValido(String cep) {
+    	
+    	String cepLimpo = limparNumeros(cep);
+    	
+    	if (!cepLimpo.matches("^[0-9]{8}$")) {
+			return false;
+		}
+    	
+    	return true;
+    }
+    
+    // Valida telefone com DDD e "9" na frente: (81) 91234-5678
+    public static boolean isTelefoneValido(String telefone) {
+    	
+    	String telefoneLimpo = limparNumeros(telefone);
+    	
+    	if (!telefoneLimpo.matches("^[0-9]{11}$")) {
+			return false;
+		}
+    	
+    	return true;
     }
 }

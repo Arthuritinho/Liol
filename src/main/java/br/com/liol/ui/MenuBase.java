@@ -213,7 +213,7 @@ public class MenuBase extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				panelConteudo.removeAll();
 				
-				PontoPanel ponto = new PontoPanel();
+				PontoPanel ponto = new PontoPanel(MenuBase.this);
 				ponto.setBounds(0, 0, 680, 483);
 				
 				panelConteudo.add(ponto);

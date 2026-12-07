@@ -19,6 +19,7 @@ import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
 import br.com.liol.entities.Funcionario;
+import br.com.liol.entities.RegistroPonto;
 
 public class MeusPontosPanel extends JPanel {
 
@@ -27,13 +28,15 @@ public class MeusPontosPanel extends JPanel {
 	private JPanel painelListaPontos;
 	private MenuBase menuBase;
 	private Funcionario funcionario;
+	private RegistroPonto registroPonto;
 
 	public MeusPontosPanel(TelaLogin telaLogin) {
-		this();
 		this.telaLogin = telaLogin;
 	}
 
-	public MeusPontosPanel() {
+	public MeusPontosPanel(MenuBase menuBase, RegistroPonto registroPonto) {
+		this.menuBase = menuBase;
+		this.registroPonto = registroPonto;
 		setBackground(new Color(0, 0, 0));
 		setLayout(null);
 		setBounds(0, 0, 960, 540);

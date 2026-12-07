@@ -11,6 +11,8 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import br.com.liol.business.LoginBO;
+
 public class MenuBase extends JFrame {
 
 	private static final long serialVersionUID = 1L;
@@ -26,7 +28,8 @@ public class MenuBase extends JFrame {
 	private JPanel panelMenu;
 	
 	public void logout() {
-
+		new LoginBO().deslogar();
+		
 	    TelaLogin telaLogin = new TelaLogin();
 	    telaLogin.setVisible(true);
 

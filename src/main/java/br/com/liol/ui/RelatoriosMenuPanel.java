@@ -7,6 +7,7 @@ import java.awt.Font;
 import javax.swing.JTextField;
 import javax.swing.border.LineBorder;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JButton;
 import javax.swing.ButtonGroup;
 import javax.swing.border.SoftBevelBorder;
@@ -84,6 +85,7 @@ public class RelatoriosMenuPanel extends JPanel {
 		add(rdbtLimparSelecao);
 		
 		textFieldNome = new JTextField();
+		textFieldNome.setForeground(new Color(255, 255, 255));
 		textFieldNome.setVisible(false);
 		textFieldNome.setEnabled(false);
 		textFieldNome.setDisabledTextColor(new Color(255, 255, 255));
@@ -91,7 +93,7 @@ public class RelatoriosMenuPanel extends JPanel {
 		textFieldNome.setColumns(10);
 		textFieldNome.setCaretColor(new Color(255, 255, 255));
 		textFieldNome.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
-		textFieldNome.setBackground(Color.BLACK);
+		textFieldNome.setBackground(new Color(0, 0, 0));
 		textFieldNome.setBounds(10, 221, 96, 18);
 		add(textFieldNome);
 		
@@ -131,14 +133,16 @@ public class RelatoriosMenuPanel extends JPanel {
 		btnBuscar.setBounds(10, 277, 150, 21);
 		add(btnBuscar);
 		
-		JButton btnImprimir_1 = new JButton("Imprimir");
-		btnImprimir_1.setForeground(new Color(124, 77, 255));
-		btnImprimir_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		btnImprimir_1.setEnabled(true);
-		btnImprimir_1.setBounds(39, 335, 91, 21);
-		add(btnImprimir_1);
+		JButton btnImprimir = new JButton("Imprimir");
+		btnImprimir.setForeground(new Color(124, 77, 255));
+		btnImprimir.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnImprimir.setEnabled(true);
+		btnImprimir.setBounds(39, 335, 91, 21);
+		add(btnImprimir);
 		
 		rdbtnConsultarFaturamentoMensal.addActionListener(e -> {
+		    resultado.mostrarFaturamentoMensal();
+		    
 			textFieldNome.setVisible(false);
 			textFieldNome.setEnabled(false);
 			textFieldNome.setText("");
@@ -152,7 +156,10 @@ public class RelatoriosMenuPanel extends JPanel {
 
 		});
 		
+		
 		rdbtnConsultarMesesAnteriores.addActionListener(e -> {
+			resultado.mostrarMesesAnteriores();
+			
 			textFieldNome.setVisible(false);
 			textFieldNome.setEnabled(false);
 			textFieldNome.setText("");
@@ -161,10 +168,14 @@ public class RelatoriosMenuPanel extends JPanel {
 			textFieldCpf.setText("");
 		    lblNome.setVisible(false);
 		    lblCpf.setVisible(false);
+		    btnBuscar.setVisible(false);
+		    btnBuscar.setEnabled(false);
 
 		});
 		
 		rdbtnConsultarInadimplencia.addActionListener(e -> {
+			resultado.mostrarInadimplencia();
+			
 			textFieldNome.setVisible(false);
 			textFieldNome.setEnabled(false);
 			textFieldNome.setText("");
@@ -173,10 +184,14 @@ public class RelatoriosMenuPanel extends JPanel {
 			textFieldCpf.setText("");
 		    lblNome.setVisible(false);
 		    lblCpf.setVisible(false);
+		    btnBuscar.setVisible(false);
+		    btnBuscar.setEnabled(false);
 
 		});
 		
 		rdbtnConsultarHistoricoFinanceiroAluno.addActionListener(e -> {
+			resultado.limpar();
+			
 			textFieldNome.setVisible(true);
 			textFieldNome.setEnabled(true);
 			textFieldNome.setText("");
@@ -185,10 +200,32 @@ public class RelatoriosMenuPanel extends JPanel {
 			textFieldCpf.setText("");
 		    lblNome.setVisible(true);
 		    lblCpf.setVisible(true);
+		    btnBuscar.setVisible(true);
+		    btnBuscar.setEnabled(true);
 
 		});
 		
+		btnBuscar.addActionListener(e -> {
+
+	        String nome = textFieldNome.getText();
+	        String cpf = textFieldCpf.getText();
+
+	        if (!nome.isBlank() && !cpf.isBlank()) {
+
+	            resultado.mostrarHistoricoAluno();
+
+	        } else {
+	        	
+	        	JOptionPane.showMessageDialog(
+		                RelatoriosMenuPanel.this,
+		                "Usuário não encontrado!"
+		            );
+	        }
+	    });
+		
 		rdbtnConsultarFaturamentoTotal.addActionListener(e -> {
+			resultado.mostrarFaturamentoTotal();
+			
 			textFieldNome.setVisible(false);
 			textFieldNome.setEnabled(false);
 			textFieldNome.setText("");
@@ -197,11 +234,15 @@ public class RelatoriosMenuPanel extends JPanel {
 			textFieldCpf.setText("");
 		    lblNome.setVisible(false);
 		    lblCpf.setVisible(false);
+		    btnBuscar.setVisible(false);
+		    btnBuscar.setEnabled(false);
 
 		});
 		
 		rdbtLimparSelecao.addActionListener(e -> {
 			buttonGroupTipoRelatorio.clearSelection();
+			
+			resultado.limpar();
 
 			textFieldNome.setVisible(false);
 			textFieldNome.setEnabled(false);
@@ -211,6 +252,8 @@ public class RelatoriosMenuPanel extends JPanel {
 			textFieldCpf.setText("");
 			lblNome.setVisible(false);
 			lblCpf.setVisible(false);
+			btnBuscar.setVisible(false);
+		    btnBuscar.setEnabled(false);
 			
 		});
 		

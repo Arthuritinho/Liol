@@ -186,9 +186,8 @@ public class PlanoAlunoPanel extends JPanel {
 		});
 		btnEditar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnEditar.setForeground(new Color(124, 77, 255));
-		btnEditar.setBackground(Color.WHITE);
+		btnEditar.setBackground(new Color(240, 240, 240));
 		btnEditar.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		btnEditar.setFocusPainted(false);
 		btnEditar.setBounds(282, 435, 91, 21);
 		add(btnEditar);
 
@@ -200,7 +199,7 @@ public class PlanoAlunoPanel extends JPanel {
 		});
 		btnSalvar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnSalvar.setForeground(Color.WHITE);
-		btnSalvar.setBackground(Color.BLACK);
+		btnSalvar.setBackground(new Color(125, 77, 255));
 		btnSalvar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
 		btnSalvar.setFont(new Font("Tahoma", Font.BOLD, 14));
 		btnSalvar.setFocusPainted(false);

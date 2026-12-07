@@ -308,6 +308,7 @@ public class PerfilAlunoPanel extends JPanel {
 		add(btnEditar);
 		
 		btnSalvar = new JButton("Salvar");
+		btnSalvar.setBackground(new Color(240, 240, 240));
 		btnSalvar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				try {

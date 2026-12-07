@@ -9,7 +9,7 @@ import br.com.liol.mock.MockupFuncionarios;
 
 public class LoginBO {
 	
-	public static void logar(String email, String senha) throws NegocioException {
+	public void logar(String email, String senha) throws NegocioException {
 		// TODO: Substituir os métodos do Mockup pelos métodos da camada de dados
 		List<Funcionario> funcionarios = MockupFuncionarios.listar();
 		Funcionario funcionarioLogado = null;
@@ -36,7 +36,7 @@ public class LoginBO {
 		
 	}
 	
-	public static void deslogar() {
+	public void deslogar() {
 		SessaoUsuario.encerrarSessao();
 	}
 }

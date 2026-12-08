@@ -91,7 +91,7 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
                 psPessoa.executeUpdate();
             }
 
-            salvarContato(conn, cpfLimpo, aluno.getTelefone());
+            salvarContato(conn, cpfLimpo, normalizarTelefone(aluno.getTelefone()));
 
             try (PreparedStatement psAluno = conn.prepareStatement(sqlAluno)) {
                 psAluno.setString(1, aluno.getMatriculaAluno());
@@ -161,7 +161,7 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
                 psPessoa.executeUpdate();
             }
 
-            salvarContato(conn, cpfLimpo, aluno.getTelefone());
+            salvarContato(conn, cpfLimpo, normalizarTelefone(aluno.getTelefone()));
 
             try (PreparedStatement psAluno = conn.prepareStatement(sqlAluno)) {
                 psAluno.setDate(1, Date.valueOf(
@@ -486,6 +486,14 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
             return "00000000";
         }
         return limpo;
+    }
+    
+    private static String normalizarTelefone(String telefone) {
+    	String limpo = ValidadorDocumento.limparNumeros(telefone);
+    	if (limpo == null || limpo.length() != 11) {
+			return "00000000000";
+		}
+    	return limpo;
     }
 
     private static char normalizarGenero(char genero) {

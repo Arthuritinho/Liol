@@ -46,98 +46,97 @@ INSERT INTO plano (id_plano, nome_plano, valor_fixo, desconto_base, duracao_dias
 -- ============================================================================
 INSERT INTO pessoas (cpf, nome_completo, data_nasc, genero, idade, logradouro, bairro, cep, email, senha_hash) VALUES
   -- Funcionários (4)
-  ('11122233344', 'Carlos Eduardo Mendes',  '1988-04-12', 'M', 38, 'Av. Boa Viagem, 1200',     'Boa Viagem',    '51011000', 'gerente@liol.com',         '123456'),
-  ('22233344455', 'Mariana Souza Silva',    '1996-09-23', 'F', 30, 'Rua da Aurora, 450',       'Santo Amaro',   '50050000', 'recepcao@liol.com',        '123456'),
-  ('33344455566', 'Rafael Costa Lima',      '1993-02-15', 'M', 33, 'Av. Gov. Carlos de Lima',  'Bairro Novo',   '53030000', 'instrutor@liol.com',       '123456'),
-  ('44455566677', 'Bruno Alves Rocha',      '1991-11-08', 'M', 35, 'Rua Dr. José Augusto, 88', 'Casa Caiada',   '53130000', 'ferias@liol.com',          '123456'),
+  ('23430545331', 'Carlos Eduardo Mendes',  '1988-04-12', 'M', 38, 'Av. Boa Viagem, 1200',     'Boa Viagem',    '51011000', 'gerente@liol.com',         '123456'),
+  ('98456634271', 'Mariana Souza Silva',    '1996-09-23', 'F', 30, 'Rua da Aurora, 450',       'Santo Amaro',   '50050000', 'recepcao@liol.com',        '123456'),
+  ('04566706885', 'Rafael Costa Lima',      '1993-02-15', 'M', 33, 'Av. Gov. Carlos de Lima',  'Bairro Novo',   '53030000', 'instrutor@liol.com',       '123456'),
+  ('12738194206', 'Bruno Alves Rocha',      '1991-11-08', 'M', 35, 'Rua Dr. José Augusto, 88', 'Casa Caiada',   '53130000', 'ferias@liol.com',          '123456'),
 
   -- Alunos (5)
-  ('55566677788', 'Lucas Pereira Santos',   '2000-06-19', 'M', 26, 'Rua das Ninfas, 210',      'Soledade',      '50070050', 'lucas.aluno@email.com',    NULL),
-  ('66677788899', 'Fernanda Oliveira',      '1998-03-30', 'F', 28, 'Av. Conselheiro Aguiar',   'Pina',          '51011030', 'fernanda.aluna@email.com', NULL),
-  ('77788899900', 'João Pedro Vasconcelos', '2002-08-14', 'M', 24, 'Rua Joaquim Nabuco, 512',  'Graças',        '52011000', 'joao.aluno@email.com',     NULL),
-  ('88899900011', 'Camila Rodrigues Alves', '1995-12-03', 'F', 31, 'Rua do Futuro, 890',       'Aflitos',       '52050010', 'camila.aluna@email.com',   NULL),
-  ('99900011122', 'Mateus Henrique Dias',   '2004-01-25', 'M', 22, 'Av. Getúlio Vargas, 340',  'Bairro Novo',   '53030010', 'mateus.aluno@email.com',   NULL);
+  ('50459666428', 'Lucas Pereira Santos',   '2000-06-19', 'M', 26, 'Rua das Ninfas, 210',      'Soledade',      '50070050', 'lucas.aluno@email.com',    NULL),
+  ('28856979110', 'Fernanda Oliveira',      '1998-03-30', 'F', 28, 'Av. Conselheiro Aguiar',   'Pina',          '51011030', 'fernanda.aluna@email.com', NULL),
+  ('08672408497', 'João Pedro Vasconcelos', '2002-08-14', 'M', 24, 'Rua Joaquim Nabuco, 512',  'Graças',        '52011000', 'joao.aluno@email.com',     NULL),
+  ('77574713464', 'Camila Rodrigues Alves', '1995-12-03', 'F', 31, 'Rua do Futuro, 890',       'Aflitos',       '52050010', 'camila.aluna@email.com',   NULL),
+  ('24677733961', 'Mateus Henrique Dias',   '2004-01-25', 'M', 22, 'Av. Getúlio Vargas, 340',  'Bairro Novo',   '53030010', 'mateus.aluno@email.com',   NULL);
 
 INSERT INTO contato (numero_contato, fk_pessoa_cpf) VALUES
-  ('81999990001', '11122233344'),
-  ('81988880001', '11122233344'), -- Segundo telefone do gerente
-  ('81999990002', '22233344455'),
-  ('81999990003', '33344455566'),
-  ('81999990004', '44455566677'),
-  ('81988880005', '55566677788'),
-  ('81988880006', '66677788899'),
-  ('81988880007', '77788899900'),
-  ('81988880008', '88899900011'),
-  ('81988880009', '99900011122');
+  ('81999990001', '23430545331'),
+  ('81999990002', '98456634271'),
+  ('81999990003', '04566706885'),
+  ('81999990004', '12738194206'),
+  ('81988880005', '50459666428'),
+  ('81988880006', '28856979110'),
+  ('81988880007', '08672408497'),
+  ('81988880008', '77574713464'),
+  ('81988880009', '24677733961');
 
 -- ============================================================================
 -- 3. FUNCIONÁRIOS, ESPECIALIZAÇÕES, DEPENDENTES E PLANO DE SAÚDE
 -- ============================================================================
 INSERT INTO funcionarios (matricula_func, cargo, data_admissao, status_matricula_func, salario, numero_dependentes, desconto_plano_saude, fk_id_setor, supervisor_matricula, fk_funcionario_cpf) VALUES
-  ('FUNC001', 'Gerente',       '2024-02-10', 'Ativo',  5000.00, 1, 150.00, 1, NULL,      '11122233344'),
-  ('FUNC002', 'Recepcionista', '2024-06-15', 'Ativo',  1542.00, 0,   0.00, 3, 'FUNC001', '22233344455'),
-  ('FUNC003', 'Instrutor',     '2024-08-01', 'Ativo',  2000.00, 0, 150.00, 2, 'FUNC001', '33344455566'),
-  ('FUNC004', 'Instrutor',     '2024-03-20', 'Ferias', 2000.00, 0, 150.00, 2, 'FUNC001', '44455566677');
+  ('FUN0001', 'Gerente',       '2024-02-10', 'Ativo',  5000.00, 1, 150.00, 1, NULL,      '23430545331'),
+  ('FUN0002', 'Recepcionista', '2024-06-15', 'Ativo',  1542.00, 0,   0.00, 3, 'FUN0001', '98456634271'),
+  ('FUN0003', 'Instrutor',     '2024-08-01', 'Ativo',  2000.00, 0, 150.00, 2, 'FUN0001', '04566706885'),
+  ('FUN0004', 'Instrutor',     '2024-03-20', 'Ferias', 2000.00, 0, 150.00, 2, 'FUN0001', '12738194206');
 
 -- Vincula os responsáveis de cada setor
-UPDATE setores SET fk_matricula_func = 'FUNC001' WHERE id_setor = 1;
-UPDATE setores SET fk_matricula_func = 'FUNC003' WHERE id_setor = 2;
-UPDATE setores SET fk_matricula_func = 'FUNC002' WHERE id_setor = 3;
+UPDATE setores SET fk_matricula_func = 'FUN0001' WHERE id_setor = 1;
+UPDATE setores SET fk_matricula_func = 'FUN0003' WHERE id_setor = 2;
+UPDATE setores SET fk_matricula_func = 'FUN0002' WHERE id_setor = 3;
 
 INSERT INTO gerentes (cra, salario_gerente, fk_matricula_func, fk_id_setor) VALUES
-  (14520, 5000.00, 'FUNC001', 1);
+  (14520, 5000.00, 'FUN0001', 1);
 
 INSERT INTO administrativo (fk_matricula_func, salario_adm, fk_id_setor) VALUES
-  ('FUNC002', 1542.00, 3);
+  ('FUN0002', 1542.00, 3);
 
 INSERT INTO instrutores (cref, salario_instrutor, fk_matricula_func, fk_id_setor) VALUES
-  (18942, 2000.00, 'FUNC003', 2),
-  (19300, 2000.00, 'FUNC004', 2);
+  (18942, 2000.00, 'FUN0003', 2),
+  (19300, 2000.00, 'FUN0004', 2);
 
 INSERT INTO dependentes (d_cpf, nome_completo, fk_funcionario_cpf) VALUES
-  ('10120230344', 'Arthur Mendes Neto', '11122233344');
+  ('49091790202', 'Arthur Mendes Neto', '23430545331');
 
 INSERT INTO plano_saude (id_plano_saude, valor_total_dependentes, fk_dependente_d_cpf) VALUES
-  (1, 150.00, '10120230344');
+  (1, 150.00, '49091790202');
 
 -- ============================================================================
 -- 4. ALUNOS, ASSINATURAS, PAGAMENTOS E REGISTROS FINANCEIROS
 -- ============================================================================
 INSERT INTO alunos (matricula_aluno, data_inscricao, altura, peso, status_matricula, objetivo, tipo_plano, fk_aluno_cpf) VALUES
-  ('ALU001', '2026-01-15', 1.78, 82.50, 'Ativa',    'Hipertrofia',     'Anual',        '55566677788'),
-  ('ALU002', '2026-10-05', 1.65, 68.00, 'Ativa',    'Emagrecimento',   'Mensal',       '66677788899'),
-  ('ALU003', '2026-11-20', 1.82, 76.40, 'Ativa',    'Condicionamento', 'Trimestral',   '77788899900'),
-  ('ALU004', '2026-08-01', 1.60, 61.20, 'Expirada', 'Emagrecimento',   'Mensal',       '88899900011'),
-  ('ALU005', '2026-12-07', 1.74, 71.00, 'Ativa',    'Hipertrofia',     'Experimental', '99900011122');
+  ('ALU0001', '2026-01-15', 1.78, 82.50, 'Ativa',    'Hipertrofia',     'Anual',        '50459666428'),
+  ('ALU0002', '2026-10-05', 1.65, 68.00, 'Ativa',    'Emagrecimento',   'Mensal',       '28856979110'),
+  ('ALU0003', '2026-11-20', 1.82, 76.40, 'Ativa',    'Condicionamento', 'Trimestral',   '08672408497'),
+  ('ALU0004', '2026-08-01', 1.60, 61.20, 'Expirada', 'Emagrecimento',   'Mensal',       '77574713464'),
+  ('ALU0005', '2026-12-07', 1.74, 71.00, 'Ativa',    'Hipertrofia',     'Experimental', '24677733961');
 
 INSERT INTO assinatura (id_assinatura, data_vencimento, valor_final, data_inicio_assinatura, fk_id_plano, fk_matricula_aluno) VALUES
-  (1, '2027-01-10', 612.00, '2026-01-15', 5, 'ALU001'), -- Anual com 15% de desconto (720 - 15%)
-  (2, '2026-12-05',  60.00, '2026-11-05', 2, 'ALU002'), -- Mensal vencido há 2 dias
-  (3, '2027-02-18', 171.00, '2026-11-20', 3, 'ALU003'), -- Trimestral com 5% de desconto (180 - 5%)
-  (4, '2026-09-01',  60.00, '2026-08-01', 2, 'ALU004'), -- Assinatura expirada
-  (5, '2026-12-08',   0.00, '2026-12-07', 1, 'ALU005'); -- Aula experimental
+  (1, '2027-01-10', 612.00, '2026-01-15', 5, 'ALU0001'), -- Anual com 15% de desconto (720 - 15%)
+  (2, '2026-12-05',  60.00, '2026-11-05', 2, 'ALU0002'), -- Mensal vencido há 2 dias
+  (3, '2027-02-18', 171.00, '2026-11-20', 3, 'ALU0003'), -- Trimestral com 5% de desconto (180 - 5%)
+  (4, '2026-09-01',  60.00, '2026-08-01', 2, 'ALU0004'), -- Assinatura expirada
+  (5, '2026-12-08',   0.00, '2026-12-07', 1, 'ALU0005'); -- Aula experimental
 
 INSERT INTO pagamento (id_pagamento, status_pagamento, fk_matricula_aluno) VALUES
-  (1, 'PAGO',      'ALU001'),
-  (2, 'PAGO',      'ALU002'), -- Pagamento anterior quitado
-  (3, 'ATRASADO',  'ALU002'), -- Mensalidade atual atrasada
-  (4, 'PAGO',      'ALU003'),
-  (5, 'CANCELADO', 'ALU004'),
-  (6, 'PENDENTE',  'ALU005');
+  (1, 'PAGO',      'ALU0001'),
+  (2, 'PAGO',      'ALU0002'), -- Pagamento anterior quitado
+  (3, 'ATRASADO',  'ALU0002'), -- Mensalidade atual atrasada
+  (4, 'PAGO',      'ALU0003'),
+  (5, 'CANCELADO', 'ALU0004'),
+  (6, 'PENDENTE',  'ALU0005');
 
 -- Apenas pagamentos efetivados ('PAGO') entram na tabela registra
 INSERT INTO registra (id_registra, valor_pago, data_pagamento, forma_pagamento, fk_id_pagamento, fk_adm_cpf) VALUES
-  (1, 612.00, '2026-01-15', 'Cartão de Crédito', 1, '22233344455'),
-  (2,  60.00, '2026-10-05', 'PIX',               2, '22233344455'),
-  (3, 171.00, '2026-11-20', 'PIX',               4, '11122233344');
+  (1, 612.00, '2026-01-15', 'Cartão de Crédito', 1, '98456634271'),
+  (2,  60.00, '2026-10-05', 'PIX',               2, '98456634271'),
+  (3, 171.00, '2026-11-20', 'PIX',               4, '23430545331');
 
 -- ============================================================================
 -- 5. ORIENTAÇÃO, EXERCÍCIOS, LISTAS E TREINOS
 -- ============================================================================
 INSERT INTO orienta (id_orienta, fk_cref, fk_matricula_aluno) VALUES
-  (1, 18942, 'ALU001'),
-  (2, 18942, 'ALU002'),
-  (3, 18942, 'ALU003');
+  (1, 18942, 'ALU0001'),
+  (2, 18942, 'ALU0002'),
+  (3, 18942, 'ALU0003');
 
 INSERT INTO exercicio (id_exercicio, nome_exercicio, area_muscular) VALUES
   (1,  'Supino Reto com Barra',      'Peito'),
@@ -178,15 +177,15 @@ INSERT INTO treino (id_treino, nome_treino, objetivo, data_inicio, data_fim, fk_
   (3, 'Treino Adaptação Geral',            'Condicionamento', CURDATE(), DATE_ADD(CURDATE(), INTERVAL 45 DAY), 3);
 
 INSERT INTO instrutores_treino_aluno (id_instrutor_treino_aluno, fk_id_treino, fk_matricula_aluno, fk_cref) VALUES
-  (1, 1, 'ALU001', 18942),
-  (2, 2, 'ALU001', 18942),
-  (3, 3, 'ALU002', 18942),
-  (4, 3, 'ALU003', 18942);
+  (1, 1, 'ALU0001', 18942),
+  (2, 2, 'ALU0001', 18942),
+  (3, 3, 'ALU0002', 18942),
+  (4, 3, 'ALU0003', 18942);
 
 -- ============================================================================
 -- 6. REGISTRO DE PONTO (MeusPontosPanel)
 -- ============================================================================
 INSERT INTO registro_ponto (id_ponto, fk_matricula_func, data_registro, hora_entrada, hora_intervalo, hora_retorno, hora_saida) VALUES
-  (1, 'FUNC002', CURDATE(), '08:00:00', '12:00:00', '13:00:00', '17:00:00'), -- Expediente completo
-  (2, 'FUNC003', CURDATE(), '07:30:00', '11:30:00', '12:30:00', NULL),       -- Em turno (falta registrar saída)
-  (3, 'FUNC001', CURDATE(), '09:00:00', NULL,       NULL,       NULL);       -- Apenas entrada registrada
+  (1, 'FUN0002', CURDATE(), '08:00:00', '12:00:00', '13:00:00', '17:00:00'), -- Expediente completo
+  (2, 'FUN0003', CURDATE(), '07:30:00', '11:30:00', '12:30:00', NULL),       -- Em turno (falta registrar saída)
+  (3, 'FUN0001', CURDATE(), '09:00:00', NULL,       NULL,       NULL);       -- Apenas entrada registrada

@@ -1,15 +1,12 @@
 package br.com.liol.ui;
 
 import java.awt.Color;
-import java.awt.Container;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -20,6 +17,7 @@ import javax.swing.border.LineBorder;
 
 import br.com.liol.entities.Funcionario;
 import br.com.liol.entities.RegistroPonto;
+import java.awt.Rectangle;
 
 public class MeusPontosPanel extends JPanel {
 
@@ -30,13 +28,11 @@ public class MeusPontosPanel extends JPanel {
 	private Funcionario funcionario;
 	private RegistroPonto registroPonto;
 
-	public MeusPontosPanel(TelaLogin telaLogin) {
-		this.telaLogin = telaLogin;
-	}
-
-	public MeusPontosPanel(MenuBase menuBase, RegistroPonto registroPonto) {
-		this.menuBase = menuBase;
-		this.registroPonto = registroPonto;
+	/**
+	 * @wbp.parser.constructor
+	 */
+	public MeusPontosPanel() {
+		setBounds(new Rectangle(0, 0, 910, 483));
 		setBackground(new Color(0, 0, 0));
 		setLayout(null);
 		setBounds(0, 0, 960, 540);
@@ -49,7 +45,6 @@ public class MeusPontosPanel extends JPanel {
 		add(lblTitulo);
 		
 		JButton btnVoltar = new JButton("←");
-		
 		btnVoltar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
 		btnVoltar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnVoltar.setFont(new Font("Tahoma", Font.BOLD, 18));
@@ -63,7 +58,7 @@ public class MeusPontosPanel extends JPanel {
 		painelMoldura.setBackground(Color.BLACK);
 		painelMoldura.setBorder(new LineBorder(new Color(134, 77, 255), 3, true));
 		painelMoldura.setLayout(null);
-		painelMoldura.setBounds(80, 95, 800, 400);
+		painelMoldura.setBounds(80, 95, 800, 365);
 		add(painelMoldura);
 
 		JLabel lblData = new JLabel("Data");
@@ -117,12 +112,23 @@ public class MeusPontosPanel extends JPanel {
 		painelListaPontos.setPreferredSize(new Dimension(740, 290));
 
 		JScrollPane scrollPontos = new JScrollPane(painelListaPontos);
-		scrollPontos.setBounds(25, 85, 755, 295);
+		scrollPontos.setBounds(25, 85, 755, 260);
 		scrollPontos.setBorder(null);
 		scrollPontos.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 		scrollPontos.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 		scrollPontos.getViewport().setBackground(Color.BLACK);
 		painelMoldura.add(scrollPontos);
+	}
+
+	public MeusPontosPanel(TelaLogin telaLogin) {
+		this();
+		this.telaLogin = telaLogin;
+	}
+
+	public MeusPontosPanel(MenuBase menuBase, RegistroPonto registroPonto) {
+		this();
+		this.menuBase = menuBase;
+		this.registroPonto = registroPonto;
 	}
 
 	public void limparPontos() {

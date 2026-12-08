@@ -233,7 +233,7 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
                 psDelAluno.executeUpdate();
             }
 
-            boolean tambemEhFuncionario = false;
+            boolean tambemEhFuncionario;
             try (PreparedStatement psCheck = conn.prepareStatement(sqlVerificarPessoaEmFunc)) {
                 psCheck.setString(1, cpf);
                 try (ResultSet rs = psCheck.executeQuery()) {

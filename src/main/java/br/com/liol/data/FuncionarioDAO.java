@@ -245,7 +245,7 @@ public class FuncionarioDAO implements GenericDAO<Funcionario, String> {
                 psDelFunc.executeUpdate();
             }
 
-            boolean tambemEhAluno = false;
+            boolean tambemEhAluno;
             try (PreparedStatement psCheck = conn.prepareStatement(sqlCheckAluno)) {
                 psCheck.setString(1, cpf);
                 try (ResultSet rs = psCheck.executeQuery()) {

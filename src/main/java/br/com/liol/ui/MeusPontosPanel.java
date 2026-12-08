@@ -18,6 +18,8 @@ import javax.swing.border.LineBorder;
 import br.com.liol.entities.Funcionario;
 import br.com.liol.entities.RegistroPonto;
 import java.awt.Rectangle;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class MeusPontosPanel extends JPanel {
 
@@ -35,7 +37,6 @@ public class MeusPontosPanel extends JPanel {
 		setBounds(new Rectangle(0, 0, 910, 483));
 		setBackground(new Color(0, 0, 0));
 		setLayout(null);
-		setBounds(0, 0, 960, 540);
 
 		JLabel lblTitulo = new JLabel("Meus pontos");
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
@@ -45,6 +46,13 @@ public class MeusPontosPanel extends JPanel {
 		add(lblTitulo);
 		
 		JButton btnVoltar = new JButton("←");
+		btnVoltar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (menuBase != null) {
+					menuBase.mostrarPainel(new PontoPanel(menuBase));
+				}
+			}
+		});
 		btnVoltar.setBorder(new LineBorder(new Color(124, 77, 255), 2));
 		btnVoltar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnVoltar.setFont(new Font("Tahoma", Font.BOLD, 18));

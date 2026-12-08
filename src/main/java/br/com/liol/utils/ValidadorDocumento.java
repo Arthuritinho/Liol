@@ -113,4 +113,13 @@ public class ValidadorDocumento {
     	
     	return true;
     }
+    
+    public static boolean isMatriculaValida(String matricula) {
+    	
+    	if (!matricula.matches("^ALU[0-9]+$")) {
+			return false;
+		}
+    	
+    	return true;
+    }
 }

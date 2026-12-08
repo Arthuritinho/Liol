@@ -217,8 +217,8 @@ public class MenuBase extends JFrame {
 			btnTreinos, btnPlanos, btnRelatorios, btnPonto
 		};
 		
-		int y = 41; // Posição vertical inicial (a mesma do btnHome no seu código)
-		int espacamento = 66; // Distância entre um botão e outro (41 -> 107 -> 173...)
+		int y = 41; // Posição vertical inicial 
+		int espacamento = 66; // Distância entre um botão e outro 
 		
 		for (JButton botao : botoes) {
 			if (botao != null && botao.isVisible()) {

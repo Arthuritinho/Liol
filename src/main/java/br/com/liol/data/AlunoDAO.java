@@ -20,14 +20,13 @@ import java.util.List;
 public class AlunoDAO implements GenericDAO<Aluno, String> {
 
     private static final String SELECT_BASE =
-        "SELECT p.cpf, p.nome_completo, p.data_nasc, p.genero, p.idade, " +
-        "       p.logradouro, p.bairro, p.cep, p.email, p.senha_hash, " +
-        "       c.numero_contato, " +
-        "       a.matricula_aluno, a.data_inscricao, a.altura, a.peso, " +
-        "       a.status_matricula, a.objetivo, a.tipo_plano " +
-        "FROM alunos a " +
-        "INNER JOIN pessoas p ON a.fk_aluno_cpf = p.cpf " +
-        "LEFT JOIN contato c ON c.fk_pessoa_cpf = p.cpf ";
+            "SELECT p.cpf, p.nome_completo, p.data_nasc, p.genero, p.idade, " +
+                    "p.logradouro, p.bairro, p.cep, p.email, p.senha_hash, " +
+                    "(SELECT c.numero_contato FROM contato c WHERE c.fk_pessoa_cpf = p.cpf LIMIT 1) AS numero_contato, " +
+                    "a.matricula_aluno, a.data_inscricao, a.altura, a.peso, " +
+                    "a.status_matricula, a.objetivo, a.tipo_plano " +
+                    "FROM alunos a " +
+                    "INNER JOIN pessoas p ON a.fk_aluno_cpf = p.cpf ";
 
     @Override
     public void inserir(Aluno aluno) throws PersistenciaException {
@@ -57,15 +56,16 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
         }
 
         String sqlPessoa =
-            "INSERT INTO pessoas (cpf, nome_completo, data_nasc, genero, idade, logradouro, bairro, cep, email, senha_hash) " +
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) " +
-            "ON DUPLICATE KEY UPDATE nome_completo = VALUES(nome_completo), data_nasc = VALUES(data_nasc), " +
-            "genero = VALUES(genero), idade = VALUES(idade), logradouro = VALUES(logradouro), " +
-            "bairro = VALUES(bairro), cep = VALUES(cep), email = VALUES(email)";
+                "INSERT INTO pessoas (cpf, nome_completo, data_nasc, genero, idade, logradouro, bairro, cep, email, senha_hash) " +
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) " +
+                        "ON DUPLICATE KEY UPDATE nome_completo = VALUES(nome_completo), data_nasc = VALUES(data_nasc), " +
+                        "genero = VALUES(genero), idade = VALUES(idade), logradouro = VALUES(logradouro), " +
+                        "bairro = VALUES(bairro), cep = VALUES(cep), email = VALUES(email), " +
+                        "senha_hash = COALESCE(VALUES(senha_hash), senha_hash)";
 
         String sqlAluno =
-            "INSERT INTO alunos (matricula_aluno, data_inscricao, altura, peso, status_matricula, objetivo, tipo_plano, fk_aluno_cpf) " +
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+                "INSERT INTO alunos (matricula_aluno, data_inscricao, altura, peso, status_matricula, objetivo, tipo_plano, fk_aluno_cpf) " +
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         Connection conn = null;
         boolean autoCommitOriginal = true;
@@ -131,12 +131,13 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
         }
 
         String sqlPessoa =
-            "UPDATE pessoas SET nome_completo = ?, data_nasc = ?, genero = ?, idade = ?, " +
-            "logradouro = ?, bairro = ?, cep = ?, email = ? WHERE cpf = ?";
+                "UPDATE pessoas SET nome_completo = ?, data_nasc = ?, genero = ?, idade = ?, " +
+                        "logradouro = ?, bairro = ?, cep = ?, email = ?, " +
+                        "senha_hash = COALESCE(?, senha_hash) WHERE cpf = ?";
 
         String sqlAluno =
-            "UPDATE alunos SET data_inscricao = ?, altura = ?, peso = ?, status_matricula = ?, " +
-            "objetivo = ?, tipo_plano = ?, fk_aluno_cpf = ? WHERE matricula_aluno = ?";
+                "UPDATE alunos SET data_inscricao = ?, altura = ?, peso = ?, status_matricula = ?, " +
+                        "objetivo = ?, tipo_plano = ?, fk_aluno_cpf = ? WHERE matricula_aluno = ?";
 
         Connection conn = null;
         boolean autoCommitOriginal = true;
@@ -157,7 +158,8 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
                 psPessoa.setString(6, valorOuVazio(aluno.getBairro()));
                 psPessoa.setString(7, normalizarCep(aluno.getCep()));
                 psPessoa.setString(8, textoOuNulo(aluno.getEmail()));
-                psPessoa.setString(9, cpfLimpo);
+                psPessoa.setString(9, textoOuNulo(aluno.getSenhaHash()));
+                psPessoa.setString(10, cpfLimpo);
                 psPessoa.executeUpdate();
             }
 
@@ -165,7 +167,7 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
 
             try (PreparedStatement psAluno = conn.prepareStatement(sqlAluno)) {
                 psAluno.setDate(1, Date.valueOf(
-                    aluno.getDataInscricao() != null ? aluno.getDataInscricao() : LocalDate.now()
+                        aluno.getDataInscricao() != null ? aluno.getDataInscricao() : LocalDate.now()
                 ));
                 psAluno.setDouble(2, aluno.getAltura());
                 psAluno.setDouble(3, aluno.getPeso());
@@ -185,6 +187,7 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
             }
             aluno.setCpf(cpfLimpo);
             aluno.setIdade(idade);
+            aluno.setGenero(genero);
         } catch (SQLException e) {
             rollbackSilencioso(conn, autoCommitOriginal);
             throw new PersistenciaException("Erro ao atualizar aluno: " + e.getMessage(), e);
@@ -230,7 +233,7 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
                 psDelAluno.executeUpdate();
             }
 
-            boolean tambemEhFuncionario = false;
+            boolean tambemEhFuncionario;
             try (PreparedStatement psCheck = conn.prepareStatement(sqlVerificarPessoaEmFunc)) {
                 psCheck.setString(1, cpf);
                 try (ResultSet rs = psCheck.executeQuery()) {
@@ -304,8 +307,8 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
 
     public List<Aluno> buscarPorNome(String termo) throws PersistenciaException {
         String sql = SELECT_BASE +
-                     "WHERE LOWER(p.nome_completo) LIKE LOWER(?) " +
-                     "ORDER BY p.nome_completo ASC";
+                "WHERE LOWER(p.nome_completo) LIKE LOWER(?) " +
+                "ORDER BY p.nome_completo ASC";
         List<Aluno> lista = new ArrayList<>();
         String filtro = "%" + (termo == null ? "" : termo.trim()) + "%";
 
@@ -331,8 +334,8 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
         }
 
         String sql = SELECT_BASE +
-                     "WHERE a.status_matricula = ? " +
-                     "ORDER BY p.nome_completo ASC";
+                "WHERE a.status_matricula = ? " +
+                "ORDER BY p.nome_completo ASC";
         List<Aluno> lista = new ArrayList<>();
 
         try {
@@ -354,7 +357,7 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
     @Override
     public List<Aluno> listarTodos() throws PersistenciaException {
         String sql = SELECT_BASE +
-                     "ORDER BY p.nome_completo ASC";
+                "ORDER BY p.nome_completo ASC";
         List<Aluno> lista = new ArrayList<>();
 
         try {
@@ -484,13 +487,13 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
         }
         return limpo;
     }
-    
+
     private static String normalizarTelefone(String telefone) {
-    	String limpo = ValidadorDocumento.limparNumeros(telefone);
-    	if (limpo == null || limpo.length() != 11) {
-			return "00000000000";
-		}
-    	return limpo;
+        String limpo = ValidadorDocumento.limparNumeros(telefone);
+        if (limpo == null || (limpo.length() != 10 && limpo.length() != 11)) {
+            return null;
+        }
+        return limpo;
     }
 
     private static char normalizarGenero(char genero) {

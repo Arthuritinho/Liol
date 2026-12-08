@@ -305,7 +305,6 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
     public List<Aluno> buscarPorNome(String termo) throws PersistenciaException {
         String sql = SELECT_BASE +
                      "WHERE LOWER(p.nome_completo) LIKE LOWER(?) " +
-                     "GROUP BY a.matricula_aluno " +
                      "ORDER BY p.nome_completo ASC";
         List<Aluno> lista = new ArrayList<>();
         String filtro = "%" + (termo == null ? "" : termo.trim()) + "%";
@@ -333,7 +332,6 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
 
         String sql = SELECT_BASE +
                      "WHERE a.status_matricula = ? " +
-                     "GROUP BY a.matricula_aluno " +
                      "ORDER BY p.nome_completo ASC";
         List<Aluno> lista = new ArrayList<>();
 
@@ -356,7 +354,6 @@ public class AlunoDAO implements GenericDAO<Aluno, String> {
     @Override
     public List<Aluno> listarTodos() throws PersistenciaException {
         String sql = SELECT_BASE +
-                     "GROUP BY a.matricula_aluno " +
                      "ORDER BY p.nome_completo ASC";
         List<Aluno> lista = new ArrayList<>();
 

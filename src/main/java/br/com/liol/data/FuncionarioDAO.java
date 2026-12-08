@@ -22,17 +22,16 @@ import java.util.List;
 public class FuncionarioDAO implements GenericDAO<Funcionario, String> {
 
     private static final String SELECT_BASE =
-        "SELECT p.cpf, p.nome_completo, p.data_nasc, p.genero, p.idade, " +
-        "       p.logradouro, p.bairro, p.cep, p.email, p.senha_hash, " +
-        "       c.numero_contato, " +
-        "       f.matricula_func, f.cargo, f.data_admissao, f.status_matricula_func, " +
-        "       f.salario, f.fk_id_setor, f.supervisor_matricula, " +
-        "       i.cref, g.cra " +
-        "FROM funcionarios f " +
-        "INNER JOIN pessoas p ON f.fk_funcionario_cpf = p.cpf " +
-        "LEFT JOIN contato c ON c.fk_pessoa_cpf = p.cpf " +
-        "LEFT JOIN instrutores i ON i.fk_matricula_func = f.matricula_func " +
-        "LEFT JOIN gerentes g ON g.fk_matricula_func = f.matricula_func ";
+            "SELECT p.cpf, p.nome_completo, p.data_nasc, p.genero, p.idade, " +
+                    "p.logradouro, p.bairro, p.cep, p.email, p.senha_hash, " +
+                    "(SELECT c.numero_contato FROM contato c WHERE c.fk_pessoa_cpf = p.cpf LIMIT 1) AS numero_contato, " +
+                    "f.matricula_func, f.cargo, f.data_admissao, f.status_matricula_func, " +
+                    "f.salario, f.fk_id_setor, f.supervisor_matricula, " +
+                    "g.cra, i.cref " +
+                    "FROM funcionarios f " +
+                    "INNER JOIN pessoas p ON f.fk_funcionario_cpf = p.cpf " +
+                    "LEFT JOIN gerentes g ON g.fk_matricula_func = f.matricula_func " +
+                    "LEFT JOIN instrutores i ON i.fk_matricula_func = f.matricula_func ";
 
     @Override
     public void inserir(Funcionario funcionario) throws PersistenciaException {
@@ -59,17 +58,17 @@ public class FuncionarioDAO implements GenericDAO<Funcionario, String> {
         }
 
         String sqlPessoa =
-            "INSERT INTO pessoas (cpf, nome_completo, data_nasc, genero, idade, logradouro, bairro, cep, email, senha_hash) " +
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) " +
-            "ON DUPLICATE KEY UPDATE nome_completo = VALUES(nome_completo), data_nasc = VALUES(data_nasc), " +
-            "genero = VALUES(genero), idade = VALUES(idade), logradouro = VALUES(logradouro), " +
-            "bairro = VALUES(bairro), cep = VALUES(cep), email = VALUES(email), " +
-            "senha_hash = COALESCE(VALUES(senha_hash), senha_hash)";
+                "INSERT INTO pessoas (cpf, nome_completo, data_nasc, genero, idade, logradouro, bairro, cep, email, senha_hash) " +
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) " +
+                        "ON DUPLICATE KEY UPDATE nome_completo = VALUES(nome_completo), data_nasc = VALUES(data_nasc), " +
+                        "genero = VALUES(genero), idade = VALUES(idade), logradouro = VALUES(logradouro), " +
+                        "bairro = VALUES(bairro), cep = VALUES(cep), email = VALUES(email), " +
+                        "senha_hash = COALESCE(VALUES(senha_hash), senha_hash)";
 
         String sqlFuncionario =
-            "INSERT INTO funcionarios (matricula_func, cargo, data_admissao, status_matricula_func, salario, " +
-            "fk_id_setor, supervisor_matricula, fk_funcionario_cpf) " +
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+                "INSERT INTO funcionarios (matricula_func, cargo, data_admissao, status_matricula_func, salario, " +
+                        "fk_id_setor, supervisor_matricula, fk_funcionario_cpf) " +
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         Connection conn = null;
         boolean autoCommitOriginal = true;
@@ -141,14 +140,14 @@ public class FuncionarioDAO implements GenericDAO<Funcionario, String> {
         }
 
         String sqlPessoa =
-            "UPDATE pessoas SET nome_completo = ?, data_nasc = ?, genero = ?, idade = ?, " +
-            "logradouro = ?, bairro = ?, cep = ?, email = ?, " +
-            "senha_hash = COALESCE(?, senha_hash) WHERE cpf = ?";
+                "UPDATE pessoas SET nome_completo = ?, data_nasc = ?, genero = ?, idade = ?, " +
+                        "logradouro = ?, bairro = ?, cep = ?, email = ?, " +
+                        "senha_hash = COALESCE(?, senha_hash) WHERE cpf = ?";
 
         String sqlFuncionario =
-            "UPDATE funcionarios SET cargo = ?, data_admissao = ?, status_matricula_func = ?, " +
-            "salario = ?, fk_id_setor = ?, supervisor_matricula = ?, fk_funcionario_cpf = ? " +
-            "WHERE matricula_func = ?";
+                "UPDATE funcionarios SET cargo = ?, data_admissao = ?, status_matricula_func = ?, " +
+                        "salario = ?, fk_id_setor = ?, supervisor_matricula = ?, fk_funcionario_cpf = ? " +
+                        "WHERE matricula_func = ?";
 
         Connection conn = null;
         boolean autoCommitOriginal = true;
@@ -362,23 +361,21 @@ public class FuncionarioDAO implements GenericDAO<Funcionario, String> {
 
     @Override
     public List<Funcionario> listarTodos() throws PersistenciaException {
-        String sql = SELECT_BASE +
-                     "GROUP BY f.matricula_func " +
-                     "ORDER BY p.nome_completo ASC";
+        String sql = SELECT_BASE + "ORDER BY p.nome_completo ASC";
         List<Funcionario> lista = new ArrayList<>();
 
         try {
             Connection conn = ConexaoMySQL.getConexao();
-            try (PreparedStatement ps = conn.prepareStatement(sql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement stmt = conn.prepareStatement(sql);
+                 ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
                     lista.add(mapearFuncionario(rs));
                 }
             }
-            return lista;
         } catch (SQLException e) {
             throw new PersistenciaException("Erro ao listar funcionários: " + e.getMessage(), e);
         }
+        return lista;
     }
 
     public String gerarProximaMatricula() throws PersistenciaException {

@@ -2,25 +2,24 @@ package br.com.liol.ui;
 
 import java.awt.Color;
 import java.awt.Cursor;
-import java.awt.EventQueue;
 import java.awt.Font;
 import java.awt.Image;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.Serial;
+import java.net.URL;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import javax.swing.JOptionPane;
 
 import br.com.liol.business.LoginBO;
 import br.com.liol.business.SessaoUsuario;
@@ -29,24 +28,12 @@ import br.com.liol.exceptions.NegocioException;
 
 public class TelaLogin extends JFrame {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
-	private JPanel contentPane;
-	private JTextField textFieldEmail;
-	private JPasswordField passwordField;
+	private final JPanel contentPane;
+	private final JTextField textFieldEmail;
+	private final JPasswordField passwordField;
 	private final LoginBO loginBO = new LoginBO();
-
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					TelaLogin frame = new TelaLogin();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
 
 	public TelaLogin() {
 		setResizable(false);
@@ -54,40 +41,47 @@ public class TelaLogin extends JFrame {
 		setBounds(100, 100, 960, 540);
 		setLocationRelativeTo(null);
 
-		
-		ImageIcon logo = new ImageIcon(getClass().getResource("/assets/liol_logo.jpg"));
-		
 		contentPane = new JPanel();
 		contentPane.setForeground(new Color(255, 255, 255));
 		contentPane.setBackground(new Color(0, 0, 0));
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
-		
-		setIconImage(logo.getImage());
-		
-		Image logoResized = logo.getImage().getScaledInstance(90, 90, Image.SCALE_SMOOTH);
-		
+
 		JLabel lblLogo = new JLabel();
 		lblLogo.setHorizontalAlignment(SwingConstants.CENTER);
-		lblLogo.setIcon(new ImageIcon (logoResized));
 		lblLogo.setBounds(429, 112, 88, 83);
-		getContentPane().add(lblLogo);
-		
+
+		URL logoUrl = getClass().getResource("/assets/liol_logo.jpg");
+		if (logoUrl != null) {
+			ImageIcon logo = new ImageIcon(logoUrl);
+			setIconImage(logo.getImage());
+			Image logoResized = logo.getImage().getScaledInstance(90, 90, Image.SCALE_SMOOTH);
+			lblLogo.setIcon(new ImageIcon(logoResized));
+		}
+		contentPane.add(lblLogo);
+
 		JLabel lblLIOL = new JLabel("LIOL");
 		lblLIOL.setHorizontalAlignment(SwingConstants.CENTER);
 		lblLIOL.setFont(new Font("Tahoma", Font.PLAIN, 48));
 		lblLIOL.setForeground(new Color(124, 77, 255));
 		lblLIOL.setBounds(419, 11, 105, 102);
 		contentPane.add(lblLIOL);
-		
+
 		JLabel lblLegenda = new JLabel("Seu gestor de academia");
 		lblLegenda.setHorizontalAlignment(SwingConstants.CENTER);
 		lblLegenda.setFont(new Font("Tahoma", Font.PLAIN, 15));
 		lblLegenda.setForeground(new Color(255, 255, 255));
 		lblLegenda.setBounds(347, 84, 252, 35);
 		contentPane.add(lblLegenda);
-		
+
+		JLabel lblEmail = new JLabel("E-mail");
+		lblEmail.setHorizontalAlignment(SwingConstants.CENTER);
+		lblEmail.setForeground(Color.WHITE);
+		lblEmail.setFont(new Font("Tahoma", Font.PLAIN, 18));
+		lblEmail.setBounds(277, 202, 88, 35);
+		contentPane.add(lblEmail);
+
 		textFieldEmail = new JTextField();
 		textFieldEmail.setCaretColor(new Color(255, 255, 255));
 		textFieldEmail.setBorder(new LineBorder(new Color(124, 77, 255), 2, true));
@@ -95,77 +89,16 @@ public class TelaLogin extends JFrame {
 		textFieldEmail.setForeground(new Color(255, 255, 255));
 		textFieldEmail.setBackground(new Color(0, 0, 0));
 		textFieldEmail.setBounds(375, 205, 193, 35);
-		contentPane.add(textFieldEmail);
 		textFieldEmail.setColumns(10);
-		
-		JLabel lblRecuperaçãoSenha = new JLabel("<html><u>Esqueceu a senha?</u></html>");
-		lblRecuperaçãoSenha.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				abrirRecuperarSenha();
-			}
-		});
-		lblRecuperaçãoSenha.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-		lblRecuperaçãoSenha.setHorizontalAlignment(SwingConstants.CENTER);
-		lblRecuperaçãoSenha.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblRecuperaçãoSenha.setForeground(new Color(124, 77, 255));
-		lblRecuperaçãoSenha.setBounds(408, 298, 127, 25);
-		contentPane.add(lblRecuperaçãoSenha);
-		
-		JButton btnEntrar = new JButton("Entrar");
-		btnEntrar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				String email = textFieldEmail.getText();
-				String senha = new String(passwordField.getPassword());
+		contentPane.add(textFieldEmail);
 
-				try {
-					loginBO.logar(email, senha);
-					Cargo cargo = SessaoUsuario.getCargoLogado();
-
-					if (cargo == Cargo.GERENTE) {
-						MenuGerentePanel tela = new MenuGerentePanel();
-						tela.setVisible(true);
-					} else if (cargo == Cargo.RECEPCIONISTA) {
-						MenuRecepcionistaPanel tela = new MenuRecepcionistaPanel();
-						tela.setVisible(true);
-					} else if (cargo == Cargo.INSTRUTOR) {
-						MenuInstrutorPanel tela = new MenuInstrutorPanel();
-						tela.setVisible(true);
-					}
-
-					dispose();
-				} catch (NegocioException ex) {
-					JOptionPane.showMessageDialog(
-						TelaLogin.this,
-						ex.getMessage(),
-						"Acesso negado",
-						JOptionPane.ERROR_MESSAGE
-					);
-				}
-			}
-		});
-		btnEntrar.setForeground(new Color(124, 77, 255));
-		btnEntrar.setBackground(new Color(255, 255, 255));
-		btnEntrar.setBounds(402, 331, 140, 40);
-		contentPane.add(btnEntrar);
-		
-		// Permite acionar o botão Entrar pela tecla Enter
-		getRootPane().setDefaultButton(btnEntrar);
-		
-		JLabel lblEmail = new JLabel("E-mail");
-		lblEmail.setHorizontalAlignment(SwingConstants.CENTER);
-		lblEmail.setForeground(Color.WHITE);
-		lblEmail.setFont(new Font("Tahoma", Font.PLAIN, 18));
-		lblEmail.setBounds(277, 202, 88, 35);
-		contentPane.add(lblEmail);
-		
 		JLabel lblSenha = new JLabel("Senha");
 		lblSenha.setHorizontalAlignment(SwingConstants.CENTER);
 		lblSenha.setForeground(Color.WHITE);
 		lblSenha.setFont(new Font("Tahoma", Font.PLAIN, 18));
 		lblSenha.setBounds(277, 262, 88, 35);
 		contentPane.add(lblSenha);
-		
+
 		passwordField = new JPasswordField();
 		passwordField.setHorizontalAlignment(SwingConstants.CENTER);
 		passwordField.setCaretColor(new Color(255, 255, 255));
@@ -174,6 +107,60 @@ public class TelaLogin extends JFrame {
 		passwordField.setBackground(new Color(0, 0, 0));
 		passwordField.setBounds(375, 266, 193, 33);
 		contentPane.add(passwordField);
+
+		JLabel lblRecuperacaoSenha = new JLabel("<html><u>Esqueceu a senha?</u></html>");
+		lblRecuperacaoSenha.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				abrirRecuperarSenha();
+			}
+		});
+		lblRecuperacaoSenha.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		lblRecuperacaoSenha.setHorizontalAlignment(SwingConstants.CENTER);
+		lblRecuperacaoSenha.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblRecuperacaoSenha.setForeground(new Color(124, 77, 255));
+		lblRecuperacaoSenha.setBounds(408, 298, 127, 25);
+		contentPane.add(lblRecuperacaoSenha);
+
+		JButton btnEntrar = criarBotaoEntrar();
+		contentPane.add(btnEntrar);
+		getRootPane().setDefaultButton(btnEntrar);
+	}
+
+	private JButton criarBotaoEntrar() {
+		JButton btnEntrar = new JButton("Entrar");
+		btnEntrar.setForeground(new Color(124, 77, 255));
+		btnEntrar.setBackground(new Color(255, 255, 255));
+		btnEntrar.setBounds(402, 331, 140, 40);
+		btnEntrar.addActionListener(e -> autenticarUsuario());
+		return btnEntrar;
+	}
+
+	private void autenticarUsuario() {
+		String email = textFieldEmail.getText();
+		String senha = new String(passwordField.getPassword());
+
+		try {
+			loginBO.logar(email, senha);
+			Cargo cargo = SessaoUsuario.getCargoLogado();
+
+			if (cargo == Cargo.GERENTE) {
+				new MenuGerentePanel().setVisible(true);
+			} else if (cargo == Cargo.RECEPCIONISTA) {
+				new MenuRecepcionistaPanel().setVisible(true);
+			} else if (cargo == Cargo.INSTRUTOR) {
+				new MenuInstrutorPanel().setVisible(true);
+			}
+
+			dispose();
+		} catch (NegocioException ex) {
+			JOptionPane.showMessageDialog(
+					this,
+					ex.getMessage(),
+					"Acesso negado",
+					JOptionPane.ERROR_MESSAGE
+			);
+		}
 	}
 
 	public void abrirRecuperarSenha() {

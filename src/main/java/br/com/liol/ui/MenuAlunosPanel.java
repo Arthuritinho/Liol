@@ -5,6 +5,8 @@ import java.awt.Color;
 import java.awt.Dimension;
 
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.Font;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,9 +19,11 @@ import javax.swing.table.JTableHeader;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
+import br.com.liol.business.AlunoBO;
 import br.com.liol.entities.Aluno;
 import br.com.liol.entities.enums.Objetivo;
 import br.com.liol.entities.enums.StatusMatricula;
+import br.com.liol.exceptions.NegocioException;
 import br.com.liol.mock.MockupAlunos; //importa o mockup - remover quando conectar com o BD
 import br.com.liol.utils.ColunaTabela;
 import br.com.liol.utils.Filtro;
@@ -142,7 +146,12 @@ public class MenuAlunosPanel extends JPanel {
 		scrollPane.setViewportView(tableAlunos);
 		
 		//inicializar paginação
-		alunos = MockupAlunos.listar();
+		try {
+		    alunos = new AlunoBO().listarTodos();
+		} catch (NegocioException e) {
+		    alunos = new ArrayList<>();
+		    JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+		}
 		alunosFiltrados = new ArrayList<>(alunos);
 		Ordenador.ordenarAZ(alunosFiltrados, Aluno::getNomeCompleto);
 		ordemCrescente = false;

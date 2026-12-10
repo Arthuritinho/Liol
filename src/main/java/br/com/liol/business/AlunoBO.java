@@ -28,7 +28,7 @@ public class AlunoBO {
 	public void cadastrar(Aluno aluno) throws NegocioException {
 		
 		List<Cargo> cargosPermitidos = Arrays.asList(Cargo.GERENTE, Cargo.RECEPCIONISTA);
-		validarPermissao(cargosPermitidos);
+		ValidadorDocumento.validarPermissao(cargosPermitidos);
 		validarAtributosNulos(aluno);
 		validarDadosPessoa(aluno);
 		validarDadosAluno(aluno);
@@ -51,19 +51,15 @@ public class AlunoBO {
 		}
 	}
 	
-	public void atualizar(String matriculaAluno, Aluno alunoAlterado) throws NegocioException {
+	public void atualizar(Aluno alunoAlterado) throws NegocioException {
 		
 		List<Cargo> cargosPermitidos = Arrays.asList(Cargo.GERENTE,Cargo.RECEPCIONISTA);
-		validarPermissao(cargosPermitidos);
-		validarObjetoNulo(alunoAlterado, "Aluno");
-		validarStringNulo(matriculaAluno, "Matrícula");
-		validarMatricula(matriculaAluno);
+		ValidadorDocumento.validarPermissao(cargosPermitidos);
+		validarAtributosNulos(alunoAlterado);
+		validarDadosPessoa(alunoAlterado);
+		validarDadosAluno(alunoAlterado);
 		
-		if (!matriculaAluno.equals(alunoAlterado.getMatriculaAluno())) {
-			throw new NegocioException("Não é permitido alterar a matrícula de um aluno.");
-		}
-		
-		Aluno alunoEncontrado = buscarPorMatricula(matriculaAluno);
+		Aluno alunoEncontrado = buscarPorMatricula(alunoAlterado.getMatriculaAluno());
 			
 		if (alunoEncontrado == null) {
 			throw new NegocioException("Aluno não encontrado.");
@@ -76,9 +72,6 @@ public class AlunoBO {
 		if (!alunoAlterado.getDataInscricao().equals(alunoEncontrado.getDataInscricao())) {
 			throw new NegocioException("Não é permitido alterar a data de inscrição de um aluno.");
 		}
-		
-		validarDadosPessoa(alunoAlterado);
-		validarDadosAluno(alunoAlterado);
 		
 		try {
 			AlunoDAO.atualizar(alunoAlterado);
@@ -111,7 +104,7 @@ public class AlunoBO {
 		
 	public Aluno buscarPorCpf(String cpf) throws NegocioException {
 		
-		validarPermissao();
+		ValidadorDocumento.validarPermissao();
 		validarStringNulo(cpf, "CPF");
 		
 		if (!ValidadorDocumento.isCpfValido(cpf)) {
@@ -129,7 +122,7 @@ public class AlunoBO {
 	
 	public Aluno buscarPorMatricula(String matricula) throws NegocioException {
 		
-		validarPermissao();
+		ValidadorDocumento.validarPermissao();
 		validarStringNulo(matricula, "Matrícula");
 		validarMatricula(matricula);
 		
@@ -144,7 +137,7 @@ public class AlunoBO {
 	
 	public List<Aluno> buscarPorNome(String nome) throws NegocioException {
 		
-		validarPermissao();
+		ValidadorDocumento.validarPermissao();
 		validarStringNulo(nome, "Nome do Aluno");
 		String nomeLimpo = nome.trim();
 		
@@ -188,20 +181,6 @@ public class AlunoBO {
 		validarAltura(aluno.getAltura());
 		validarPeso(aluno.getPeso());
 		
-	}
-	
-	private void validarPermissao(List<Cargo> permitidos) throws NegocioException {
-		
-		if (!SessaoUsuario.estaLogado() || !permitidos.contains(SessaoUsuario.getCargoLogado())) {
-			throw new NegocioException("Você não tem permissão para realizar esta ação.");
-		}
-	}
-	
-	private void validarPermissao() throws NegocioException {
-		
-		if (!SessaoUsuario.estaLogado()) {
-			throw new NegocioException("Você não tem permissão para realizar esta ação.");
-		}
 	}
 	
 	private void validarAtributosNulos(Aluno aluno) throws NegocioException {

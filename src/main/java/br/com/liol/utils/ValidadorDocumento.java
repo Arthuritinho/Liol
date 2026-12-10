@@ -1,5 +1,9 @@
 package br.com.liol.utils;
 
+import java.util.List;
+
+import br.com.liol.business.SessaoUsuario;
+import br.com.liol.entities.enums.Cargo;
 import br.com.liol.exceptions.NegocioException;
 
 public class ValidadorDocumento {
@@ -122,4 +126,18 @@ public class ValidadorDocumento {
     	
     	return true;
     }
+    
+	public static void validarPermissao(List<Cargo> permitidos) throws NegocioException {
+		
+		if (!SessaoUsuario.estaLogado() || !permitidos.contains(SessaoUsuario.getCargoLogado())) {
+			throw new NegocioException("Você não tem permissão para realizar esta ação.");
+		}
+	}
+	
+	public static void validarPermissao() throws NegocioException {
+		
+		if (!SessaoUsuario.estaLogado()) {
+			throw new NegocioException("Você não tem permissão para realizar esta ação.");
+		}
+	}
 }

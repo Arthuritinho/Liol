@@ -7,6 +7,8 @@ import java.awt.Container;
 import java.awt.Cursor;
 
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -16,8 +18,13 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableModel;
-
+import java.util.ArrayList;
+import java.util.List;
+import br.com.liol.entities.Treino;
+import br.com.liol.exceptions.NegocioException;
+import br.com.liol.business.TreinoBO;
 import br.com.liol.entities.Aluno;
+import br.com.liol.entities.ItemTreino;
 
 import java.awt.Dimension;
 import javax.swing.JTextField;
@@ -30,10 +37,12 @@ public class TreinoAlunoPanel extends JPanel {
 	private JTextField textFieldObjetivo;
 	private JTextField textFieldTreino;
 	private JTable table;
-	
+	private List<Treino> treinos = new ArrayList<>();
 	private MenuBase menuBase;
 	private Aluno aluno;
-
+	private JButton btnA;
+	private JButton btnB;
+	private JButton btnC;
 	/**
 	 * Create the panel.
 	 */
@@ -119,26 +128,30 @@ public class TreinoAlunoPanel extends JPanel {
 		lblObjetivo_1.setBounds(378, 13, 78, 17);
 		panel.add(lblObjetivo_1);
 		
-		JButton btnA = new JButton("A");
+		btnA = new JButton("A");
 		btnA.setFont(new Font("Tahoma", Font.BOLD, 14));
-		btnA.setForeground(new Color(124, 77, 255));
+		btnA.setForeground(Color.WHITE);
 		btnA.setBackground(new Color(124, 77, 255));
 		btnA.setBounds(20, 41, 42, 32);
 		panel.add(btnA);
+		btnA.addActionListener(e -> exibirTreino(0));
 		
-		JButton btnB = new JButton("B");
-		btnB.setForeground(new Color(124, 77, 255));
+		btnB = new JButton("B");
+		btnB.setForeground(Color.WHITE);
 		btnB.setFont(new Font("Tahoma", Font.BOLD, 14));
 		btnB.setBackground(new Color(124, 77, 255));
 		btnB.setBounds(76, 41, 42, 32);
 		panel.add(btnB);
+		btnB.addActionListener(e -> exibirTreino(1));
+
 		
-		JButton btnC = new JButton("C");
-		btnC.setForeground(new Color(124, 77, 255));
+		btnC = new JButton("C");
+		btnC.setForeground(Color.WHITE);
 		btnC.setFont(new Font("Tahoma", Font.BOLD, 14));
 		btnC.setBackground(new Color(124, 77, 255));
 		btnC.setBounds(133, 41, 42, 32);
 		panel.add(btnC);
+		btnC.addActionListener(e -> exibirTreino(2));
 		
 		JScrollPane scrollPane = new JScrollPane();
 		scrollPane.setBorder(new LineBorder(new Color(124, 77, 255), 2));
@@ -174,6 +187,7 @@ public class TreinoAlunoPanel extends JPanel {
 		table.setForeground(new Color(124, 77, 255));
 		table.setBackground(new Color(0, 0, 0));
 		scrollPane.setViewportView(table);
+		scrollPane.getViewport().setBackground(Color.BLACK);
 		
 		JButton btnEditar = new JButton("Editar");
 		btnEditar.setForeground(new Color(124, 77, 255));
@@ -188,5 +202,45 @@ public class TreinoAlunoPanel extends JPanel {
 		btnImprimir.setEnabled(true);
 		btnImprimir.setBounds(597, 435, 91, 21);
 		add(btnImprimir);
+		carregarTreinos();
+		atualizarBotoes();
+		exibirTreino(0);
 	}
-}
+	private void atualizarBotoes() {
+	    btnA.setEnabled(treinos.size() > 0);
+	    btnB.setEnabled(treinos.size() > 1);
+	    btnC.setEnabled(treinos.size() > 2);
+	}
+	private void exibirTreino(int posicao) {
+	    DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+	    modelo.setRowCount(0);
+
+	    textFieldNome.setText(aluno.getNomeCompleto());
+
+	    if (posicao < 0 || posicao >= treinos.size()) {
+	        textFieldObjetivo.setText("");
+	        textFieldTreino.setText("");
+	        return;
+	    }
+
+	    Treino treino = treinos.get(posicao);
+	    textFieldObjetivo.setText(treino.getObjetivo());
+	    textFieldTreino.setText(treino.getNomeTreino());
+
+	    for (ItemTreino item : treino.getItens()) {
+	        modelo.addRow(new Object[] {
+	            item.getExercicio().getNomeExercicio(),
+	            item.getSeries(),
+	            item.getRepeticoes()
+	        });
+	    }
+	}
+		private void carregarTreinos() {
+		    try {
+		        treinos = new TreinoBO().listarTreinosDoAluno(aluno.getMatriculaAluno());
+		    } catch (NegocioException e) {
+		        treinos = new ArrayList<>();
+		        JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+		    }
+		}
+	}

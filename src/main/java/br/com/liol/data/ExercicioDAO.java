@@ -25,7 +25,7 @@ public class ExercicioDAO implements GenericDAO<Exercicio, Integer> {
             Connection conn = ConexaoMySQL.getConexao();
             try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
                 ps.setString(1, exercicio.getNomeExercicio().trim());
-                ps.setString(2, exercicio.getAreaMuscular() != null ? exercicio.getAreaMuscular().trim() : "Geral");
+                ps.setString(2, exercicio.getAreaMuscular() != null ? exercicio.getAreaMuscular().trim() : "Corpo Inteiro");
                 ps.executeUpdate();
 
                 try (ResultSet rs = ps.getGeneratedKeys()) {
@@ -51,7 +51,7 @@ public class ExercicioDAO implements GenericDAO<Exercicio, Integer> {
             Connection conn = ConexaoMySQL.getConexao();
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, exercicio.getNomeExercicio().trim());
-                ps.setString(2, exercicio.getAreaMuscular() != null ? exercicio.getAreaMuscular().trim() : "Geral");
+                ps.setString(2, exercicio.getAreaMuscular() != null ? exercicio.getAreaMuscular().trim() : "Corpo Inteiro");
                 ps.setInt(3, exercicio.getIdExercicio());
 
                 if (ps.executeUpdate() == 0) {
@@ -114,7 +114,7 @@ public class ExercicioDAO implements GenericDAO<Exercicio, Integer> {
         }
 
         String sql = "SELECT id_exercicio, nome_exercicio, area_muscular " +
-                     "FROM exercicio WHERE LOWER(nome_exercicio) = LOWER(?) LIMIT 1";
+                "FROM exercicio WHERE LOWER(nome_exercicio) = LOWER(?) LIMIT 1";
 
         try {
             Connection conn = ConexaoMySQL.getConexao();
@@ -138,13 +138,13 @@ public class ExercicioDAO implements GenericDAO<Exercicio, Integer> {
         }
 
         String sql = "SELECT id_exercicio, nome_exercicio, area_muscular " +
-                     "FROM exercicio WHERE LOWER(area_muscular) LIKE LOWER(?) ORDER BY nome_exercicio ASC";
+                "FROM exercicio WHERE area_muscular = ? ORDER BY nome_exercicio ASC";
         List<Exercicio> lista = new ArrayList<>();
 
         try {
             Connection conn = ConexaoMySQL.getConexao();
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
-                ps.setString(1, "%" + areaMuscular.trim() + "%");
+                ps.setString(1, areaMuscular.trim());
                 try (ResultSet rs = ps.executeQuery()) {
                     while (rs.next()) {
                         lista.add(mapearExercicio(rs));
@@ -178,9 +178,9 @@ public class ExercicioDAO implements GenericDAO<Exercicio, Integer> {
 
     private Exercicio mapearExercicio(ResultSet rs) throws SQLException {
         return new Exercicio(
-            rs.getInt("id_exercicio"),
-            rs.getString("nome_exercicio"),
-            rs.getString("area_muscular")
+                rs.getInt("id_exercicio"),
+                rs.getString("nome_exercicio"),
+                rs.getString("area_muscular")
         );
     }
 }

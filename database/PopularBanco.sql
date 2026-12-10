@@ -120,16 +120,16 @@ INSERT INTO orienta (id_orienta, fk_cref, fk_matricula_aluno) VALUES
   (3, 18942, 'ALU0003');
 
 INSERT INTO exercicio (id_exercicio, nome_exercicio, area_muscular) VALUES
-  (1,  'Supino Reto com Barra',      'Peito'),
-  (2,  'Crucifixo Inclinado',        'Peito'),
-  (3,  'Puxada Frontal Aberta',      'Costas'),
-  (4,  'Remada Curvada',             'Costas'),
-  (5,  'Desenvolvimento com Halteres', 'Ombros'),
-  (6,  'Tríceps Corda na Polia',     'Tríceps'),
-  (7,  'Rosca Direta com Barra',     'Bíceps'),
-  (8,  'Agachamento Livre',          'Pernas'),
-  (9,  'Leg Press 45°',              'Pernas'),
-  (10, 'Esteira Ergométrica',        'Cardio');
+  (1,  'Supino Reto com Barra',      'Superior (Anterior)'),
+  (2,  'Crucifixo Inclinado',        'Superior (Anterior)'),
+  (3,  'Puxada Frontal Aberta',      'Superior (Posterior)'),
+  (4,  'Remada Curvada',             'Superior (Posterior)'),
+  (5,  'Desenvolvimento com Halteres', 'Superior (Anterior)'),
+  (6,  'Tríceps Corda na Polia',     'Superior (Anterior)'),
+  (7,  'Rosca Direta com Barra',     'Superior (Anterior)'),
+  (8,  'Agachamento Livre',          'Inferior'),
+  (9,  'Leg Press 45°',              'Inferior'),
+  (10, 'Esteira Ergométrica',        'Corpo Inteiro');
 
 INSERT INTO lista_exercicios (id_lista_exercicios, nome_lista, quantidade_max) VALUES
   (1, 'Ficha A - Superiores Hipertrofia', 15),

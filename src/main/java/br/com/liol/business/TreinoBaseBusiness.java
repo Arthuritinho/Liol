@@ -16,10 +16,10 @@ import java.util.Map;
 
 public class TreinoBaseBusiness {
 
-   
+
     static final int DURACAO_TREINO_BASE_DIAS = 90;
 
-  
+
 
     private record ModeloExercicio(String nome, String areaMuscular, int series, int repeticoes) {}
 
@@ -27,54 +27,54 @@ public class TreinoBaseBusiness {
 
     private static final Map<Objetivo, List<ModeloTreino>> MODELOS = new EnumMap<>(Objetivo.class);
 
-   
+
     static {
         MODELOS.put(Objetivo.EMAGRECIMENTO, List.of(
-            new ModeloTreino("Treino A", List.of(
-                new ModeloExercicio("Agachamento livre", "Pernas", 3, 15),
-                new ModeloExercicio("Supino com halteres", "Peito", 3, 15),
-                new ModeloExercicio("Remada baixa", "Costas", 3, 15),
-                new ModeloExercicio("Abdominal", "Abdômen", 3, 20))),
-            new ModeloTreino("Treino B", List.of(
-                new ModeloExercicio("Leg press", "Pernas", 3, 15),
-                new ModeloExercicio("Puxada frontal", "Costas", 3, 15),
-                new ModeloExercicio("Desenvolvimento com halteres", "Ombros", 3, 15),
-                new ModeloExercicio("Afundo", "Pernas", 3, 12)))
+                new ModeloTreino("Treino A", List.of(
+                        new ModeloExercicio("Agachamento livre", "Inferior", 3, 15),
+                        new ModeloExercicio("Supino com halteres", "Superior (Anterior)", 3, 15),
+                        new ModeloExercicio("Remada baixa", "Superior (Posterior)", 3, 15),
+                        new ModeloExercicio("Abdominal", "Superior (Anterior)", 3, 20))),
+                new ModeloTreino("Treino B", List.of(
+                        new ModeloExercicio("Leg press", "Inferior", 3, 15),
+                        new ModeloExercicio("Puxada frontal", "Superior (Posterior)", 3, 15),
+                        new ModeloExercicio("Desenvolvimento com halteres", "Superior (Anterior)", 3, 15),
+                        new ModeloExercicio("Afundo", "Inferior", 3, 12)))
         ));
 
         MODELOS.put(Objetivo.HIPERTROFIA, List.of(
-            new ModeloTreino("Treino A", List.of(
-                new ModeloExercicio("Supino reto", "Peito", 4, 10),
-                new ModeloExercicio("Supino inclinado", "Peito", 4, 10),
-                new ModeloExercicio("Tríceps corda", "Tríceps", 3, 12),
-                new ModeloExercicio("Tríceps testa", "Tríceps", 3, 12))),
-            new ModeloTreino("Treino B", List.of(
-                new ModeloExercicio("Puxada frontal", "Costas", 4, 10),
-                new ModeloExercicio("Remada curvada", "Costas", 4, 10),
-                new ModeloExercicio("Rosca direta", "Bíceps", 3, 12),
-                new ModeloExercicio("Rosca martelo", "Bíceps", 3, 12))),
-            new ModeloTreino("Treino C", List.of(
-                new ModeloExercicio("Agachamento livre", "Pernas", 4, 10),
-                new ModeloExercicio("Leg press", "Pernas", 4, 12),
-                new ModeloExercicio("Desenvolvimento militar", "Ombros", 4, 10),
-                new ModeloExercicio("Elevação lateral", "Ombros", 3, 12)))
+                new ModeloTreino("Treino A", List.of(
+                        new ModeloExercicio("Supino reto", "Superior (Anterior)", 4, 10),
+                        new ModeloExercicio("Supino inclinado", "Superior (Anterior)", 4, 10),
+                        new ModeloExercicio("Tríceps corda", "Superior (Anterior)", 3, 12),
+                        new ModeloExercicio("Tríceps testa", "Superior (Anterior)", 3, 12))),
+                new ModeloTreino("Treino B", List.of(
+                        new ModeloExercicio("Puxada frontal", "Superior (Posterior)", 4, 10),
+                        new ModeloExercicio("Remada curvada", "Superior (Posterior)", 4, 10),
+                        new ModeloExercicio("Rosca direta", "Superior (Anterior)", 3, 12),
+                        new ModeloExercicio("Rosca martelo", "Superior (Anterior)", 3, 12))),
+                new ModeloTreino("Treino C", List.of(
+                        new ModeloExercicio("Agachamento livre", "Inferior", 4, 10),
+                        new ModeloExercicio("Leg press", "Inferior", 4, 12),
+                        new ModeloExercicio("Desenvolvimento militar", "Superior (Anterior)", 4, 10),
+                        new ModeloExercicio("Elevação lateral", "Superior (Anterior)", 3, 12)))
         ));
 
         MODELOS.put(Objetivo.CONDICIONAMENTO, List.of(
-            new ModeloTreino("Treino A", List.of(
-                new ModeloExercicio("Agachamento livre", "Pernas", 3, 12),
-                new ModeloExercicio("Flexão de braço", "Peito", 3, 12),
-                new ModeloExercicio("Remada baixa", "Costas", 3, 12),
-                new ModeloExercicio("Abdominal", "Abdômen", 3, 15))),
-            new ModeloTreino("Treino B", List.of(
-                new ModeloExercicio("Leg press", "Pernas", 3, 12),
-                new ModeloExercicio("Puxada frontal", "Costas", 3, 12),
-                new ModeloExercicio("Desenvolvimento com halteres", "Ombros", 3, 12),
-                new ModeloExercicio("Afundo", "Pernas", 3, 12)))
+                new ModeloTreino("Treino A", List.of(
+                        new ModeloExercicio("Agachamento livre", "Inferior", 3, 12),
+                        new ModeloExercicio("Flexão de braço", "Superior (Anterior)", 3, 12),
+                        new ModeloExercicio("Remada baixa", "Superior (Posterior)", 3, 12),
+                        new ModeloExercicio("Abdominal", "Superior (Anterior)", 3, 15))),
+                new ModeloTreino("Treino B", List.of(
+                        new ModeloExercicio("Leg press", "Inferior", 3, 12),
+                        new ModeloExercicio("Puxada frontal", "Superior (Posterior)", 3, 12),
+                        new ModeloExercicio("Desenvolvimento com halteres", "Superior (Anterior)", 3, 12),
+                        new ModeloExercicio("Afundo", "Inferior", 3, 12)))
         ));
     }
 
-   
+
     public List<Treino> gerarTreinoBase(Aluno aluno) throws NegocioException {
         if (aluno == null) {
             throw new NegocioException("Não é possível gerar treino base para um aluno nulo.");
@@ -82,7 +82,7 @@ public class TreinoBaseBusiness {
         return gerarTreinoBase(aluno.getObjetivo());
     }
 
-   
+
     public List<Treino> gerarTreinoBase(Objetivo objetivo) throws NegocioException {
         if (objetivo == null) {
             throw new NegocioException("Objetivo não informado.");
@@ -97,7 +97,7 @@ public class TreinoBaseBusiness {
         return treinos;
     }
 
-    
+
 
     private Treino construirTreino(Objetivo objetivo, ModeloTreino modelo,
                                    LocalDate inicio, LocalDate fim) {
@@ -111,7 +111,7 @@ public class TreinoBaseBusiness {
         List<ItemTreino> itens = new ArrayList<>();
         int ordem = 1;
         for (ModeloExercicio m : modelo.exercicios()) {
-           
+
             Exercicio exercicio = new Exercicio();
             exercicio.setNomeExercicio(m.nome());
             exercicio.setAreaMuscular(m.areaMuscular());

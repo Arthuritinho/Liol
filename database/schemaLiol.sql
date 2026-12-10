@@ -194,7 +194,12 @@ CREATE TABLE orienta (
 CREATE TABLE exercicio (
   id_exercicio   INT         PRIMARY KEY AUTO_INCREMENT,
   nome_exercicio VARCHAR(80) NOT NULL,
-  area_muscular  VARCHAR(40) NOT NULL
+  area_muscular  ENUM(
+                   'Inferior',
+                   'Superior (Posterior)',
+                   'Superior (Anterior)',
+                   'Corpo Inteiro'
+                 ) NOT NULL DEFAULT 'Corpo Inteiro'
 ) AUTO_INCREMENT = 1;
 
 CREATE TABLE lista_exercicios (

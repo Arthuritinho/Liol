@@ -60,10 +60,10 @@ INSERT INTO contato (numero_contato, fk_pessoa_cpf) VALUES
   ('81988880009', '14725836903');
 
 INSERT INTO funcionarios (matricula_func, cargo, data_admissao, status_matricula_func, salario, fk_id_setor, supervisor_matricula, fk_funcionario_cpf) VALUES
-  ('FUN0001', 'Gerente',       '2024-02-10', 'Ativo',  5000.00, 1, 150.00, 1, NULL,      '52998224725'),
-  ('FUN0002', 'Recepcionista', '2024-06-15', 'Ativo',  1542.00, 0,   0.00, 3, 'FUN0001', '15350946056'),
-  ('FUN0003', 'Instrutor',     '2024-08-01', 'Ativo',  2000.00, 0, 150.00, 2, 'FUN0001', '45896321006'),
-  ('FUN0004', 'Instrutor',     '2024-03-20', 'Ferias', 2000.00, 0, 150.00, 2, 'FUN0001', '78451236908');
+  ('FUN0001', 'Gerente',       '2024-02-10', 'Ativo',  5000.00, 1, NULL,      '52998224725'),
+  ('FUN0002', 'Recepcionista', '2024-06-15', 'Ativo',  1542.00, 3, 'FUN0001', '15350946056'),
+  ('FUN0003', 'Instrutor',     '2024-08-01', 'Ativo',  2000.00, 2, 'FUN0001', '45896321006'),
+  ('FUN0004', 'Instrutor',     '2024-03-20', 'Ferias', 2000.00, 2, 'FUN0001', '78451236908');
 
 UPDATE setores SET fk_matricula_func = 'FUN0001' WHERE id_setor = 1;
 UPDATE setores SET fk_matricula_func = 'FUN0003' WHERE id_setor = 2;
@@ -78,9 +78,6 @@ INSERT INTO administrativo (fk_matricula_func, salario_adm, fk_id_setor) VALUES
 INSERT INTO instrutores (cref, salario_instrutor, fk_matricula_func, fk_id_setor) VALUES
   (18942, 2000.00, 'FUN0003', 2),
   (19300, 2000.00, 'FUN0004', 2);
-
-INSERT INTO dependentes (d_cpf, nome_completo, fk_funcionario_cpf) VALUES
-  ('36985214709', 'Arthur Mendes Neto', '52998224725');
 
 INSERT INTO alunos (matricula_aluno, data_inscricao, altura, peso, status_matricula, objetivo, tipo_plano, fk_aluno_cpf) VALUES
   ('ALU0001', '2026-01-15', 1.78, 82.50, 'Ativa',    'Hipertrofia',     'Anual',        '96325874108'),

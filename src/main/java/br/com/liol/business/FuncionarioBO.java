@@ -37,6 +37,12 @@ public class FuncionarioBO {
     	validarCpfDuplicado(funcionario.getCpf());
     	validarEmailDuplicado(funcionario.getEmail());
     	
+    	if (!funcionario.getCargo().equals(Cargo.GERENTE)) {
+			
+	    	Funcionario supervisor = SessaoUsuario.getFuncionario();
+	    	funcionario.setSupervisorMatricula(supervisor.getMatriculaFunc());
+    	}
+    	
     	try {
 			FuncionarioDAO.inserir(funcionario);
 		} catch (PersistenciaException e) {

@@ -13,8 +13,6 @@ TRUNCATE TABLE registro_ponto;
 TRUNCATE TABLE administrativo;
 TRUNCATE TABLE gerentes;
 TRUNCATE TABLE instrutores;
-TRUNCATE TABLE plano_saude;
-TRUNCATE TABLE dependentes;
 TRUNCATE TABLE funcionarios;
 TRUNCATE TABLE setores;
 TRUNCATE TABLE assinatura;
@@ -61,7 +59,7 @@ INSERT INTO contato (numero_contato, fk_pessoa_cpf) VALUES
   ('81988880008', '85296374101'),
   ('81988880009', '14725836903');
 
-INSERT INTO funcionarios (matricula_func, cargo, data_admissao, status_matricula_func, salario, numero_dependentes, desconto_plano_saude, fk_id_setor, supervisor_matricula, fk_funcionario_cpf) VALUES
+INSERT INTO funcionarios (matricula_func, cargo, data_admissao, status_matricula_func, salario, fk_id_setor, supervisor_matricula, fk_funcionario_cpf) VALUES
   ('FUN0001', 'Gerente',       '2024-02-10', 'Ativo',  5000.00, 1, 150.00, 1, NULL,      '52998224725'),
   ('FUN0002', 'Recepcionista', '2024-06-15', 'Ativo',  1542.00, 0,   0.00, 3, 'FUN0001', '15350946056'),
   ('FUN0003', 'Instrutor',     '2024-08-01', 'Ativo',  2000.00, 0, 150.00, 2, 'FUN0001', '45896321006'),
@@ -83,9 +81,6 @@ INSERT INTO instrutores (cref, salario_instrutor, fk_matricula_func, fk_id_setor
 
 INSERT INTO dependentes (d_cpf, nome_completo, fk_funcionario_cpf) VALUES
   ('36985214709', 'Arthur Mendes Neto', '52998224725');
-
-INSERT INTO plano_saude (id_plano_saude, valor_total_dependentes, fk_dependente_d_cpf) VALUES
-  (1, 150.00, '36985214709');
 
 INSERT INTO alunos (matricula_aluno, data_inscricao, altura, peso, status_matricula, objetivo, tipo_plano, fk_aluno_cpf) VALUES
   ('ALU0001', '2026-01-15', 1.78, 82.50, 'Ativa',    'Hipertrofia',     'Anual',        '96325874108'),

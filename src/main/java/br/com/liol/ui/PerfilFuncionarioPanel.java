@@ -525,8 +525,17 @@ public class PerfilFuncionarioPanel extends JPanel {
 						return;
 					}
 					
-					//TODO Conectar senha ao banco de dados (colocar aqui os métodos get e set de senha)
-					//TODO Fazer a confirmação de senha (se os dois campos tem o mesmo texto, se não, mostar um JOptionPane com "As senhas não são iguais!"
+					String senha = new String(passwordFieldSenha.getPassword());        
+					String confirmarSenha = new String(passwordFieldConfirmarSenha.getPassword());
+					if (senha.isBlank()) {
+						JOptionPane.showMessageDialog(PerfilFuncionarioPanel.this,"A senha não pode ficar vazia.");
+					    return;
+					}
+					if (!senha.equals(confirmarSenha)) {
+					    JOptionPane.showMessageDialog(PerfilFuncionarioPanel.this,"As senhas não são iguais.");
+					    return;
+					}
+					
 					
 					char genero;
 					if (rdbtnMasc.isSelected()) {

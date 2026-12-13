@@ -525,17 +525,18 @@ public class PerfilFuncionarioPanel extends JPanel {
 						return;
 					}
 					
-					String senha = new String(passwordFieldSenha.getPassword());        
-					String confirmarSenha = new String(passwordFieldConfirmarSenha.getPassword());
-					if (senha.isBlank()) {
-						JOptionPane.showMessageDialog(PerfilFuncionarioPanel.this,"A senha não pode ficar vazia.");
-					    return;
+					if (modoCadastro) {
+						String senha = new String(passwordFieldSenha.getPassword());        
+						String confirmarSenha = new String(passwordFieldConfirmarSenha.getPassword());
+						if (senha.isBlank()) {
+							JOptionPane.showMessageDialog(PerfilFuncionarioPanel.this,"A senha não pode ficar vazia.");
+						    return;
+						}
+						if (!senha.equals(confirmarSenha)) {
+						    JOptionPane.showMessageDialog(PerfilFuncionarioPanel.this,"As senhas não são iguais.");
+						    return;
+						}
 					}
-					if (!senha.equals(confirmarSenha)) {
-					    JOptionPane.showMessageDialog(PerfilFuncionarioPanel.this,"As senhas não são iguais.");
-					    return;
-					}
-					
 					
 					char genero;
 					if (rdbtnMasc.isSelected()) {
@@ -574,7 +575,12 @@ public class PerfilFuncionarioPanel extends JPanel {
 					funcionario.setCep(textFieldCep.getText().trim());
 					funcionario.setBairro(textFieldBairro.getText().trim());
 					funcionario.setLogradouro(textFieldLogradouro.getText().trim());
+					if (modoCadastro) {
+						String senha = new String(passwordFieldSenha.getPassword());
+					    funcionario.setSenhaHash(senha);
+					}
 					funcionario.setGenero(genero);
+					
 
 					if (rdbtnAtivo.isSelected()) {
 						funcionario.setStatusFuncionario(StatusFuncionario.ATIVO);
@@ -672,7 +678,6 @@ public class PerfilFuncionarioPanel extends JPanel {
 			}
 
 			textFieldSalario.setText(String.valueOf(funcionario.getSalario()));
-			//TODO funcionario.getSenha()
 			textFieldCep.setText(String.valueOf(funcionario.getCep()));
 			textFieldBairro.setText(String.valueOf(funcionario.getBairro()));
 			textFieldLogradouro.setText(String.valueOf(funcionario.getLogradouro()));

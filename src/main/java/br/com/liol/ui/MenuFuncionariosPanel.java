@@ -250,6 +250,7 @@ public class MenuFuncionariosPanel extends JPanel {
 		scrollPane.setCorner(JScrollPane.UPPER_RIGHT_CORNER, canto);
 
 		tableFuncionarios = new JTable();
+		tableFuncionarios.setToolTipText("Clique no nome do funcionário para ver seu perfil.");
 		tableFuncionarios.setBorder(new LineBorder(new Color(124, 77, 255), 2));
 		tableFuncionarios.setGridColor(new Color(124, 77, 255));
 		tableFuncionarios.setSelectionBackground(new Color(124, 77, 255));

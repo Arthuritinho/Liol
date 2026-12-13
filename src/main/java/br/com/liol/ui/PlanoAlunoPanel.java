@@ -1,7 +1,6 @@
 package br.com.liol.ui;
 
 import java.awt.Color;
-import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -10,6 +9,8 @@ import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
+
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -21,9 +22,13 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
+import br.com.liol.business.PagamentoBO;
 import br.com.liol.entities.Aluno;
+import br.com.liol.entities.Pagamento;
 import br.com.liol.entities.enums.StatusMatricula;
+import br.com.liol.entities.enums.StatusPagamento;
 import br.com.liol.entities.enums.TipoPlano;
+import br.com.liol.exceptions.NegocioException;
 
 public class PlanoAlunoPanel extends JPanel {
 
@@ -36,13 +41,14 @@ public class PlanoAlunoPanel extends JPanel {
 	private JRadioButton rdbtnAnual;
 	private JLabel lblValorAtual;
 	private JLabel lblVencimento;
+	private JLabel lblUltimosPagamentos;
 	private JButton btnEditar;
 	private JButton btnSalvar;
 	private JButton btnRenovar;
 	private JButton btnCancelar;
 	private JPanel painelListaPagamentos;
 	private LocalDate dataVencimento;
-	private int proximaPosY = 265;
+	private int proximaPosY = 15;
 
 	public PlanoAlunoPanel(MenuBase menuBase, Aluno aluno) {
 		this.menuBase = menuBase;
@@ -141,22 +147,16 @@ public class PlanoAlunoPanel extends JPanel {
 		lblVencimento.setBounds(115, 340, 210, 32);
 		add(lblVencimento);
 
-		JLabel lblUltimosPagamentos = new JLabel("Últimos pagamentos:");
+		lblUltimosPagamentos = new JLabel("Plano atual:");
 		lblUltimosPagamentos.setForeground(Color.WHITE);
-		lblUltimosPagamentos.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblUltimosPagamentos.setBounds(415, 100, 200, 25);
+		lblUltimosPagamentos.setFont(new Font("Tahoma", Font.BOLD, 14));
+		lblUltimosPagamentos.setBounds(415, 100, 450, 25);
 		add(lblUltimosPagamentos);
 
 		painelListaPagamentos = new JPanel();
 		painelListaPagamentos.setBackground(Color.BLACK);
 		painelListaPagamentos.setLayout(null);
-		painelListaPagamentos.setPreferredSize(new Dimension(420, 260));
-
-		adicionarLinhaPagamento(painelListaPagamentos, 15, "01/2025", "Trimestral", "Pago", "R$ 180,00");
-		adicionarLinhaPagamento(painelListaPagamentos, 65, "04/2025", "Trimestral", "Pago", "R$ 180,00");
-		adicionarLinhaPagamento(painelListaPagamentos, 115, "07/2025", "Trimestral", "Pago", "R$ 180,00");
-		adicionarLinhaPagamento(painelListaPagamentos, 165, "01/2026", "Anual", "Pago", "R$ 720,00");
-		adicionarLinhaPagamento(painelListaPagamentos, 215, "01/2027", "Anual", "Pendente", "R$ 720,00");
+		painelListaPagamentos.setPreferredSize(new Dimension(420, 235));
 
 		JScrollPane scrollPagamentos = new JScrollPane(painelListaPagamentos);
 		scrollPagamentos.setBounds(415, 138, 450, 235);
@@ -226,6 +226,7 @@ public class PlanoAlunoPanel extends JPanel {
 		});
 
 		carregarDadosPlano();
+		carregarHistoricoPagamentos();
 
 		if (!eGerenteOuRecepcionista()) {
 			btnEditar.setVisible(false);
@@ -235,7 +236,54 @@ public class PlanoAlunoPanel extends JPanel {
 		}
 	}
 
-	private void adicionarLinhaPagamento(JPanel container, int posY, String data, String plano, String status, String valor) {
+	private void carregarHistoricoPagamentos() {
+		painelListaPagamentos.removeAll();
+		proximaPosY = 15;
+
+		if (aluno == null || aluno.getMatriculaAluno() == null || aluno.getMatriculaAluno().isBlank()) {
+			lblUltimosPagamentos.setText("Plano atual: Nenhuma parcela registrada");
+			painelListaPagamentos.revalidate();
+			painelListaPagamentos.repaint();
+			return;
+		}
+
+		try {
+			PagamentoBO bo = new PagamentoBO();
+
+			List<Pagamento> todos = bo.listarPorAluno(aluno.getMatriculaAluno());
+			List<Pagamento> parcelasAtuais = bo.listarParcelasPlanoAtual(aluno.getMatriculaAluno(), aluno.getDataInscricao());
+			String resumoQuitacao = bo.verificarStatusQuitacao(parcelasAtuais);
+
+			lblUltimosPagamentos.setText("Plano atual: " + resumoQuitacao);
+			if (resumoQuitacao.startsWith("100%")) {
+				lblUltimosPagamentos.setForeground(new Color(46, 204, 113));
+			} else if (parcelasAtuais.isEmpty()) {
+				lblUltimosPagamentos.setForeground(Color.WHITE);
+			} else {
+				lblUltimosPagamentos.setForeground(new Color(241, 196, 15));
+			}
+
+			DateTimeFormatter fmt = DateTimeFormatter.ofPattern("MM/yyyy");
+			for (Pagamento p : todos) {
+				String data = (p.getDataPagamento() != null) ? p.getDataPagamento().format(fmt) : "--/----";
+				String descricao = (p.getFormaPagamento() != null) ? p.getFormaPagamento() : "Parcela";
+				String status = (p.getStatusPagamento() == StatusPagamento.PAGO) ? "Pago" : "Pendente";
+				String valor = String.format("R$ %.2f", p.getValorPago());
+
+				adicionarLinhaPagamento(painelListaPagamentos, proximaPosY, p, data, descricao, status, valor);
+				proximaPosY += 50;
+			}
+
+			painelListaPagamentos.setPreferredSize(new Dimension(420, Math.max(235, proximaPosY + 15)));
+			painelListaPagamentos.revalidate();
+			painelListaPagamentos.repaint();
+
+		} catch (NegocioException e) {
+			JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	private void adicionarLinhaPagamento(JPanel container, int posY, Pagamento pagamento, String data, String descricao, String status, String valor) {
 		JPanel linha = new JPanel();
 		linha.setLayout(null);
 		linha.setBackground(Color.BLACK);
@@ -246,32 +294,54 @@ public class PlanoAlunoPanel extends JPanel {
 		lblData.setBackground(new Color(149, 117, 255));
 		lblData.setForeground(Color.WHITE);
 		lblData.setHorizontalAlignment(SwingConstants.CENTER);
-		lblData.setFont(new Font("Tahoma", Font.BOLD, 14));
-		lblData.setBounds(10, 0, 85, 28);
+		lblData.setFont(new Font("Tahoma", Font.BOLD, 12));
+		lblData.setBounds(6, 2, 68, 28);
 		linha.add(lblData);
 
-		JLabel lblPlano = new JLabel(plano);
-		lblPlano.setHorizontalAlignment(SwingConstants.CENTER);
-		lblPlano.setForeground(Color.WHITE);
-		lblPlano.setFont(new Font("Tahoma", Font.PLAIN, 15));
-		lblPlano.setBounds(100, 0, 90, 28);
-		linha.add(lblPlano);
+		JLabel lblDescricao = new JLabel(descricao);
+		lblDescricao.setHorizontalAlignment(SwingConstants.CENTER);
+		lblDescricao.setForeground(Color.WHITE);
+		lblDescricao.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		lblDescricao.setBounds(78, 2, 112, 28);
+		linha.add(lblDescricao);
 
 		JLabel lblStatus = new JLabel(status);
 		lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
-		lblStatus.setForeground(Color.WHITE);
-		lblStatus.setFont(new Font("Tahoma", Font.PLAIN, 15));
-		lblStatus.setBounds(195, 0, 75, 28);
+		lblStatus.setFont(new Font("Tahoma", Font.BOLD, 12));
+		if (pagamento.getStatusPagamento() == StatusPagamento.PAGO) {
+			lblStatus.setForeground(new Color(46, 204, 113));
+		} else {
+			lblStatus.setForeground(new Color(241, 196, 15));
+		}
+		lblStatus.setBounds(192, 2, 64, 28);
 		linha.add(lblStatus);
 
 		JLabel lblValor = new JLabel(valor);
 		lblValor.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblValor.setForeground(Color.WHITE);
-		lblValor.setFont(new Font("Tahoma", Font.PLAIN, 15));
-		lblValor.setBounds(275, 0, 95, 28);
+		lblValor.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		lblValor.setBounds(258, 2, 74, 28);
 		linha.add(lblValor);
 
 		if (eGerenteOuRecepcionista()) {
+			if (pagamento.getStatusPagamento() != StatusPagamento.PAGO) {
+				JButton btnPagar = new JButton("Pagar");
+				btnPagar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+				btnPagar.setForeground(Color.WHITE);
+				btnPagar.setBackground(new Color(39, 174, 96));
+				btnPagar.setFont(new Font("Tahoma", Font.BOLD, 11));
+				btnPagar.setBorder(new LineBorder(new Color(39, 174, 96), 1));
+				btnPagar.setFocusPainted(false);
+				btnPagar.setBounds(336, 3, 50, 24);
+				linha.add(btnPagar);
+
+				btnPagar.addActionListener(new ActionListener() {
+					public void actionPerformed(ActionEvent e) {
+						darBaixaParcela(pagamento);
+					}
+				});
+			}
+
 			JButton btnRemover = new JButton("X");
 			btnRemover.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 			btnRemover.setForeground(Color.WHITE);
@@ -279,15 +349,23 @@ public class PlanoAlunoPanel extends JPanel {
 			btnRemover.setFont(new Font("Tahoma", Font.BOLD, 12));
 			btnRemover.setBorder(new LineBorder(new Color(180, 50, 50), 1));
 			btnRemover.setFocusPainted(false);
-			btnRemover.setBounds(382, 2, 32, 24);
+			btnRemover.setBounds(390, 3, 28, 24);
 			linha.add(btnRemover);
 
 			btnRemover.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					int opcao = JOptionPane.showConfirmDialog(PlanoAlunoPanel.this, "Deseja remover o registro de " + data + " (" + plano + ") do histórico?", "Remover Pagamento", JOptionPane.YES_NO_OPTION);
+					int opcao = JOptionPane.showConfirmDialog(
+							PlanoAlunoPanel.this,
+							"Deseja remover a parcela de " + data + " (" + valor + ") do histórico?",
+							"Remover Pagamento",
+							JOptionPane.YES_NO_OPTION);
 					if (opcao == JOptionPane.YES_OPTION) {
-						container.remove(linha);
-						reorganizarLinhasPagamento();
+						try {
+							new PagamentoBO().excluirPagamento(pagamento.getIdPagamento());
+							carregarHistoricoPagamentos();
+						} catch (NegocioException ex) {
+							JOptionPane.showMessageDialog(PlanoAlunoPanel.this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+						}
 					}
 				}
 			});
@@ -296,16 +374,87 @@ public class PlanoAlunoPanel extends JPanel {
 		container.add(linha);
 	}
 
-	private void reorganizarLinhasPagamento() {
-		int y = 15;
-		for (Component comp : painelListaPagamentos.getComponents()) {
-			comp.setBounds(0, y, 425, 32);
-			y += 50;
+	private void darBaixaParcela(Pagamento pagamento) {
+		String[] formas = { "Pix", "Cartão", "Dinheiro" };
+		String formaEscolhida = (String) JOptionPane.showInputDialog(
+				this,
+				"Selecione a forma de pagamento para quitar esta parcela (" + String.format("R$ %.2f", pagamento.getValorPago()) + "):",
+				"Confirmar Pagamento",
+				JOptionPane.QUESTION_MESSAGE,
+				null,
+				formas,
+				formas[0]);
+
+		if (formaEscolhida == null) {
+			return;
 		}
-		proximaPosY = y;
-		painelListaPagamentos.setPreferredSize(new Dimension(420, proximaPosY + 15));
-		painelListaPagamentos.revalidate();
-		painelListaPagamentos.repaint();
+
+		try {
+			new PagamentoBO().pagarParcela(pagamento.getIdPagamento(), formaEscolhida);
+			carregarHistoricoPagamentos();
+			JOptionPane.showMessageDialog(this, "Parcela quitada com sucesso!");
+		} catch (NegocioException ex) {
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	private boolean gerarCobrancaNoBanco(TipoPlano plano) {
+		int mesesMax = getMesesPlano(plano);
+		double valorTotal = getValorPlano(plano);
+
+		String[] opcoesParcelas = new String[mesesMax];
+		for (int i = 1; i <= mesesMax; i++) {
+			double valorCada = valorTotal / i;
+			if (i == 1) {
+				opcoesParcelas[0] = String.format("1x de R$ %.2f (À vista)", valorCada);
+			} else {
+				opcoesParcelas[i - 1] = String.format("%dx de R$ %.2f", i, valorCada);
+			}
+		}
+
+		String condicao = (String) JOptionPane.showInputDialog(
+				this,
+				"Escolha o parcelamento do plano " + getNomePlano(plano) + ":",
+				"Condição de Pagamento",
+				JOptionPane.QUESTION_MESSAGE,
+				null,
+				opcoesParcelas,
+				opcoesParcelas[0]);
+
+		if (condicao == null) {
+			return false;
+		}
+
+		int quantidadeParcelas = Integer.parseInt(condicao.split("x")[0]);
+
+		String[] formas;
+		if (quantidadeParcelas > 1) {
+			formas = new String[] { "Cartão de Crédito" };
+		} else {
+			formas = new String[] { "Pix", "Cartão de Crédito", "Cartão de Débito", "Dinheiro" };
+		}
+
+		String formaPagamento = (String) JOptionPane.showInputDialog(
+				this,
+				"Selecione a forma de pagamento:",
+				"Forma de Pagamento",
+				JOptionPane.QUESTION_MESSAGE,
+				null,
+				formas,
+				formas[0]);
+
+		if (formaPagamento == null) {
+			return false;
+		}
+
+		try {
+			new PagamentoBO().gerarParcelas(aluno.getMatriculaAluno(), plano, quantidadeParcelas, formaPagamento);
+			carregarHistoricoPagamentos();
+			return true;
+		} catch (NegocioException ex) {
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro ao gerar parcelas", JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
 	}
 
 	private void alternarModoEdicao(boolean editando) {
@@ -331,20 +480,7 @@ public class PlanoAlunoPanel extends JPanel {
 			aluno.setTipoPlano(planoAtual);
 		}
 
-		switch (planoAtual) {
-		case MENSAL:
-			rdbtnMensal.setSelected(true);
-			break;
-		case TRIMESTRAL:
-			rdbtnTrimestral.setSelected(true);
-			break;
-		case SEMESTRAL:
-			rdbtnSemestral.setSelected(true);
-			break;
-		case ANUAL:
-			rdbtnAnual.setSelected(true);
-			break;
-		}
+		selecionarRadioPlano(planoAtual);
 
 		if (aluno.getDataInscricao() != null) {
 			dataVencimento = aluno.getDataInscricao().plusMonths(getMesesPlano(planoAtual));
@@ -376,11 +512,22 @@ public class PlanoAlunoPanel extends JPanel {
 		String nomePlano = getNomePlano(novoPlano);
 		String valorFormatado = String.format("R$ %.2f", getValorPlano(novoPlano));
 
-		int opcao = JOptionPane.showConfirmDialog(this, "Confirmar alteração para o plano " + nomePlano + " (" + valorFormatado + ")?", "Confirmar Alteração", JOptionPane.YES_NO_OPTION);
+		int opcao = JOptionPane.showConfirmDialog(
+				this,
+				"Substituir o plano atual pelo plano " + nomePlano + " (" + valorFormatado + ")?\nAs parcelas pendentes do plano anterior serão removidas.",
+				"Substituir Plano",
+				JOptionPane.YES_NO_OPTION);
 
 		if (opcao != JOptionPane.YES_OPTION) {
 			selecionarRadioPlano(aluno.getTipoPlano());
 			alternarModoEdicao(false);
+			return;
+		}
+
+		try {
+			new PagamentoBO().removerParcelasPendentes(aluno.getMatriculaAluno());
+		} catch (NegocioException ex) {
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
 			return;
 		}
 
@@ -390,10 +537,10 @@ public class PlanoAlunoPanel extends JPanel {
 
 		dataVencimento = LocalDate.now().plusMonths(getMesesPlano(novoPlano));
 		atualizarEtiquetasPlano(novoPlano);
-		registrarPagamentoNoHistorico(novoPlano);
+		gerarCobrancaNoBanco(novoPlano);
 
 		alternarModoEdicao(false);
-		JOptionPane.showMessageDialog(this, "Plano atualizado para " + nomePlano + " com sucesso!");
+		JOptionPane.showMessageDialog(this, "Plano substituído para " + nomePlano + " com sucesso!");
 	}
 
 	private void selecionarRadioPlano(TipoPlano plano) {
@@ -415,29 +562,92 @@ public class PlanoAlunoPanel extends JPanel {
 
 	private void renovarPlano() {
 		TipoPlano planoAtual = getPlanoSelecionado();
-		int meses = getMesesPlano(planoAtual);
 
+		String[] opcoesPlanos = {
+			"Mensal - R$ 60,00",
+			"Trimestral - R$ 180,00",
+			"Semestral - R$ 360,00",
+			"Anual - R$ 720,00"
+		};
+
+		int indicePadrao = 0;
+		switch (planoAtual) {
+		case TRIMESTRAL:
+			indicePadrao = 1;
+			break;
+		case SEMESTRAL:
+			indicePadrao = 2;
+			break;
+		case ANUAL:
+			indicePadrao = 3;
+			break;
+		default:
+			indicePadrao = 0;
+			break;
+		}
+
+		String escolha = (String) JOptionPane.showInputDialog(
+				this,
+				"Para qual plano o aluno deseja renovar?",
+				"Escolher Plano para Renovação",
+				JOptionPane.QUESTION_MESSAGE,
+				null,
+				opcoesPlanos,
+				opcoesPlanos[indicePadrao]);
+
+		if (escolha == null) {
+			return;
+		}
+
+		TipoPlano planoEscolhido;
+		if (escolha.startsWith("Mensal")) {
+			planoEscolhido = TipoPlano.MENSAL;
+		} else if (escolha.startsWith("Trimestral")) {
+			planoEscolhido = TipoPlano.TRIMESTRAL;
+		} else if (escolha.startsWith("Semestral")) {
+			planoEscolhido = TipoPlano.SEMESTRAL;
+		} else {
+			planoEscolhido = TipoPlano.ANUAL;
+		}
+
+		int meses = getMesesPlano(planoEscolhido);
 		LocalDate baseRenovacao = dataVencimento.isAfter(LocalDate.now()) ? dataVencimento : LocalDate.now();
 		LocalDate novoVencimento = baseRenovacao.plusMonths(meses);
 
 		String dataFormatada = novoVencimento.format(DateTimeFormatter.ofPattern("MM/yyyy"));
-		String valorFormatado = String.format("R$ %.2f", getValorPlano(planoAtual));
+		String valorFormatado = String.format("R$ %.2f", getValorPlano(planoEscolhido));
 
-		int opcao = JOptionPane.showConfirmDialog(this, "Confirmar renovação do plano " + planoAtual.name() + " (" + valorFormatado + ")?\nNovo vencimento: " + dataFormatada, "Renovar Plano", JOptionPane.YES_NO_OPTION);
+		int opcao = JOptionPane.showConfirmDialog(
+				this,
+				"Confirmar renovação para o plano " + getNomePlano(planoEscolhido) + " (" + valorFormatado + ")?\nNovo vencimento: " + dataFormatada,
+				"Renovar Plano",
+				JOptionPane.YES_NO_OPTION);
 
 		if (opcao == JOptionPane.YES_OPTION) {
+			boolean cobrancaGerada = gerarCobrancaNoBanco(planoEscolhido);
+			if (!cobrancaGerada) {
+				return;
+			}
+
 			dataVencimento = novoVencimento;
+			aluno.setTipoPlano(planoEscolhido);
+			aluno.setDataInscricao(LocalDate.now());
 			aluno.setMatricula(StatusMatricula.ATIVA);
-			atualizarEtiquetasPlano(planoAtual);
-			registrarPagamentoNoHistorico(planoAtual);
+
+			selecionarRadioPlano(planoEscolhido);
+			atualizarEtiquetasPlano(planoEscolhido);
 
 			btnRenovar.setEnabled(podeRenovar());
-			JOptionPane.showMessageDialog(this, "Plano renovado com sucesso até " + dataFormatada + "!");
+			JOptionPane.showMessageDialog(this, "Plano renovado para " + getNomePlano(planoEscolhido) + " com sucesso até " + dataFormatada + "!");
 		}
 	}
-
 	private void cancelarPlano() {
-		int opcao = JOptionPane.showConfirmDialog(this, "Tem certeza que deseja cancelar o plano deste aluno?\nA matrícula será marcada como CANCELADA.", "Cancelar Plano", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+		int opcao = JOptionPane.showConfirmDialog(
+				this,
+				"Tem certeza que deseja cancelar o plano deste aluno?\nA matrícula será marcada como CANCELADA.",
+				"Cancelar Plano",
+				JOptionPane.YES_NO_OPTION,
+				JOptionPane.WARNING_MESSAGE);
 
 		if (opcao == JOptionPane.YES_OPTION) {
 			aluno.setMatricula(StatusMatricula.CANCELADA);
@@ -464,18 +674,6 @@ public class PlanoAlunoPanel extends JPanel {
 		lblValorAtual.setText(String.format("Valor atual: R$ %.2f", getValorPlano(plano)));
 		lblVencimento.setBackground(new Color(149, 117, 255));
 		lblVencimento.setText("Vencimento: " + dataVencimento.format(DateTimeFormatter.ofPattern("MM/yyyy")));
-	}
-
-	private void registrarPagamentoNoHistorico(TipoPlano plano) {
-		String dataHoje = LocalDate.now().format(DateTimeFormatter.ofPattern("MM/yyyy"));
-		String nomePlano = getNomePlano(plano);
-		String valor = String.format("R$ %.2f", getValorPlano(plano));
-
-		adicionarLinhaPagamento(painelListaPagamentos, proximaPosY, dataHoje, nomePlano, "Pago", valor);
-		proximaPosY += 50;
-		painelListaPagamentos.setPreferredSize(new Dimension(420, proximaPosY + 15));
-		painelListaPagamentos.revalidate();
-		painelListaPagamentos.repaint();
 	}
 
 	private TipoPlano getPlanoSelecionado() {

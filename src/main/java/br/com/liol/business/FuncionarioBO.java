@@ -8,6 +8,8 @@ import br.com.liol.entities.Pessoa;
 import br.com.liol.entities.enums.Cargo;
 import br.com.liol.exceptions.NegocioException;
 import br.com.liol.exceptions.PersistenciaException;
+import br.com.liol.service.EmailService;
+import br.com.liol.utils.Seguranca;
 import br.com.liol.utils.ValidadorDocumento;
 
 import java.time.LocalDate;
@@ -37,6 +39,9 @@ public class FuncionarioBO {
     	validarCpfDuplicado(funcionario.getCpf());
     	validarEmailDuplicado(funcionario.getEmail());
     	
+    	String hash = Seguranca.gerarHash(funcionario.getSenhaHash().trim());
+    	funcionario.setSenhaHash(hash);
+    	
     	if (!funcionario.getCargo().equals(Cargo.GERENTE)) {
 			
 	    	Funcionario supervisor = SessaoUsuario.getFuncionario();
@@ -45,6 +50,8 @@ public class FuncionarioBO {
     	
     	try {
 			FuncionarioDAO.inserir(funcionario);
+			
+			enviarEmailBoasVindas(funcionario.getEmail(), funcionario.getNomeCompleto());
 		} catch (PersistenciaException e) {
 			throw new NegocioException("Erro ao tentar salvar os dados do Funcionário.");
 		} 
@@ -174,6 +181,10 @@ public class FuncionarioBO {
 		
 		if (!ValidadorDocumento.isTelefoneValido(pessoa.getTelefone())) {
 			throw new NegocioException("Telefone inválido.");
+		}
+		
+		if (pessoa.getSenhaHash().length() < 6) {
+			throw new NegocioException("A senha deve ter pelo menos 6 caracteres.");
 		}
     }
     
@@ -306,5 +317,11 @@ public class FuncionarioBO {
                 throw new NegocioException("O CRA é obrigatório e deve ser válido para o cargo de Gerente.");
             }
         }
+    }
+    
+    private void enviarEmailBoasVindas(String email, String nomeFuncionario) {
+    	
+    	EmailService emailService = new EmailService();
+    	emailService.enviarEmailBoasVindas(email, nomeFuncionario);
     }
 }

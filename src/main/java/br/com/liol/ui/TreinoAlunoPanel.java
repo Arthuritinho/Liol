@@ -11,6 +11,7 @@ import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -20,7 +21,9 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
 
 import br.com.liol.business.TreinoBO;
 import br.com.liol.entities.Aluno;
@@ -157,6 +160,10 @@ public class TreinoAlunoPanel extends JPanel {
 		scrollPane.setBackground(new Color(0, 0, 0));
 		scrollPane.setBounds(14, 84, 831, 221);
 		panel.add(scrollPane);
+		
+		JPanel canto = new JPanel();
+		canto.setBackground(new Color(124, 77, 255));
+		scrollPane.setCorner(JScrollPane.UPPER_RIGHT_CORNER, canto);
 
 		table = new JTable();
 		table.setModel(new DefaultTableModel(
@@ -173,6 +180,22 @@ public class TreinoAlunoPanel extends JPanel {
 		table.setBackground(new Color(0, 0, 0));
 		scrollPane.setViewportView(table);
 		scrollPane.getViewport().setBackground(Color.BLACK);
+		
+		JTableHeader header = table.getTableHeader();
+		header.setPreferredSize(new Dimension(header.getWidth(), 30));
+
+		DefaultTableCellRenderer headerRenderer = new DefaultTableCellRenderer();
+		headerRenderer.setBackground(new Color(124, 77, 255));
+		headerRenderer.setForeground(Color.WHITE);
+		headerRenderer.setHorizontalAlignment(JLabel.CENTER);
+		headerRenderer.setFont(new Font("Tahoma", Font.BOLD, 14));
+		headerRenderer.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 1, new Color(124, 77, 255)));
+		
+		for (int i = 0; i < table.getColumnCount(); i++) {
+			table.getColumnModel().getColumn(i).setHeaderRenderer(headerRenderer);
+		}
+		header.setDefaultRenderer(headerRenderer);
+		scrollPane.setViewportView(table);
 
 		JButton btnEditar = new JButton("Editar");
 		btnEditar.setForeground(new Color(124, 77, 255));

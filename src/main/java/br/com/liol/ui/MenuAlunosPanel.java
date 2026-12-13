@@ -250,6 +250,7 @@ public class MenuAlunosPanel extends JPanel {
 		scrollPane.setCorner(JScrollPane.UPPER_RIGHT_CORNER, canto);
 
 		tableAlunos = new JTable();
+		tableAlunos.setToolTipText("Clique no nome do aluno para ver seu perfil.");
 		tableAlunos.setBorder(new LineBorder(new Color(124, 77, 255), 2));
 		tableAlunos.setGridColor(new Color(124, 77, 255));
 		tableAlunos.setSelectionBackground(new Color(124, 77, 255));
@@ -327,12 +328,6 @@ public class MenuAlunosPanel extends JPanel {
 		tableAlunos.setModel(model);
 		atualizarTabela();
 		spinnerPagina.setModel(new SpinnerNumberModel(1, 1, paginacao.getTotalPaginas(), 1));
-		
-		JLabel lblClickParaSelecionar = new JLabel("Clique para selecionar o aluno.");
-		lblClickParaSelecionar.setForeground(Color.WHITE);
-		lblClickParaSelecionar.setFont(new Font("Tahoma", Font.BOLD, 16));
-		lblClickParaSelecionar.setBounds(209, 446, 261, 20);
-		add(lblClickParaSelecionar);
 	}
 
 	private void aplicarFiltrosSelecionados() {

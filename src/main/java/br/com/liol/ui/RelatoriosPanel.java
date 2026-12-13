@@ -6,9 +6,14 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.print.PrinterException;
+
+import java.text.MessageFormat;
 import java.text.NumberFormat;
+
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -267,6 +272,27 @@ public class RelatoriosPanel extends JPanel {
 		spinnerPagina.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		spinnerPagina.setBounds(320, 358, 45, 22);
 		panelPagamentos.add(spinnerPagina);
+		
+		JButton btnImprimirPag = new JButton("Imprimir / PDF");
+		btnImprimirPag.setBorder(new EmptyBorder(0, 0, 0, 0));
+		btnImprimirPag.setFont(new Font("Tahoma", Font.BOLD, 12));
+		btnImprimirPag.setBackground(ROXO);
+		btnImprimirPag.setForeground(Color.WHITE);
+		btnImprimirPag.setBounds(550, 358, 120, 22);
+		panelPagamentos.add(btnImprimirPag);
+
+		btnImprimirPag.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				String titulo = "Relatório de Pagamentos";
+				if (chkInadimplentesMes.isSelected()) {
+					titulo = "Relatório de Inadimplência do Mês";
+				}
+				if (!txtBuscar.getText().trim().isEmpty()) {
+					titulo = "Histórico Financeiro - " + txtBuscar.getText().trim();
+				}
+				imprimirTabela(tablePagamentos, titulo);
+			}
+		});
 
 		JComponent editor = spinnerPagina.getEditor();
 		JFormattedTextField txt = ((JSpinner.DefaultEditor) editor).getTextField();
@@ -456,6 +482,24 @@ public class RelatoriosPanel extends JPanel {
 		comboMesEspecifico.setFont(new Font("Tahoma", Font.PLAIN, 13));
 		comboMesEspecifico.setBounds(305, 6, 110, 24);
 		comboMesEspecifico.setVisible(false);
+		
+		JButton btnImprimirFin = new JButton("Imprimir / PDF");
+		btnImprimirFin.setBorder(new EmptyBorder(0, 0, 0, 0));
+		btnImprimirFin.setFont(new Font("Tahoma", Font.BOLD, 12));
+		btnImprimirFin.setBackground(ROXO);
+		btnImprimirFin.setForeground(Color.WHITE);
+		btnImprimirFin.setBounds(550, 6, 120, 24);
+		panelFinanceiro.add(btnImprimirFin);
+
+		btnImprimirFin.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				String titulo = "Balanço Financeiro (" + comboPeriodo.getSelectedItem() + ")";
+				String resumo = "Receita: " + lblReceitaValor.getText()
+						+ " | Gastos: " + lblGastosValor.getText()
+						+ " | Saldo: " + lblSaldoValor.getText();
+				imprimirTabelaComResumo(tableFinanceiro, titulo, resumo);
+			}
+		});
 
 		YearMonth ym = YearMonth.now();
 		for (int i = 0; i < 24; i++) {
@@ -586,5 +630,22 @@ public class RelatoriosPanel extends JPanel {
 
 		header.setDefaultRenderer(headerRenderer);
 		return table;
+	}
+	private void imprimirTabela(JTable tabela, String titulo) {
+		imprimirTabelaComResumo(tabela, titulo, "LIOL Academia - Página {0}");
+	}
+
+	private void imprimirTabelaComResumo(JTable tabela, String titulo, String rodapeTexto) {
+		try {
+			MessageFormat cabecalho = new MessageFormat(titulo);
+			MessageFormat rodape = new MessageFormat(rodapeTexto);
+
+			boolean imprimiu = tabela.print(JTable.PrintMode.FIT_WIDTH, cabecalho, rodape);
+			if (imprimiu) {
+				JOptionPane.showMessageDialog(this, "Relatório gerado com sucesso!");
+			}
+		} catch (PrinterException ex) {
+			JOptionPane.showMessageDialog(this, "Erro ao imprimir relatório: " + ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+		}
 	}
 }

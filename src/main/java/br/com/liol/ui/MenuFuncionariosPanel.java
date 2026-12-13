@@ -327,12 +327,6 @@ public class MenuFuncionariosPanel extends JPanel {
 		tableFuncionarios.setModel(model);
 		atualizarTabela();
 		spinnerPagina.setModel(new SpinnerNumberModel(1, 1, paginacao.getTotalPaginas(), 1));
-		
-		JLabel lblCliqueParaSelecionar = new JLabel("Clique para selecionar o Funcionário.");
-		lblCliqueParaSelecionar.setForeground(Color.WHITE);
-		lblCliqueParaSelecionar.setFont(new Font("Tahoma", Font.BOLD, 16));
-		lblCliqueParaSelecionar.setBounds(186, 446, 307, 20);
-		add(lblCliqueParaSelecionar);
 	}
 
 	private void aplicarFiltrosSelecionados() {

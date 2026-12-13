@@ -76,7 +76,7 @@ public class MenuAlunosPanel extends JPanel {
 		JLabel lblMenuAlunos = new JLabel("Menu Alunos");
 		lblMenuAlunos.setFont(new Font("Tahoma", Font.BOLD, 16));
 		lblMenuAlunos.setForeground(new Color(255, 255, 255));
-		lblMenuAlunos.setBounds(288, 43, 104, 20);
+		lblMenuAlunos.setBounds(288, 37, 104, 20);
 		add(lblMenuAlunos);
 
 		JLabel lblPesquisar = new JLabel("Pesquisar:");
@@ -327,6 +327,12 @@ public class MenuAlunosPanel extends JPanel {
 		tableAlunos.setModel(model);
 		atualizarTabela();
 		spinnerPagina.setModel(new SpinnerNumberModel(1, 1, paginacao.getTotalPaginas(), 1));
+		
+		JLabel lblClickParaSelecionar = new JLabel("Clique para selecionar o aluno.");
+		lblClickParaSelecionar.setForeground(Color.WHITE);
+		lblClickParaSelecionar.setFont(new Font("Tahoma", Font.BOLD, 16));
+		lblClickParaSelecionar.setBounds(209, 446, 261, 20);
+		add(lblClickParaSelecionar);
 	}
 
 	private void aplicarFiltrosSelecionados() {

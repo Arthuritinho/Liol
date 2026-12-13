@@ -320,8 +320,14 @@ public class FuncionarioBO {
     }
     
     private void enviarEmailBoasVindas(String email, String nomeFuncionario) {
-    	
-    	EmailService emailService = new EmailService();
-    	emailService.enviarEmailBoasVindas(email, nomeFuncionario);
+    	new Thread(() -> {
+    		try {
+    			EmailService emailService = new EmailService();
+    			emailService.enviarEmailBoasVindas(email, nomeFuncionario);
+    		} catch (RuntimeException e) {
+    			System.err.println("Funcionário cadastrado, mas falhou ao enviar e-mail: " + e.getMessage());
+    		}
+    	}).start();
     }
+
 }

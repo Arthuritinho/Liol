@@ -15,6 +15,7 @@ import br.com.liol.entities.enums.StatusPagamento;
 import br.com.liol.entities.enums.TipoPlano;
 import br.com.liol.exceptions.NegocioException;
 import br.com.liol.exceptions.PersistenciaException;
+import br.com.liol.entities.Plano;
 
 public class PagamentoBO {
 
@@ -58,11 +59,22 @@ public class PagamentoBO {
     }
 
     public void gerarParcelas(String matriculaAluno, TipoPlano plano, int quantidadeParcelas, String formaPagamento) throws NegocioException {
-        if (matriculaAluno == null || matriculaAluno.isBlank()) {
-            throw new NegocioException("A matrícula do aluno é obrigatória.");
-        }
         if (plano == null) {
             throw new NegocioException("Selecione um plano válido.");
+        }
+        gerarParcelasInterno(matriculaAluno, obterNomePlano(plano), obterValorPlano(plano), quantidadeParcelas);
+    }
+
+    public void gerarParcelas(String matriculaAluno, Plano plano, int quantidadeParcelas, String formaPagamento) throws NegocioException {
+        if (plano == null) {
+            throw new NegocioException("Selecione um plano válido.");
+        }
+        gerarParcelasInterno(matriculaAluno, plano.getNome(), plano.getValor(), quantidadeParcelas);
+    }
+
+    private void gerarParcelasInterno(String matriculaAluno, String nomePlano, double valorTotalPlano, int quantidadeParcelas) throws NegocioException {
+        if (matriculaAluno == null || matriculaAluno.isBlank()) {
+            throw new NegocioException("A matrícula do aluno é obrigatória.");
         }
         if (quantidadeParcelas <= 0) {
             throw new NegocioException("A quantidade de parcelas deve ser maior que zero.");
@@ -74,15 +86,10 @@ public class PagamentoBO {
             Aluno aluno = alunoDAO.buscarPorId(matricula);
             validarMatriculaAtiva(aluno);
 
-            double valorTotalPlano = obterValorPlano(plano);
             double valorParcela = valorTotalPlano / quantidadeParcelas;
-
-            String cpfAdm = null;
-            if (SessaoUsuario.getFuncionario() != null) {
-                cpfAdm = SessaoUsuario.getFuncionario().getCpf();
-            }
-
-            String nomePlano = obterNomePlano(plano);
+            String cpfAdm = (SessaoUsuario.getFuncionario() != null)
+                    ? SessaoUsuario.getFuncionario().getCpf()
+                    : null;
 
             for (int i = 0; i < quantidadeParcelas; i++) {
                 Pagamento parcela = new Pagamento();
@@ -91,12 +98,7 @@ public class PagamentoBO {
                 parcela.setFormaPagamento(nomePlano + " (" + (i + 1) + "/" + quantidadeParcelas + ")");
                 parcela.setCpfResponsavel(cpfAdm);
                 parcela.setDataPagamento(LocalDate.now().plusMonths(i));
-
-                if (i == 0) {
-                    parcela.setStatusPagamento(StatusPagamento.PAGO);
-                } else {
-                    parcela.setStatusPagamento(StatusPagamento.PENDENTE);
-                }
+                parcela.setStatusPagamento(i == 0 ? StatusPagamento.PAGO : StatusPagamento.PENDENTE);
 
                 pagamentoDAO.inserir(parcela);
             }

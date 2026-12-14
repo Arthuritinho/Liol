@@ -362,7 +362,7 @@ public class PerfilAlunoPanel extends JPanel {
 		comboBoxPlano.setFont(new Font("Tahoma", Font.BOLD, 14));
 		comboBoxPlano.setForeground(new Color(255, 255, 255));
 		comboBoxPlano.setBackground(new Color(124, 77, 255));
-		comboBoxPlano.setBounds(68, 387, 151, 25);
+		comboBoxPlano.setBounds(68, 387, 179, 25);
 		
 				
 		add(comboBoxPlano);
@@ -373,7 +373,7 @@ public class PerfilAlunoPanel extends JPanel {
 		lblTreinoCadastro.setOpaque(true);
 		lblTreinoCadastro.setForeground(new Color(255, 255, 255));
 		lblTreinoCadastro.setBackground(new Color(124, 77, 255));
-		lblTreinoCadastro.setBounds(228, 387, 151, 25);
+		lblTreinoCadastro.setBounds(257, 387, 236, 25);
 		add(lblTreinoCadastro);
 		
 		JPanel panel = new JPanel();

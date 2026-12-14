@@ -9,36 +9,39 @@ import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.ButtonGroup;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JRadioButton;
 import javax.swing.JScrollPane;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
+import javax.swing.UIManager;
 import javax.swing.border.LineBorder;
 
 import br.com.liol.business.PagamentoBO;
+import br.com.liol.data.PlanoDAO;
 import br.com.liol.entities.Aluno;
 import br.com.liol.entities.Pagamento;
+import br.com.liol.entities.Plano;
 import br.com.liol.entities.enums.StatusMatricula;
 import br.com.liol.entities.enums.StatusPagamento;
 import br.com.liol.entities.enums.TipoPlano;
 import br.com.liol.exceptions.NegocioException;
+import br.com.liol.exceptions.PersistenciaException;
 
 public class PlanoAlunoPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 	private MenuBase menuBase;
 	private Aluno aluno;
-	private JRadioButton rdbtnMensal;
-	private JRadioButton rdbtnTrimestral;
-	private JRadioButton rdbtnSemestral;
-	private JRadioButton rdbtnAnual;
+	private JComboBox<Plano> comboBoxPlano;
+	private List<Plano> planosDisponiveis = new ArrayList<>();
+	private Plano planoAtualAluno;
 	private JLabel lblValorAtual;
 	private JLabel lblVencimento;
 	private JLabel lblUltimosPagamentos;
@@ -86,50 +89,18 @@ public class PlanoAlunoPanel extends JPanel {
 		lblTipoPlano.setBounds(115, 100, 150, 25);
 		add(lblTipoPlano);
 
-		ButtonGroup grupoPlanos = new ButtonGroup();
+		UIManager.put("ComboBox.disabledBackground", new Color(124, 77, 255));
+		UIManager.put("ComboBox.disabledForeground", Color.WHITE);
 
-		rdbtnMensal = new JRadioButton("Mensal");
-		rdbtnMensal.setEnabled(false);
-		rdbtnMensal.setBackground(Color.BLACK);
-		rdbtnMensal.setForeground(Color.WHITE);
-		rdbtnMensal.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		rdbtnMensal.setFocusPainted(false);
-		rdbtnMensal.setBounds(175, 138, 130, 28);
-		grupoPlanos.add(rdbtnMensal);
-		add(rdbtnMensal);
+		comboBoxPlano = new JComboBox<>();
+		comboBoxPlano.setEnabled(false);
+		comboBoxPlano.setFont(new Font("Tahoma", Font.BOLD, 14));
+		comboBoxPlano.setForeground(Color.WHITE);
+		comboBoxPlano.setBackground(new Color(124, 77, 255));
+		comboBoxPlano.setBounds(115, 138, 210, 35);
+		add(comboBoxPlano);
 
-		rdbtnTrimestral = new JRadioButton("Trimestral");
-		rdbtnTrimestral.setEnabled(false);
-		rdbtnTrimestral.setBackground(Color.BLACK);
-		rdbtnTrimestral.setForeground(Color.WHITE);
-		rdbtnTrimestral.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		rdbtnTrimestral.setFocusPainted(false);
-		rdbtnTrimestral.setBounds(175, 173, 130, 28);
-		grupoPlanos.add(rdbtnTrimestral);
-		add(rdbtnTrimestral);
-
-		rdbtnSemestral = new JRadioButton("Semestral");
-		rdbtnSemestral.setEnabled(false);
-		rdbtnSemestral.setBackground(Color.BLACK);
-		rdbtnSemestral.setForeground(Color.WHITE);
-		rdbtnSemestral.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		rdbtnSemestral.setFocusPainted(false);
-		rdbtnSemestral.setBounds(175, 208, 130, 28);
-		grupoPlanos.add(rdbtnSemestral);
-		add(rdbtnSemestral);
-
-		rdbtnAnual = new JRadioButton("Anual");
-		rdbtnAnual.setEnabled(false);
-		rdbtnAnual.setSelected(true);
-		rdbtnAnual.setBackground(Color.BLACK);
-		rdbtnAnual.setForeground(Color.WHITE);
-		rdbtnAnual.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		rdbtnAnual.setFocusPainted(false);
-		rdbtnAnual.setBounds(175, 243, 130, 28);
-		grupoPlanos.add(rdbtnAnual);
-		add(rdbtnAnual);
-
-		lblValorAtual = new JLabel("Valor atual: R$720,00");
+		lblValorAtual = new JLabel("Valor atual: R$ 0,00");
 		lblValorAtual.setOpaque(true);
 		lblValorAtual.setBackground(new Color(149, 117, 255));
 		lblValorAtual.setForeground(Color.WHITE);
@@ -138,7 +109,7 @@ public class PlanoAlunoPanel extends JPanel {
 		lblValorAtual.setBounds(115, 295, 210, 32);
 		add(lblValorAtual);
 
-		lblVencimento = new JLabel("Vencimento: 01/2027");
+		lblVencimento = new JLabel("Vencimento: --/----");
 		lblVencimento.setOpaque(true);
 		lblVencimento.setBackground(new Color(149, 117, 255));
 		lblVencimento.setForeground(Color.WHITE);
@@ -225,6 +196,7 @@ public class PlanoAlunoPanel extends JPanel {
 			}
 		});
 
+		carregarPlanosDoBanco();
 		carregarDadosPlano();
 		carregarHistoricoPagamentos();
 
@@ -233,6 +205,22 @@ public class PlanoAlunoPanel extends JPanel {
 			btnSalvar.setVisible(false);
 			btnRenovar.setVisible(false);
 			btnCancelar.setVisible(false);
+		}
+	}
+
+	private void carregarPlanosDoBanco() {
+		comboBoxPlano.removeAllItems();
+		planosDisponiveis.clear();
+
+		try {
+			PlanoDAO dao = new PlanoDAO();
+			planosDisponiveis = dao.listarTodos();
+			for (Plano p : planosDisponiveis) {
+				comboBoxPlano.addItem(p);
+			}
+		} catch (PersistenciaException e) {
+			JOptionPane.showMessageDialog(this, "Erro ao carregar planos do banco: " + e.getMessage(),
+					"Erro", JOptionPane.ERROR_MESSAGE);
 		}
 	}
 
@@ -398,9 +386,9 @@ public class PlanoAlunoPanel extends JPanel {
 		}
 	}
 
-	private boolean gerarCobrancaNoBanco(TipoPlano plano) {
+	private boolean gerarCobrancaNoBanco(Plano plano) {
 		int mesesMax = getMesesPlano(plano);
-		double valorTotal = getValorPlano(plano);
+		double valorTotal = plano.getValor();
 
 		String[] opcoesParcelas = new String[mesesMax];
 		for (int i = 1; i <= mesesMax; i++) {
@@ -414,7 +402,7 @@ public class PlanoAlunoPanel extends JPanel {
 
 		String condicao = (String) JOptionPane.showInputDialog(
 				this,
-				"Escolha o parcelamento do plano " + getNomePlano(plano) + ":",
+				"Escolha o parcelamento do plano " + plano.getNome() + ":",
 				"Condição de Pagamento",
 				JOptionPane.QUESTION_MESSAGE,
 				null,
@@ -458,10 +446,7 @@ public class PlanoAlunoPanel extends JPanel {
 	}
 
 	private void alternarModoEdicao(boolean editando) {
-		rdbtnMensal.setEnabled(editando);
-		rdbtnTrimestral.setEnabled(editando);
-		rdbtnSemestral.setEnabled(editando);
-		rdbtnAnual.setEnabled(editando);
+		comboBoxPlano.setEnabled(editando);
 
 		btnEditar.setVisible(!editando);
 		btnSalvar.setVisible(editando);
@@ -474,21 +459,20 @@ public class PlanoAlunoPanel extends JPanel {
 			aluno = new Aluno();
 		}
 
-		TipoPlano planoAtual = aluno.getTipoPlano();
-		if (planoAtual == null) {
-			planoAtual = TipoPlano.ANUAL;
-			aluno.setTipoPlano(planoAtual);
-		}
-
-		selecionarRadioPlano(planoAtual);
-
-		if (aluno.getDataInscricao() != null) {
-			dataVencimento = aluno.getDataInscricao().plusMonths(getMesesPlano(planoAtual));
+		planoAtualAluno = encontrarPlanoDoAluno(aluno.getTipoPlano());
+		if (planoAtualAluno != null) {
+			comboBoxPlano.setSelectedItem(planoAtualAluno);
+			if (aluno.getDataInscricao() != null) {
+				dataVencimento = aluno.getDataInscricao().plusDays(planoAtualAluno.getDuracaoDias());
+			} else {
+				dataVencimento = LocalDate.now().plusDays(planoAtualAluno.getDuracaoDias());
+			}
+			atualizarEtiquetasPlano(planoAtualAluno);
 		} else {
-			dataVencimento = LocalDate.of(2027, 1, 1);
+			dataVencimento = LocalDate.now();
+			lblValorAtual.setText("Valor atual: R$ 0,00");
+			lblVencimento.setText("Vencimento: --/----");
 		}
-
-		atualizarEtiquetasPlano(planoAtual);
 
 		if (aluno.getMatricula() == StatusMatricula.CANCELADA) {
 			lblVencimento.setText("Status: Cancelado");
@@ -501,25 +485,57 @@ public class PlanoAlunoPanel extends JPanel {
 		}
 	}
 
-	private void salvarAlteracaoPlano() {
-		TipoPlano novoPlano = getPlanoSelecionado();
+	private Plano encontrarPlanoDoAluno(TipoPlano tipoPlano) {
+		if (planosDisponiveis.isEmpty()) {
+			return null;
+		}
+		if (tipoPlano != null) {
+			for (Plano p : planosDisponiveis) {
+				if (p.getNome() != null && p.getNome().toUpperCase().contains(tipoPlano.name())) {
+					return p;
+				}
+			}
+		}
+		return planosDisponiveis.get(0);
+	}
 
-		if (novoPlano == aluno.getTipoPlano()) {
+	private TipoPlano mapearTipoPlano(Plano plano) {
+		if (plano == null || plano.getNome() == null) {
+			return null;
+		}
+		String nomeUpper = plano.getNome().toUpperCase();
+		for (TipoPlano tipo : TipoPlano.values()) {
+			if (nomeUpper.contains(tipo.name())) {
+				return tipo;
+			}
+		}
+		return null;
+	}
+
+	private void salvarAlteracaoPlano() {
+		Plano novoPlano = (Plano) comboBoxPlano.getSelectedItem();
+		if (novoPlano == null) {
 			alternarModoEdicao(false);
 			return;
 		}
 
-		String nomePlano = getNomePlano(novoPlano);
-		String valorFormatado = String.format("R$ %.2f", getValorPlano(novoPlano));
+		if (planoAtualAluno != null && novoPlano.getId() == planoAtualAluno.getId()) {
+			alternarModoEdicao(false);
+			return;
+		}
+
+		String valorFormatado = String.format("R$ %.2f", novoPlano.getValor());
 
 		int opcao = JOptionPane.showConfirmDialog(
 				this,
-				"Substituir o plano atual pelo plano " + nomePlano + " (" + valorFormatado + ")?\nAs parcelas pendentes do plano anterior serão removidas.",
+				"Substituir o plano atual pelo plano " + novoPlano.getNome() + " (" + valorFormatado + ")?\nAs parcelas pendentes do plano anterior serão removidas.",
 				"Substituir Plano",
 				JOptionPane.YES_NO_OPTION);
 
 		if (opcao != JOptionPane.YES_OPTION) {
-			selecionarRadioPlano(aluno.getTipoPlano());
+			if (planoAtualAluno != null) {
+				comboBoxPlano.setSelectedItem(planoAtualAluno);
+			}
 			alternarModoEdicao(false);
 			return;
 		}
@@ -531,59 +547,36 @@ public class PlanoAlunoPanel extends JPanel {
 			return;
 		}
 
-		aluno.setTipoPlano(novoPlano);
+		planoAtualAluno = novoPlano;
+		TipoPlano tipoMapeado = mapearTipoPlano(novoPlano);
+		if (tipoMapeado != null) {
+			aluno.setTipoPlano(tipoMapeado);
+		}
 		aluno.setDataInscricao(LocalDate.now());
 		aluno.setMatricula(StatusMatricula.ATIVA);
 
-		dataVencimento = LocalDate.now().plusMonths(getMesesPlano(novoPlano));
+		dataVencimento = LocalDate.now().plusDays(novoPlano.getDuracaoDias());
 		atualizarEtiquetasPlano(novoPlano);
 		gerarCobrancaNoBanco(novoPlano);
 
 		alternarModoEdicao(false);
-		JOptionPane.showMessageDialog(this, "Plano substituído para " + nomePlano + " com sucesso!");
-	}
-
-	private void selecionarRadioPlano(TipoPlano plano) {
-		switch (plano) {
-		case MENSAL:
-			rdbtnMensal.setSelected(true);
-			break;
-		case TRIMESTRAL:
-			rdbtnTrimestral.setSelected(true);
-			break;
-		case SEMESTRAL:
-			rdbtnSemestral.setSelected(true);
-			break;
-		default:
-			rdbtnAnual.setSelected(true);
-			break;
-		}
+		JOptionPane.showMessageDialog(this, "Plano substituído para " + novoPlano.getNome() + " com sucesso!");
 	}
 
 	private void renovarPlano() {
-		TipoPlano planoAtual = getPlanoSelecionado();
+		if (planosDisponiveis.isEmpty()) {
+			JOptionPane.showMessageDialog(this, "Nenhum plano disponível no banco de dados.", "Aviso", JOptionPane.WARNING_MESSAGE);
+			return;
+		}
 
-		String[] opcoesPlanos = {
-			"Mensal - R$ 60,00",
-			"Trimestral - R$ 180,00",
-			"Semestral - R$ 360,00",
-			"Anual - R$ 720,00"
-		};
-
+		String[] opcoesPlanos = new String[planosDisponiveis.size()];
 		int indicePadrao = 0;
-		switch (planoAtual) {
-		case TRIMESTRAL:
-			indicePadrao = 1;
-			break;
-		case SEMESTRAL:
-			indicePadrao = 2;
-			break;
-		case ANUAL:
-			indicePadrao = 3;
-			break;
-		default:
-			indicePadrao = 0;
-			break;
+		for (int i = 0; i < planosDisponiveis.size(); i++) {
+			Plano p = planosDisponiveis.get(i);
+			opcoesPlanos[i] = String.format("%s - R$ %.2f", p.getNome(), p.getValor());
+			if (planoAtualAluno != null && p.getId() == planoAtualAluno.getId()) {
+				indicePadrao = i;
+			}
 		}
 
 		String escolha = (String) JOptionPane.showInputDialog(
@@ -599,27 +592,23 @@ public class PlanoAlunoPanel extends JPanel {
 			return;
 		}
 
-		TipoPlano planoEscolhido;
-		if (escolha.startsWith("Mensal")) {
-			planoEscolhido = TipoPlano.MENSAL;
-		} else if (escolha.startsWith("Trimestral")) {
-			planoEscolhido = TipoPlano.TRIMESTRAL;
-		} else if (escolha.startsWith("Semestral")) {
-			planoEscolhido = TipoPlano.SEMESTRAL;
-		} else {
-			planoEscolhido = TipoPlano.ANUAL;
+		Plano planoEscolhido = planosDisponiveis.get(0);
+		for (int i = 0; i < opcoesPlanos.length; i++) {
+			if (opcoesPlanos[i].equals(escolha)) {
+				planoEscolhido = planosDisponiveis.get(i);
+				break;
+			}
 		}
 
-		int meses = getMesesPlano(planoEscolhido);
-		LocalDate baseRenovacao = dataVencimento.isAfter(LocalDate.now()) ? dataVencimento : LocalDate.now();
-		LocalDate novoVencimento = baseRenovacao.plusMonths(meses);
+		LocalDate baseRenovacao = (dataVencimento != null && dataVencimento.isAfter(LocalDate.now())) ? dataVencimento : LocalDate.now();
+		LocalDate novoVencimento = baseRenovacao.plusDays(planoEscolhido.getDuracaoDias());
 
 		String dataFormatada = novoVencimento.format(DateTimeFormatter.ofPattern("MM/yyyy"));
-		String valorFormatado = String.format("R$ %.2f", getValorPlano(planoEscolhido));
+		String valorFormatado = String.format("R$ %.2f", planoEscolhido.getValor());
 
 		int opcao = JOptionPane.showConfirmDialog(
 				this,
-				"Confirmar renovação para o plano " + getNomePlano(planoEscolhido) + " (" + valorFormatado + ")?\nNovo vencimento: " + dataFormatada,
+				"Confirmar renovação para o plano " + planoEscolhido.getNome() + " (" + valorFormatado + ")?\nNovo vencimento: " + dataFormatada,
 				"Renovar Plano",
 				JOptionPane.YES_NO_OPTION);
 
@@ -629,18 +618,24 @@ public class PlanoAlunoPanel extends JPanel {
 				return;
 			}
 
+			planoAtualAluno = planoEscolhido;
 			dataVencimento = novoVencimento;
-			aluno.setTipoPlano(planoEscolhido);
+
+			TipoPlano tipoMapeado = mapearTipoPlano(planoEscolhido);
+			if (tipoMapeado != null) {
+				aluno.setTipoPlano(tipoMapeado);
+			}
 			aluno.setDataInscricao(LocalDate.now());
 			aluno.setMatricula(StatusMatricula.ATIVA);
 
-			selecionarRadioPlano(planoEscolhido);
+			comboBoxPlano.setSelectedItem(planoEscolhido);
 			atualizarEtiquetasPlano(planoEscolhido);
 
 			btnRenovar.setEnabled(podeRenovar());
-			JOptionPane.showMessageDialog(this, "Plano renovado para " + getNomePlano(planoEscolhido) + " com sucesso até " + dataFormatada + "!");
+			JOptionPane.showMessageDialog(this, "Plano renovado para " + planoEscolhido.getNome() + " com sucesso até " + dataFormatada + "!");
 		}
 	}
+
 	private void cancelarPlano() {
 		int opcao = JOptionPane.showConfirmDialog(
 				this,
@@ -670,51 +665,17 @@ public class PlanoAlunoPanel extends JPanel {
 		return diasRestantes <= 30;
 	}
 
-	private void atualizarEtiquetasPlano(TipoPlano plano) {
-		lblValorAtual.setText(String.format("Valor atual: R$ %.2f", getValorPlano(plano)));
+	private void atualizarEtiquetasPlano(Plano plano) {
+		lblValorAtual.setText(String.format("Valor atual: R$ %.2f", plano.getValor()));
 		lblVencimento.setBackground(new Color(149, 117, 255));
 		lblVencimento.setText("Vencimento: " + dataVencimento.format(DateTimeFormatter.ofPattern("MM/yyyy")));
 	}
 
-	private TipoPlano getPlanoSelecionado() {
-		if (rdbtnMensal.isSelected()) return TipoPlano.MENSAL;
-		if (rdbtnTrimestral.isSelected()) return TipoPlano.TRIMESTRAL;
-		if (rdbtnSemestral.isSelected()) return TipoPlano.SEMESTRAL;
-		return TipoPlano.ANUAL;
-	}
-
-	private int getMesesPlano(TipoPlano plano) {
-		switch (plano) {
-		case MENSAL: return 1;
-		case TRIMESTRAL: return 3;
-		case SEMESTRAL: return 6;
-		default: return 12;
-		}
-	}
-
-	private double getValorPlano(TipoPlano plano) {
-		switch (plano) {
-		case MENSAL: return 60.00;
-		case TRIMESTRAL: return 180.00;
-		case SEMESTRAL: return 360.00;
-		default: return 720.00;
-		}
+	private int getMesesPlano(Plano plano) {
+		return Math.max(1, plano.getDuracaoDias() / 30);
 	}
 
 	private boolean eGerenteOuRecepcionista() {
 		return (menuBase instanceof MenuGerentePanel) || (menuBase instanceof MenuRecepcionistaPanel);
-	}
-
-	private String getNomePlano(TipoPlano plano) {
-		switch (plano) {
-		case MENSAL:
-			return "Mensal";
-		case TRIMESTRAL:
-			return "Trimestral";
-		case SEMESTRAL:
-			return "Semestral";
-		default:
-			return "Anual";
-		}
 	}
 }

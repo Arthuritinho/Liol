@@ -44,11 +44,11 @@ UNLOCK TABLES;
 
 LOCK TABLES `alunos` WRITE;
 /*!40000 ALTER TABLE `alunos` DISABLE KEYS */;
-INSERT INTO `alunos` (`matricula_aluno`, `data_inscricao`, `altura`, `peso`, `status_matricula`, `objetivo`, `tipo_plano`, `fk_aluno_cpf`) VALUES ('ALU0001','2026-01-15',1.78,82.50,'Ativa','Hipertrofia','Anual','96325874108');
-INSERT INTO `alunos` (`matricula_aluno`, `data_inscricao`, `altura`, `peso`, `status_matricula`, `objetivo`, `tipo_plano`, `fk_aluno_cpf`) VALUES ('ALU0002','2026-10-05',1.65,68.00,'Ativa','Emagrecimento','Mensal','32165498702');
-INSERT INTO `alunos` (`matricula_aluno`, `data_inscricao`, `altura`, `peso`, `status_matricula`, `objetivo`, `tipo_plano`, `fk_aluno_cpf`) VALUES ('ALU0003','2026-11-20',1.82,76.40,'Ativa','Condicionamento','Trimestral','74185296300');
-INSERT INTO `alunos` (`matricula_aluno`, `data_inscricao`, `altura`, `peso`, `status_matricula`, `objetivo`, `tipo_plano`, `fk_aluno_cpf`) VALUES ('ALU0004','2026-08-01',1.60,61.20,'Expirada','Emagrecimento','Mensal','85296374101');
-INSERT INTO `alunos` (`matricula_aluno`, `data_inscricao`, `altura`, `peso`, `status_matricula`, `objetivo`, `tipo_plano`, `fk_aluno_cpf`) VALUES ('ALU0005','2026-12-07',1.74,71.00,'Ativa','Hipertrofia','Experimental','14725836903');
+INSERT INTO `alunos` (`matricula_aluno`, `data_inscricao`, `altura`, `peso`, `status_matricula`, `objetivo`, `tipo_plano`, `fk_aluno_cpf`) VALUES ('ALU0001','2026-01-15',1.78,82.50,'Ativa','Hipertrofia','Anual','09809752474');
+INSERT INTO `alunos` (`matricula_aluno`, `data_inscricao`, `altura`, `peso`, `status_matricula`, `objetivo`, `tipo_plano`, `fk_aluno_cpf`) VALUES ('ALU0002','2026-10-05',1.65,68.00,'Ativa','Emagrecimento','Mensal','08536452994');
+INSERT INTO `alunos` (`matricula_aluno`, `data_inscricao`, `altura`, `peso`, `status_matricula`, `objetivo`, `tipo_plano`, `fk_aluno_cpf`) VALUES ('ALU0003','2026-11-20',1.82,76.40,'Ativa','Condicionamento','Trimestral','82041042435');
+INSERT INTO `alunos` (`matricula_aluno`, `data_inscricao`, `altura`, `peso`, `status_matricula`, `objetivo`, `tipo_plano`, `fk_aluno_cpf`) VALUES ('ALU0004','2026-08-01',1.60,61.20,'Expirada','Emagrecimento','Mensal','48726084376');
+INSERT INTO `alunos` (`matricula_aluno`, `data_inscricao`, `altura`, `peso`, `status_matricula`, `objetivo`, `tipo_plano`, `fk_aluno_cpf`) VALUES ('ALU0005','2026-12-07',1.74,71.00,'Ativa','Hipertrofia','Experimental','92520412224');
 /*!40000 ALTER TABLE `alunos` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -72,16 +72,16 @@ UNLOCK TABLES;
 
 LOCK TABLES `contato` WRITE;
 /*!40000 ALTER TABLE `contato` DISABLE KEYS */;
-INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81988880009','14725836903');
-INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81999990002','15350946056');
-INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81988880006','32165498702');
-INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81999990003','45896321006');
-INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81988880001','52998224725');
-INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81999990001','52998224725');
-INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81988880007','74185296300');
-INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81999990004','78451236908');
-INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81988880008','85296374101');
-INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81988880005','96325874108');
+INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81988880009','92520412224');
+INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81999990002','60486703118');
+INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81988880006','08536452994');
+INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81999990003','46939609938');
+INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81988880001','28533332130');
+INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81999990001','28533332130');
+INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81988880007','82041042435');
+INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81999990004','56650123439');
+INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81988880008','48726084376');
+INSERT INTO `contato` (`numero_contato`, `fk_pessoa_cpf`) VALUES ('81988880005','09809752474');
 /*!40000 ALTER TABLE `contato` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -130,10 +130,10 @@ UNLOCK TABLES;
 
 LOCK TABLES `funcionarios` WRITE;
 /*!40000 ALTER TABLE `funcionarios` DISABLE KEYS */;
-INSERT INTO `funcionarios` (`matricula_func`, `cargo`, `data_admissao`, `status_matricula_func`, `salario`, `fk_id_setor`, `supervisor_matricula`, `fk_funcionario_cpf`) VALUES ('FUN0001','Gerente','2024-02-10','Ativo',5000.00,1,NULL,'52998224725');
-INSERT INTO `funcionarios` (`matricula_func`, `cargo`, `data_admissao`, `status_matricula_func`, `salario`, `fk_id_setor`, `supervisor_matricula`, `fk_funcionario_cpf`) VALUES ('FUN0002','Recepcionista','2024-06-15','Ativo',1542.00,3,'FUN0001','15350946056');
-INSERT INTO `funcionarios` (`matricula_func`, `cargo`, `data_admissao`, `status_matricula_func`, `salario`, `fk_id_setor`, `supervisor_matricula`, `fk_funcionario_cpf`) VALUES ('FUN0003','Instrutor','2024-08-01','Ativo',2000.00,2,'FUN0001','45896321006');
-INSERT INTO `funcionarios` (`matricula_func`, `cargo`, `data_admissao`, `status_matricula_func`, `salario`, `fk_id_setor`, `supervisor_matricula`, `fk_funcionario_cpf`) VALUES ('FUN0004','Instrutor','2024-03-20','Ferias',2000.00,2,'FUN0001','78451236908');
+INSERT INTO `funcionarios` (`matricula_func`, `cargo`, `data_admissao`, `status_matricula_func`, `salario`, `fk_id_setor`, `supervisor_matricula`, `fk_funcionario_cpf`) VALUES ('FUN0001','Gerente','2024-02-10','Ativo',5000.00,1,NULL,'28533332130');
+INSERT INTO `funcionarios` (`matricula_func`, `cargo`, `data_admissao`, `status_matricula_func`, `salario`, `fk_id_setor`, `supervisor_matricula`, `fk_funcionario_cpf`) VALUES ('FUN0002','Recepcionista','2024-06-15','Ativo',1542.00,3,'FUN0001','60486703118');
+INSERT INTO `funcionarios` (`matricula_func`, `cargo`, `data_admissao`, `status_matricula_func`, `salario`, `fk_id_setor`, `supervisor_matricula`, `fk_funcionario_cpf`) VALUES ('FUN0003','Instrutor','2024-08-01','Ativo',2000.00,2,'FUN0001','46939609938');
+INSERT INTO `funcionarios` (`matricula_func`, `cargo`, `data_admissao`, `status_matricula_func`, `salario`, `fk_id_setor`, `supervisor_matricula`, `fk_funcionario_cpf`) VALUES ('FUN0004','Instrutor','2024-03-20','Ferias',2000.00,2,'FUN0001','56650123439');
 /*!40000 ALTER TABLE `funcionarios` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -216,15 +216,15 @@ UNLOCK TABLES;
 
 LOCK TABLES `pessoas` WRITE;
 /*!40000 ALTER TABLE `pessoas` DISABLE KEYS */;
-INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('14725836903','Mateus Henrique Dias','2004-01-25','M',22,'Av. Getúlio Vargas, 340','Bairro Novo','53030010','mateus.aluno@email.com',NULL);
-INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('15350946056','Mariana Souza Silva','1996-09-23','F',30,'Rua da Aurora, 450','Santo Amaro','50050000','recepcao@liol.com','$2a$10$RC9VkF/fACGuUmL9j9uVjewn.46SzXO4GArQN7PgdY5gAXIo1PmUq');
-INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('32165498702','Fernanda Oliveira','1998-03-30','F',28,'Av. Conselheiro Aguiar','Pina','51011030','fernanda.aluna@email.com',NULL);
-INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('45896321006','Rafael Costa Lima','1993-02-15','M',33,'Av. Gov. Carlos de Lima','Bairro Novo','53030000','instrutor@liol.com','$2a$10$6WVsBE5cKCR6RqUM/R8xpuip9Y6zvkL9hWfh2B3Kjta0va1.cKmU.');
-INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('52998224725','Carlos Eduardo Mendes','1988-04-12','M',38,'Av. Boa Viagem, 1200','Boa Viagem','51011000','gerente@liol.com','$2a$10$8nNz66mcPVMrPurECbsUt.cUwFtdRv4xOZIqn38S1RjdSi9Ne6n2q');
-INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('74185296300','João Pedro Vasconcelos','2002-08-14','M',24,'Rua Joaquim Nabuco, 512','Graças','52011000','joao.aluno@email.com',NULL);
-INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('78451236908','Bruno Alves Rocha','1991-11-08','M',35,'Rua Dr. José Augusto, 88','Casa Caiada','53130000','ferias@liol.com','$2a$10$3KdMX77EjitxgjQTPq6L4un2AfN/leM/zzDsgAI4UhBOblKg3arX6');
-INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('85296374101','Camila Rodrigues Alves','1995-12-03','F',31,'Rua do Futuro, 890','Aflitos','52050010','camila.aluna@email.com',NULL);
-INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('96325874108','Lucas Pereira Santos','2000-06-19','M',26,'Rua das Ninfas, 210','Soledade','50070050','lucas.aluno@email.com',NULL);
+INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('92520412224','Mateus Henrique Dias','2004-01-25','M',22,'Av. Getúlio Vargas, 340','Bairro Novo','53030010','mateus.aluno@email.com',NULL);
+INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('60486703118','Mariana Souza Silva','1996-09-23','F',30,'Rua da Aurora, 450','Santo Amaro','50050000','recepcao@liol.com','$2a$10$RC9VkF/fACGuUmL9j9uVjewn.46SzXO4GArQN7PgdY5gAXIo1PmUq');
+INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('08536452994','Fernanda Oliveira','1998-03-30','F',28,'Av. Conselheiro Aguiar','Pina','51011030','fernanda.aluna@email.com',NULL);
+INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('46939609938','Rafael Costa Lima','1993-02-15','M',33,'Av. Gov. Carlos de Lima','Bairro Novo','53030000','instrutor@liol.com','$2a$10$6WVsBE5cKCR6RqUM/R8xpuip9Y6zvkL9hWfh2B3Kjta0va1.cKmU.');
+INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('28533332130','Carlos Eduardo Mendes','1988-04-12','M',38,'Av. Boa Viagem, 1200','Boa Viagem','51011000','gerente@liol.com','$2a$10$8nNz66mcPVMrPurECbsUt.cUwFtdRv4xOZIqn38S1RjdSi9Ne6n2q');
+INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('82041042435','João Pedro Vasconcelos','2002-08-14','M',24,'Rua Joaquim Nabuco, 512','Graças','52011000','joao.aluno@email.com',NULL);
+INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('56650123439','Bruno Alves Rocha','1991-11-08','M',35,'Rua Dr. José Augusto, 88','Casa Caiada','53130000','ferias@liol.com','$2a$10$3KdMX77EjitxgjQTPq6L4un2AfN/leM/zzDsgAI4UhBOblKg3arX6');
+INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('48726084376','Camila Rodrigues Alves','1995-12-03','F',31,'Rua do Futuro, 890','Aflitos','52050010','camila.aluna@email.com',NULL);
+INSERT INTO `pessoas` (`cpf`, `nome_completo`, `data_nasc`, `genero`, `idade`, `logradouro`, `bairro`, `cep`, `email`, `senha_hash`) VALUES ('09809752474','Lucas Pereira Santos','2000-06-19','M',26,'Rua das Ninfas, 210','Soledade','50070050','lucas.aluno@email.com',NULL);
 /*!40000 ALTER TABLE `pessoas` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -248,9 +248,9 @@ UNLOCK TABLES;
 
 LOCK TABLES `registra` WRITE;
 /*!40000 ALTER TABLE `registra` DISABLE KEYS */;
-INSERT INTO `registra` (`id_registra`, `valor_pago`, `data_pagamento`, `forma_pagamento`, `fk_id_pagamento`, `fk_adm_cpf`) VALUES (1,612.00,'2026-01-15','Cartão de Crédito',1,'15350946056');
-INSERT INTO `registra` (`id_registra`, `valor_pago`, `data_pagamento`, `forma_pagamento`, `fk_id_pagamento`, `fk_adm_cpf`) VALUES (2,60.00,'2026-10-05','PIX',2,'15350946056');
-INSERT INTO `registra` (`id_registra`, `valor_pago`, `data_pagamento`, `forma_pagamento`, `fk_id_pagamento`, `fk_adm_cpf`) VALUES (3,171.00,'2026-11-20','PIX',4,'52998224725');
+INSERT INTO `registra` (`id_registra`, `valor_pago`, `data_pagamento`, `forma_pagamento`, `fk_id_pagamento`, `fk_adm_cpf`) VALUES (1,612.00,'2026-01-15','Cartão de Crédito',1,'60486703118');
+INSERT INTO `registra` (`id_registra`, `valor_pago`, `data_pagamento`, `forma_pagamento`, `fk_id_pagamento`, `fk_adm_cpf`) VALUES (2,60.00,'2026-10-05','PIX',2,'60486703118');
+INSERT INTO `registra` (`id_registra`, `valor_pago`, `data_pagamento`, `forma_pagamento`, `fk_id_pagamento`, `fk_adm_cpf`) VALUES (3,171.00,'2026-11-20','PIX',4,'28533332130');
 /*!40000 ALTER TABLE `registra` ENABLE KEYS */;
 UNLOCK TABLES;
 

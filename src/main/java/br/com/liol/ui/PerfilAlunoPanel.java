@@ -339,7 +339,7 @@ public class PerfilAlunoPanel extends JPanel {
 					    menuBase.mostrarPainel(new MenuAlunosPanel(menuBase));
 					    return;
 					}
-
+					new AlunoBO().atualizar(aluno);
 					alternarModoEdicao(false);
 					JOptionPane.showMessageDialog(PerfilAlunoPanel.this, "Perfil atualizado com sucesso!");
 				} catch (DateTimeParseException ex) {

@@ -639,7 +639,7 @@ public class PerfilFuncionarioPanel extends JPanel {
 					    menuBase.mostrarPainel(new MenuFuncionariosPanel(menuBase));
 					    return;
 					}
-
+					new FuncionarioBO().atualizar(funcionario);
 					alternarModoEdicao(false);
 					JOptionPane.showMessageDialog(PerfilFuncionarioPanel.this, "Perfil atualizado com sucesso!");
 				} catch (DateTimeParseException ex) {

@@ -149,6 +149,17 @@ public class AlunoBO {
 		}
 	}
 	
+	public void inativar(Aluno aluno) throws NegocioException {
+		
+		List<Cargo> cargosPermitidos = Arrays.asList(Cargo.GERENTE, Cargo.RECEPCIONISTA);
+		ValidadorDocumento.validarPermissao(cargosPermitidos);
+		
+		 Aluno alunoEncontrado = buscarPorMatricula(aluno.getMatriculaAluno());
+		 alunoEncontrado.setMatricula(StatusMatricula.CANCELADA);
+		 
+		 atualizar(alunoEncontrado);
+	}
+	
 	private void validarDadosPessoa(Pessoa pessoa) throws NegocioException {
 		
 		// Valida Gênero e Idade 

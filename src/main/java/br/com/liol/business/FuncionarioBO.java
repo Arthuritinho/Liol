@@ -6,6 +6,7 @@ import br.com.liol.entities.Gerente;
 import br.com.liol.entities.Instrutor;
 import br.com.liol.entities.Pessoa;
 import br.com.liol.entities.enums.Cargo;
+import br.com.liol.entities.enums.StatusFuncionario;
 import br.com.liol.exceptions.NegocioException;
 import br.com.liol.exceptions.PersistenciaException;
 import br.com.liol.service.EmailService;
@@ -160,6 +161,17 @@ public class FuncionarioBO {
 		} catch (PersistenciaException e) {
 			throw new NegocioException("Erro ao tentar buscar Funcionário por E-mail.");
 		}
+    }
+    
+    public void inativar(Funcionario funcionario) throws NegocioException {
+    	
+    	List<Cargo> cargosPermitidos = Arrays.asList(Cargo.GERENTE);
+    	ValidadorDocumento.validarPermissao(cargosPermitidos);
+    	
+    	Funcionario funcionarioEncontrado = buscarPorMatricula(funcionario.getMatriculaFunc());
+    	funcionarioEncontrado.setStatusFuncionario(StatusFuncionario.INATIVO);
+    	
+    	atualizar(funcionarioEncontrado);
     }
     
     private void validarDadosPessoa(Pessoa pessoa) throws NegocioException {
